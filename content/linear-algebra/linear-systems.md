@@ -1,0 +1,70 @@
+---
+title: Linear systems
+summary: Lines that meet, miss or coincide, and Gaussian elimination to solve any system.
+visualiser: linsys
+quiz: true
+---
+
+## One, none or infinitely many
+
+A **linear system** is a set of linear equations that must all hold at once. With two unknowns, each equation is a line, and a solution is a point on *every* line. Two lines in a plane can only:
+
+- **cross once**: exactly one solution;
+- **be parallel**: no solution (the system is *inconsistent*);
+- **be the same line**: infinitely many solutions.
+
+Try all three in *Two lines* mode. The same three outcomes hold for any number of equations and unknowns. A linear system never has exactly two solutions.
+
+## Matrix form
+
+The system
+
+$$\begin{aligned} x + y + z &= 6 \\ 2y + 5z &= -4 \\ 2x + 5y - z &= 27 \end{aligned}$$
+
+is $A\mathbf x = \mathbf b$, with coefficient matrix $A$ and right-hand side $\mathbf b$. For elimination, write the **augmented matrix** $[A \mid \mathbf b]$: it's just the numbers, with the variable names left out.
+
+$$\left[\begin{array}{rrr|r} 1 & 1 & 1 & 6 \\ 0 & 2 & 5 & -4 \\ 2 & 5 & -1 & 27 \end{array}\right]$$
+
+## Gaussian elimination
+
+Three **row operations** change the equations without changing the solutions:
+
+1. Swap two rows.
+2. Multiply a row by a non-zero number.
+3. Add a multiple of one row to another.
+
+The strategy is to use these to clear everything below each **pivot** (the leading entry of a row). That gives **row echelon form**, a staircase of pivots that you can solve from the bottom up by *back-substitution*. Going further, making each pivot $1$ and clearing *above* it too, gives **reduced row echelon form** (Gauss–Jordan), where the solution can be read off directly.
+
+Step through *Row reduction* in the interactive. Each step names its operation, and the boxed entry is the current pivot.
+
+<div class="example" markdown="1">
+#### A $2\times2$ by elimination
+
+1. Solve $x + 2y = 5$ and $3x - y = 1$.
+2. Do $R_2 \leftarrow R_2 - 3R_1$: $\;-7y = -14$.
+3. So $y = 2$.
+4. Back-substitute: $x + 4 = 5$, so $x = 1$. The solution is $(1, 2)$.
+</div>
+
+## Reading the outcome
+
+After elimination:
+
+- a row $[\,0\;0\;0 \mid c\,]$ with $c \ne 0$ says $0 = c$, so there is **no solution**;
+- a column with no pivot gives a **free variable**, so there are **infinitely many** solutions, described by a parameter;
+- a pivot in every column (and no contradiction) means a **unique** solution.
+
+<div class="example" markdown="1">
+#### A free variable
+
+1. Suppose elimination gives $x + 2y = 4$ and $0 = 0$.
+2. $y$ has no pivot, so it's free: let $y = t$.
+3. Then $x = 4 - 2t$.
+4. Every solution is $(x, y) = (4, 0) + t(-2, 1)$: a whole line of them.
+</div>
+
+!!! warning "Common trap"
+    A row of zeros $[\,0\;0\;0 \mid 0\,]$ is harmless: it says $0 = 0$. It's $[\,0\;0\;0 \mid 5\,]$ that means no solution.
+
+!!! cs "Why CS cares"
+    Solving $A\mathbf x = \mathbf b$ is one of the most-run computations on Earth: circuit simulation, physics engines, least-squares fitting, PageRank, and the linear-programming solvers behind scheduling and logistics. Elimination costs about $\tfrac23n^3$ operations, which is why huge sparse systems use iterative methods instead.

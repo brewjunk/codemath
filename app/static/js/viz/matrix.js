@@ -1,11 +1,11 @@
 /* Matrix transformations: drag the basis vectors and watch the whole plane follow. */
-CM.register("matrix", root => {
+CM.register("matrix", (root, opts = {}) => {
   const { h, stage, draggable, tween, fmt, colors, tex } = CM;
   const C = colors();
   const S = {
-    m: [1.5, -0.5, 0.5, 1], // [a, b, c, d]; columns are î = (a, c), ĵ = (b, d)
-    v: [1.5, 1],            // test vector (input space)
-    showV: true, showEig: false, showOrig: true, snap: true,
+    m: opts.m || [1.5, -0.5, 0.5, 1], // [a, b, c, d]; columns are î = (a, c), ĵ = (b, d)
+    v: opts.v || [1.5, 1],            // test vector (input space)
+    showV: opts.showV ?? true, showEig: opts.showEig ?? false, showOrig: true, snap: true,
   };
   let stopAnim = null;
 
@@ -181,6 +181,16 @@ CM.register("matrix", root => {
   }
 
   // ---------- Readout ----------
+  // Is the test vector an eigenvector? (Av parallel to v)
+  function eigenHit(av) {
+    const [x, y] = S.v, L = Math.hypot(x, y);
+    if (!S.showV || L < 1e-9) return "";
+    const cross = x * av[1] - y * av[0];
+    if (Math.abs(cross) > 1e-6 * Math.max(1, L * Math.hypot(...av))) return "";
+    const lam = (x * av[0] + y * av[1]) / (L * L);
+    return `<div style="color:var(--v-purple);font-family:var(--serif);font-style:italic">v is an eigenvector: Av = ${fmt(lam)}·v</div>`;
+  }
+
   function sync(updateInputs = true) {
     const m = S.m, det = m[0] * m[3] - m[1] * m[2];
     if (updateInputs) cells.forEach((c, k) => { if (document.activeElement !== c) c.value = fmt(m[k], 2).replace("−", "-"); });
@@ -193,7 +203,7 @@ CM.register("matrix", root => {
       `<div><span class="k">î →</span> (${fmt(m[0])}, ${fmt(m[2])})</div>` +
       `<div><span class="k">ĵ →</span> (${fmt(m[1])}, ${fmt(m[3])})</div>` +
       (S.showV ? `<div><span class="k">v</span> (${fmt(S.v[0])}, ${fmt(S.v[1])}) <span class="k">→ Av</span> (${fmt(av[0])}, ${fmt(av[1])})</div>` : "") +
-      (S.showEig ? `<div>${eigTxt}</div>` : "");
+      (S.showEig ? `<div>${eigTxt}</div>` : "") + eigenHit(av);
     st.redraw();
   }
   sync();
