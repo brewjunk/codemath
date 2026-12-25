@@ -649,3 +649,122 @@ def tree_leaves(rng: random.Random) -> Question:
                   f"$\\ell + {3 * d3 + 4 * d4} = 2(\\ell + {d3 + d4} - 1)$, so $\\ell = {leaves}$. "
                   f"The tree has ${n}$ vertices and ${n - 1}$ edges."),
     )
+
+
+# ---------------------------------------------------------------- directed graphs
+
+_DG = "12345"
+
+
+def _rand_digraph(rng: random.Random, n: int = 5, p: float = 0.35) -> set[tuple[int, int]]:
+    while True:
+        E = {(u, v) for u in range(n) for v in range(n) if u != v and rng.random() < p}
+        if 4 <= len(E) <= 9:
+            return E
+
+
+def _edges_tex(E) -> str:
+    return ",\\ ".join(f"{_DG[u]} \\to {_DG[v]}" for u, v in sorted(E))
+
+
+def _walks(E, n, i, j, k) -> list[list[int]]:
+    out = []
+    def go(u, path):
+        if len(path) == k + 1:
+            if u == j:
+                out.append(path)
+            return
+        for v in range(n):
+            if (u, v) in E:
+                go(v, path + [v])
+    go(i, [i])
+    return out
+
+
+_ON = "a digraph on the vertices $1$ to $5$"
+
+
+@quiz("directed-graphs")
+def digraph_in_degree(rng: random.Random) -> Question:
+    E = _rand_digraph(rng)
+    v = rng.randrange(5)
+    which = rng.choice(["in", "out"])
+    hits = [f"{_DG[a]} \\to {_DG[b]}" for a, b in sorted(E) if (b if which == "in" else a) == v]
+    return Question(
+        prompt=f"{_ON.capitalize()} has edges ${_edges_tex(E)}$. What is the {which}-degree of vertex ${_DG[v]}$?",
+        kind="number", answer=len(hits), placeholder="a whole number",
+        solution=(f"Count the edges {'arriving at' if which == 'in' else 'leaving'} ${_DG[v]}$: "
+                  + (f"${',\\ '.join(hits)}$, so it's ${len(hits)}$." if hits else "there are none, so it's $0$.")),
+    )
+
+
+@quiz("directed-graphs")
+def digraph_walks(rng: random.Random) -> Question:
+    while True:
+        E = _rand_digraph(rng, p=0.45)
+        i, j, k = rng.randrange(5), rng.randrange(5), rng.choice([2, 2, 3])
+        W = _walks(E, 5, i, j, k)
+        if 1 <= len(W) <= 6 or (not W and rng.random() < 0.15):
+            break
+    listed = ",\\ ".join(" \\to ".join(_DG[v] for v in w) for w in W)
+    return Question(
+        prompt=(f"{_ON.capitalize()} has edges ${_edges_tex(E)}$, and $A$ is its adjacency matrix. "
+                f"What is $(A^{k})_{{{_DG[i]},{_DG[j]}}}$, the number of walks of length ${k}$ from ${_DG[i]}$ to ${_DG[j]}$?"),
+        kind="number", answer=len(W), placeholder="a whole number",
+        solution=(f"List the walks of exactly ${k}$ edges from ${_DG[i]}$ to ${_DG[j]}$: "
+                  + (f"${listed}$. That's ${len(W)}$." if W else "there are none, so the entry is $0$.")),
+    )
+
+
+def _sccs(E, n):
+    reach = [[i == j or (i, j) in E for j in range(n)] for i in range(n)]
+    for t in range(n):
+        for a in range(n):
+            for b in range(n):
+                reach[a][b] = reach[a][b] or (reach[a][t] and reach[t][b])
+    comps, seen = [], set()
+    for v in range(n):
+        if v not in seen:
+            c = {u for u in range(n) if reach[v][u] and reach[u][v]}
+            seen |= c
+            comps.append(sorted(c))
+    return comps
+
+
+@quiz("directed-graphs")
+def digraph_scc_count(rng: random.Random) -> Question:
+    E = _rand_digraph(rng, p=0.3)
+    comps = _sccs(E, 5)
+    return Question(
+        prompt=f"{_ON.capitalize()} has edges ${_edges_tex(E)}$. How many strongly connected components does it have?",
+        kind="number", answer=len(comps), placeholder="a whole number",
+        solution=("Group the vertices that can each reach the other: "
+                  + ", ".join("$\\{" + ", ".join(_DG[v] for v in c) + "\\}$" for c in comps) + f". That's ${len(comps)}$ components."),
+    )
+
+
+@quiz("directed-graphs")
+def digraph_is_dag(rng: random.Random) -> Question:
+    E = _rand_digraph(rng, p=0.3)
+    comps = _sccs(E, 5)
+    cyc = next((c for c in comps if len(c) > 1), None)
+    return Question(
+        prompt=f"{_ON.capitalize()} has edges ${_edges_tex(E)}$. Is it a DAG (does it have no directed cycle)?",
+        kind="choice", answer=0 if cyc is None else 1, choices=["Yes, it's a DAG", "No, it has a cycle"],
+        solution=("Every strongly connected component is a single vertex, so there's no directed cycle: it's a DAG." if cyc is None else
+                  "Vertices $" + ", ".join(_DG[v] for v in cyc) + "$ can all reach one another, so there's a directed cycle through them: not a DAG."),
+    )
+
+
+@quiz("directed-graphs")
+def matrix_memory(rng: random.Random) -> Question:
+    e = rng.choice([4, 5, 6])
+    deg = rng.choice([10, 20, 50])
+    ratio = 10 ** e // deg
+    return Question(
+        prompt=(f"A sparse digraph has $V = 10^{{{e}}}$ vertices and about ${deg}$ out-edges per vertex. "
+                f"How many times more entries does an adjacency matrix store than an adjacency list ($V^2$ versus $E$)?"),
+        kind="number", answer=ratio, placeholder="a whole number",
+        solution=(f"The matrix has $V^2 = 10^{{{2 * e}}}$ entries. The list has $E \\approx {deg}V = {deg} \\times 10^{{{e}}}$ entries. "
+                  f"The ratio is $\\frac{{V}}{{{deg}}} = \\frac{{10^{{{e}}}}}{{{deg}}} = {ratio}$."),
+    )

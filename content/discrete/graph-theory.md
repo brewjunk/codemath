@@ -74,11 +74,11 @@ A **proper colouring** gives adjacent vertices different colours. The **chromati
 1. $\chi(K_n) = n$: every vertex touches every other.
 2. An even cycle $C_6$ alternates two colours, so $\chi = 2$. An odd cycle $C_5$ needs 3.
 3. Trees are bipartite: colour by depth, even or odd.
-4. The *Greedy colouring* option gives an upper bound. Greedy isn't always optimal, and computing $\chi$ exactly is NP-hard. (Roughly: no fast algorithm is known, and finding one would give fast algorithms for thousands of other hard problems. Complexity, in the Computation section, makes this precise.)
+4. The *Greedy colouring* option gives an upper bound. Greedy isn't always optimal, and computing $\chi$ exactly is NP-hard. (Roughly: no fast algorithm is known, and finding one would give fast algorithms for thousands of other hard problems. [P, NP & NP-completeness](/computation/complexity) makes this precise.)
 </div>
 
 !!! warning "Common trap"
-    Don't confuse **Euler** (every *edge* once, easy to decide by counting degrees) with **Hamilton** (every *vertex* once, NP-complete in general). They sound alike but have very different difficulty.
+    Don't confuse **Euler** (every *edge* once, easy to decide by counting degrees) with **Hamilton** (every *vertex* once, [NP-complete](/computation/complexity) in general). They sound alike but have very different difficulty.
 
 !!! cs "Why CS cares"
     BFS finds shortest paths in unweighted graphs (route planning, social "degrees of separation", web crawling), and DFS underlies cycle detection, topological sort and maze solving. Graph colouring schedules exams and allocates CPU registers in compilers. Trees are everywhere: file systems, the DOM, parse trees and spanning-tree network protocols.

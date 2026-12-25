@@ -48,7 +48,7 @@ Press *Add d to the list* in the interactive. Adding $d$ doesn't help, because t
 1. There are countably many programs, because each is a finite string.
 2. There are uncountably many functions $\mathbb N \to \{0, 1\}$, by the diagonal argument.
 3. So almost every function has **no** program that computes it.
-4. Turing's halting problem is a specific example, and its proof is a diagonal argument too.
+4. Turing's halting problem is a specific example, and its proof is a diagonal argument too (see [Turing machines & decidability](/computation/computability)).
 </div>
 
 !!! warning "Common trap"

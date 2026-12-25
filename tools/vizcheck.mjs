@@ -55,6 +55,11 @@ const EXERCISE = `(async () => {
       for (const v of [r.min, r.max, (+r.min + +r.max) / 2]) { r.value = v; r.dispatchEvent(new Event("input", { bubbles: true })); n++; await tick(); }
     }
   }
+  // Sliders and checkboxes once more, for visualisers with no chip groups.
+  for (const cb of viz.querySelectorAll("input[type=checkbox]")) { cb.click(); await tick(); cb.click(); n += 2; }
+  for (const r of viz.querySelectorAll("input[type=range]")) {
+    for (const v of [r.min, r.max, (+r.min + +r.max) / 2]) { r.value = v; r.dispatchEvent(new Event("input", { bubbles: true })); n++; await tick(); }
+  }
   for (const b of viz.querySelectorAll("button.btn")) { b.click(); n++; await tick(); }
   for (const s of viz.querySelectorAll(".blocks span")) { s.click(); n++; }
   for (const i of viz.querySelectorAll("input[type=text], input[type=number]")) {

@@ -760,3 +760,82 @@ def linear_steady_state(rng: random.Random) -> Question:
         solution=(f"Integrating factor $e^{{{a}t}}$: $(e^{{{a}t}}y)' = {b}e^{{{a}t}}$, so $y = {_frac(ss)} + Ce^{{-{a}t}}$ with "
                   f"$C = {y0} - {_frac(ss)} = {_frac(y0 - ss)}$. The exponential term decays, so $y \\to {_frac(ss)}$: the steady state, where $y' = 0$."),
     )
+
+
+# ---------------------------------------------------------------- improper integrals
+
+@quiz("improper-integrals")
+def p_integral_tail(rng: random.Random) -> Question:
+    p = rng.choice([Fraction(2), Fraction(3), Fraction(4), Fraction(3, 2), Fraction(5, 2), Fraction(5, 4)])
+    a = rng.choice([1, 1, 2]) if p.denominator == 1 else 1
+    ans = Fraction(1) / ((p - 1) * a ** (p - 1)) if p.denominator == 1 else 1 / (p - 1)
+    pt, qt = _frac(p), _frac(p - 1)
+    return Question(
+        prompt=f"Evaluate $\\displaystyle\\int_{{{a}}}^{{\\infty}} x^{{-{pt}}}\\,dx$.",
+        kind="number", answer=ans, placeholder="a number or fraction", accept=str(ans),
+        solution=(f"$\\int_{{{a}}}^b x^{{-{pt}}}\\,dx = \\Big[\\dfrac{{x^{{-{qt}}}}}{{-{qt}}}\\Big]_{{{a}}}^b = \\dfrac{{{a}^{{-{qt}}} - b^{{-{qt}}}}}{{{qt}}}$. "
+                  f"As $b \\to \\infty$, $b^{{-{qt}}} \\to 0$ because ${pt} > 1$. That leaves $\\dfrac{{{a}^{{-{qt}}}}}{{{qt}}} = {_frac(ans)}$."),
+    )
+
+
+@quiz("improper-integrals")
+def exponential_tail(rng: random.Random) -> Question:
+    k, a = rng.randint(1, 6), rng.randint(1, 5)
+    ans = Fraction(k, a)
+    ke = "" if k == 1 else str(k)
+    ae = "" if a == 1 else str(a)
+    return Question(
+        prompt=f"Evaluate $\\displaystyle\\int_0^{{\\infty}} {ke}e^{{-{ae}x}}\\,dx$.",
+        kind="number", answer=ans, placeholder="a number or fraction", accept=str(ans),
+        solution=(f"$\\int_0^b {ke}e^{{-{ae}x}}\\,dx = \\Big[-{_frac(ans) if ans != 1 else ''}e^{{-{ae}x}}\\Big]_0^b = {_frac(ans) if ans != 1 else ''}\\big(1 - e^{{-{ae}b}}\\big)$. "
+                  f"As $b \\to \\infty$, $e^{{-{ae}b}} \\to 0$, so the integral is ${_frac(ans)}$."),
+    )
+
+
+@quiz("improper-integrals")
+def unbounded_integrand(rng: random.Random) -> Question:
+    p = rng.choice([Fraction(1, 2), Fraction(1, 3), Fraction(2, 3), Fraction(1, 4), Fraction(3, 4)])
+    ans = 1 / (1 - p)
+    root = {Fraction(1, 2): "\\sqrt{x}", Fraction(1, 3): "\\sqrt[3]{x}", Fraction(1, 4): "\\sqrt[4]{x}",
+            Fraction(2, 3): "\\sqrt[3]{x^2}", Fraction(3, 4): "\\sqrt[4]{x^3}"}[p]
+    return Question(
+        prompt=f"Evaluate $\\displaystyle\\int_0^1 \\frac{{dx}}{{{root}}}$.",
+        kind="number", answer=ans, placeholder="a number or fraction", accept=str(ans),
+        solution=(f"The integrand is $x^{{-{_frac(p)}}}$, which blows up at $0$. Integrate from $a > 0$: "
+                  f"$\\int_a^1 x^{{-{_frac(p)}}}\\,dx = \\Big[\\tfrac{{x^{{{_frac(1 - p)}}}}}{{{_frac(1 - p)}}}\\Big]_a^1 = {_frac(ans)}\\big(1 - a^{{{_frac(1 - p)}}}\\big)$. "
+                  f"As $a \\to 0^+$ this tends to ${_frac(ans)}$, which is $\\frac{{1}}{{1 - p}}$ with $p = {_frac(p)} < 1$."),
+    )
+
+
+_IMPROPER = [
+    ("\\int_1^\\infty \\frac{dx}{x}", False, "It's the $p$-integral with $p = 1$: $\\int_1^b \\frac{dx}{x} = \\ln b \\to \\infty$."),
+    ("\\int_1^\\infty \\frac{dx}{x^{1.01}}", True, "It's a $p$-integral with $p = 1.01 > 1$, so it converges (to $100$)."),
+    ("\\int_1^\\infty \\frac{dx}{\\sqrt x}", False, "It's a $p$-integral with $p = \\frac12 \\le 1$, so it diverges."),
+    ("\\int_0^1 \\frac{dx}{x}", False, "Near $0$ it's the $p$-integral with $p = 1$: $\\int_a^1 \\frac{dx}{x} = -\\ln a \\to \\infty$."),
+    ("\\int_0^1 \\frac{dx}{x^{0.9}}", True, "Near $0$ it's a $p$-integral with $p = 0.9 < 1$, so it converges (to $10$)."),
+    ("\\int_1^\\infty \\frac{dx}{x^2 + x}", True, "$\\frac{1}{x^2 + x} < \\frac{1}{x^2}$, and $\\int_1^\\infty \\frac{dx}{x^2}$ converges, so by comparison this converges."),
+    ("\\int_1^\\infty \\frac{x}{x^2 + 1}\\,dx", False, "For $x \\ge 1$, $\\frac{x}{x^2 + 1} \\ge \\frac{x}{2x^2} = \\frac{1}{2x}$, and $\\int_1^\\infty \\frac{dx}{2x}$ diverges. So this diverges too (it's $\\frac12\\ln(b^2 + 1) - \\frac12\\ln 2$)."),
+    ("\\int_0^\\infty x e^{-x}\\,dx", True, "The exponential beats any power: by parts it equals $1! = 1$."),
+    ("\\int_{-1}^1 \\frac{dx}{x^2}", False, "The integrand blows up at $0$, inside the interval, and $\\int_0^1 \\frac{dx}{x^2}$ diverges. So the whole integral diverges."),
+    ("\\int_0^\\infty \\cos x\\,dx", False, "$\\int_0^b \\cos x\\,dx = \\sin b$, which keeps oscillating and has no limit. So it diverges, even though it stays bounded."),
+]
+
+
+@quiz("improper-integrals")
+def converges_or_diverges(rng: random.Random) -> Question:
+    integral, conv, why = rng.choice(_IMPROPER)
+    return Question(
+        prompt=f"Does $\\displaystyle {integral}$ converge or diverge?",
+        kind="choice", answer=0 if conv else 1, choices=["Converges", "Diverges"],
+        solution=why,
+    )
+
+
+@quiz("improper-integrals")
+def tail_from_a(rng: random.Random) -> Question:
+    a = rng.randint(2, 9)
+    return Question(
+        prompt=f"Evaluate $\\displaystyle\\int_{{{a}}}^{{\\infty}} \\frac{{dx}}{{x^2}}$.",
+        kind="number", answer=Fraction(1, a), placeholder="a fraction", accept=f"1/{a}",
+        solution=f"$\\int_{{{a}}}^b x^{{-2}}\\,dx = \\Big[-\\tfrac1x\\Big]_{{{a}}}^b = \\tfrac{{1}}{{{a}}} - \\tfrac1b \\to \\tfrac{{1}}{{{a}}}$ as $b \\to \\infty$.",
+    )

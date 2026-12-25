@@ -61,6 +61,15 @@ Grover's algorithm only halves symmetric strength, which leaves 128 bits or more
 - **Matrix algebra** is its own topic, between Matrix transformations and Determinants, rather than a section inside Matrix transformations.
 - **Inverse trig** goes in Trigonometry, with an *Inverse trig* mode in the unit-circle interactive. **Long division** goes in Polynomials, with a *Divide by* choice in the polynomial interactive.
 
+## Phase 3 defaults (chosen by the builder, reversible; for owner review)
+
+- **Placement.** Continuous random variables, Joint distributions, Inequalities & the law of large numbers, and Probability in algorithms follow Distributions, in that order. Improper integrals follows Integration techniques. Directed graphs follows Graph theory.
+- **Numerical integration has its own interactive** (`quadrature`: trapezoid, Simpson, Monte Carlo and a log-log error plot) instead of extra modes in `riemann`, so the Integrals page stays simple.
+- **The regex tester is a real Thompson-NFA engine**, not the browser's `RegExp`. It runs in linear time, so no pattern can hang the page, and it shows the NFA's size.
+- **Statistics uses fixed tables in quick checks** (Φ at 1, 1.5, 2, 2.5, 3; t* for 4, 9 and 29 df; z* for 80/90/95/99%) and gives them in the question, so no lookup is needed.
+- **Bayesian inference and Regression** stay "coming soon": they are G39+ in the gap list, so they belong to Phase 4.
+- **vizcheck now always moves every slider** (min, max, middle) and clicks every checkbox, even on interactives with no chips. Before, sliders were only exercised inside chip loops.
+
 ## Out of scope
 
 - Server-side anything beyond accounts and progress (decisions 10–20)
@@ -95,7 +104,7 @@ Grover's algorithm only halves symmetric strength, which leaves 128 bits or more
 | 0. Audit fixes | done, approved (81ab09f) |
 | 1. Stages, path map, progress | done, approved (cb7903a) |
 | 1b. Accounts and synced progress | done, approved (36b417d) |
-| 2. GAPS Phase 1 (G1–G18) | done: awaiting owner review |
-| 3. GAPS Phase 2 (G19–G38) | not started |
+| 2. GAPS Phase 1 (G1–G18) | done, approved (df10e02) |
+| 3. GAPS Phase 2 (G19–G38) | done: awaiting owner review |
 | 4. GAPS Phase 3 (G39–G56) | not started |
 | 5. GAPS Phase 4 (G57–G61) | not started |

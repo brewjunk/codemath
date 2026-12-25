@@ -71,6 +71,7 @@ sections:
       - {slug: applications-derivatives, group: Differential calculus, title: Applications of derivatives, needs: [derivatives], summary: 'Optimisation, curve sketching, L''Hôpital''s rule and Newton''s method.'}
       - {slug: integrals, group: Integral calculus, title: Integrals, needs: [derivatives, sequences-sums], summary: 'Area under a curve as a limit of sums, and the Fundamental Theorem.'}
       - {slug: integration-techniques, group: Integral calculus, title: Integration techniques, needs: [integrals, trigonometry], summary: 'Substitution, integration by parts, partial fractions and trig substitution.'}
+      - {slug: improper-integrals, group: Integral calculus, title: Improper integrals, needs: [integration-techniques, limits], summary: 'Integrals over infinite intervals or of unbounded functions, defined as limits.'}
       - {slug: series, group: Series, title: Sequences & series, needs: [sequences-sums, derivatives], summary: 'Convergence tests, power series and Taylor polynomials.'}
       - {slug: differential-equations, group: Differential equations, title: First-order ODEs, needs: [integration-techniques, exponentials-logs], summary: 'Separable and linear first-order equations, and slope fields.'}
       - {slug: second-order-odes, group: Differential equations, title: Second-order ODEs, needs: [differential-equations, polar-form], summary: 'Constant-coefficient equations, the characteristic equation and oscillation.'}
@@ -109,6 +110,7 @@ sections:
       - {slug: asymptotics, group: Analysis of algorithms, title: Asymptotic notation, needs: [limits, exponentials-logs], summary: 'Big-O, Θ and Ω, and how running times compare.'}
       - {slug: recurrences, group: Analysis of algorithms, title: Recurrence relations, needs: [asymptotics, induction], summary: 'Linear recurrences, recursion trees and the master theorem.'}
       - {slug: graph-theory, group: Graphs, title: Graph theory, needs: [relations-functions], summary: 'Paths, trees, connectivity, BFS/DFS, colouring and Euler tours.'}
+      - {slug: directed-graphs, group: Graphs, title: Directed graphs & representations, needs: [graph-theory, matrix-algebra], summary: 'Digraphs, adjacency matrices and lists, DAGs and strongly connected components.'}
       - {slug: graph-algorithms, group: Graphs, title: Shortest paths & spanning trees, needs: [graph-theory, asymptotics], summary: 'Dijkstra''s algorithm, Prim''s and Kruskal''s algorithms.'}
       - {slug: planar-graphs, group: Graphs, title: Planarity & Hamilton cycles, needs: [graph-theory], summary: 'Euler''s formula V − E + F = 2, Kuratowski, and Hamilton cycles.'}
 
@@ -124,6 +126,10 @@ sections:
       - {slug: conditional-bayes, group: Events, title: Conditional probability & Bayes, needs: [probability-basics], summary: 'Conditioning, independence and Bayes'' theorem.'}
       - {slug: random-variables, group: Random variables, title: Random variables & expectation, needs: [conditional-bayes], summary: 'Expected value, variance and linearity of expectation.'}
       - {slug: distributions, group: Random variables, title: Common distributions, needs: [random-variables, integrals], summary: 'Binomial, geometric, Poisson and normal, and the central limit theorem.'}
+      - {slug: continuous-random-variables, group: Random variables, title: Continuous random variables, needs: [distributions, improper-integrals], summary: 'Densities, CDFs, the exponential distribution and normal tables.'}
+      - {slug: joint-distributions, group: Random variables, title: Joint distributions & covariance, needs: [random-variables], summary: 'Two random variables at once: marginals, independence, covariance and correlation.'}
+      - {slug: limit-theorems, group: Limit theorems, title: Inequalities & the law of large numbers, needs: [continuous-random-variables, joint-distributions], summary: 'Markov, Chebyshev and Chernoff bounds, and why averages settle down.'}
+      - {slug: randomised-algorithms, group: Probability in computing, title: Probability in algorithms, needs: [limit-theorems, counting], summary: 'Hashing, the birthday bound, coupon collecting and randomised quicksort.'}
 
   - slug: statistics
     stage: 3
@@ -132,7 +138,7 @@ sections:
     icon: "x̄"
     blurb: "From data to conclusions: estimation, confidence and testing."
     topics:
-      - {slug: estimation, group: Estimation, title: Estimation & likelihood, needs: [distributions, applications-derivatives], summary: 'Sample mean and variance, bias, and maximum likelihood.'}
+      - {slug: estimation, group: Estimation, title: Estimation & likelihood, needs: [continuous-random-variables, applications-derivatives], summary: 'Sample mean and variance, bias, and maximum likelihood.'}
       - {slug: confidence-intervals, group: Inference, title: Confidence intervals, needs: [estimation], summary: 'How sure you can be about an estimate, and what the interval really means.'}
       - {slug: hypothesis-testing, group: Inference, title: Hypothesis testing, needs: [confidence-intervals], summary: 'Null hypotheses, p-values, errors and A/B tests.'}
       - {slug: bayesian-inference, group: Inference, title: Bayesian inference, needs: [conditional-bayes, distributions], summary: 'Priors, posteriors and updating beliefs with data.'}

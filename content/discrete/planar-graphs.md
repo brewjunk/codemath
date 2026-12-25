@@ -42,7 +42,7 @@ where $F$ counts the regions (**faces**), including the unbounded outer face.
 |---|---|---|
 | Visits every… | **edge** exactly once | **vertex** exactly once |
 | Exists iff | connected, and every degree is even | no simple test known |
-| Complexity | linear time (Hierholzer's algorithm) | **NP-complete** (no fast algorithm known; see Complexity in the Computation section) |
+| Complexity | linear time (Hierholzer's algorithm) | **NP-complete** (no fast algorithm known; see [P, NP & NP-completeness](/computation/complexity)) |
 
 Switch to *Hamilton cycle* mode and try to find one by clicking vertices. The cube has one; the Petersen graph has none, however you try.
 

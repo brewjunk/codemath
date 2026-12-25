@@ -321,3 +321,341 @@ def clt_standard_error(rng: random.Random) -> Question:
         solution=(f"$\\operatorname{{Var}}(\\bar X) = \\frac{{\\sigma^2}}{{n}}$, so its standard deviation is "
                   f"$\\frac{{\\sigma}}{{\\sqrt n}} = \\frac{{{sd}}}{{{math.isqrt(n)}}} = {_ftex(ans)}$. By the central limit theorem, $\\bar X$ is also approximately normal."),
     )
+
+
+# ---------------------------------------------------------------- continuous random variables
+
+_PHI = {0.5: 0.6915, 1: 0.8413, 1.5: 0.9332, 2: 0.9772, 2.5: 0.9938, 3: 0.9987}
+
+
+@quiz("continuous-random-variables")
+def uniform_interval(rng: random.Random) -> Question:
+    a = rng.randint(0, 5)
+    b = a + rng.randint(4, 12)
+    c, d = sorted(rng.sample(range(a, b + 1), 2))
+    ans = F(d - c, b - a)
+    return Question(
+        prompt=f"$X$ is uniform on $[{a}, {b}]$. What is $P({c} < X < {d})$?",
+        kind="number", answer=ans, placeholder="a fraction", accept=str(ans),
+        solution=(f"The density is $\\frac{{1}}{{{b - a}}}$ on the interval, so the probability is the length times the height: "
+                  f"$\\frac{{{d} - {c}}}{{{b - a}}} = {_ftex(ans)}$."),
+    )
+
+
+@quiz("continuous-random-variables")
+def exponential_survival(rng: random.Random) -> Question:
+    mean = rng.choice([2, 4, 5, 8, 10, 20])
+    t = rng.choice([1, 2, 3, 5, 10])
+    ans = math.exp(-t / mean)
+    return Question(
+        prompt=(f"The time until the next request arrives is exponential with mean ${mean}$ seconds. "
+                f"What is the probability that you wait more than ${t}$ seconds? Give 3 significant figures."),
+        kind="number", answer=ans, placeholder="e.g. 0.368",
+        solution=(f"The rate is $\\lambda = \\frac{{1}}{{{mean}}}$, and $P(X > t) = e^{{-\\lambda t}}$. "
+                  f"So $P(X > {t}) = e^{{-{t}/{mean}}} \\approx {ans:.3f}$."),
+    )
+
+
+@quiz("continuous-random-variables")
+def memoryless(rng: random.Random) -> Question:
+    lam = rng.choice([F(1, 2), F(1, 4), F(1, 5), F(1, 10)])
+    s, t = rng.choice([2, 3, 5, 10]), rng.choice([1, 2, 4, 5])
+    ans = math.exp(-float(lam) * t)
+    return Question(
+        prompt=(f"$X$ is exponential with rate $\\lambda = {_ftex(lam)}$. Given that $X > {s}$, what is the probability that $X > {s + t}$? "
+                f"Give 3 significant figures."),
+        kind="number", answer=ans, placeholder="e.g. 0.607",
+        solution=(f"The exponential is memoryless: $P(X > {s + t} \\mid X > {s}) = \\frac{{e^{{-\\lambda\\cdot{s + t}}}}}{{e^{{-\\lambda\\cdot{s}}}}} = e^{{-\\lambda\\cdot{t}}}$. "
+                  f"With $\\lambda = {_ftex(lam)}$ that's $e^{{-{_ftex(lam * t)}}} \\approx {ans:.3f}$. The ${s}$ units already waited don't matter."),
+    )
+
+
+@quiz("continuous-random-variables")
+def density_constant(rng: random.Random) -> Question:
+    n, k = rng.choice([1, 2, 3]), rng.choice([1, 2, 3])
+    c = F(n + 1, k ** (n + 1))
+    xn = "x" if n == 1 else f"x^{n}"
+    return Question(
+        prompt=f"$f(x) = c\\,{xn}$ on $[0, {k}]$ (and $0$ elsewhere) is a probability density. Find $c$.",
+        kind="number", answer=c, placeholder="a fraction", accept=str(c),
+        solution=(f"The total area must be $1$: $\\int_0^{{{k}}} c\\,{xn}\\,dx = c\\cdot\\frac{{{k}^{{{n + 1}}}}}{{{n + 1}}} = c\\cdot{_ftex(F(k ** (n + 1), n + 1))} = 1$. "
+                  f"So $c = {_ftex(c)}$."),
+    )
+
+
+@quiz("continuous-random-variables")
+def density_mean(rng: random.Random) -> Question:
+    n = rng.randint(1, 5)
+    c = n + 1
+    ans = F(n + 1, n + 2)
+    xn = "x" if n == 1 else f"x^{n}"
+    return Question(
+        prompt=f"$X$ has density $f(x) = {c}{xn}$ on $[0, 1]$. What is $E[X]$?",
+        kind="number", answer=ans, placeholder="a fraction", accept=str(ans),
+        solution=(f"$E[X] = \\int_0^1 x\\cdot{c}{xn}\\,dx = {c}\\int_0^1 x^{{{n + 1}}}\\,dx = \\frac{{{c}}}{{{n + 2}}}$. "
+                  f"The density piles up near $1$, so the mean is above $\\frac12$."),
+    )
+
+
+@quiz("continuous-random-variables")
+def normal_table(rng: random.Random) -> Question:
+    mu, sd = rng.choice([(100, 15), (70, 10), (50, 5), (500, 100), (20, 4)])
+    kind = rng.choice(["below", "above", "between"])
+    z1 = rng.choice([0.5, 1, 1.5, 2])
+    table = ", ".join(f"\\Phi({z:g}) = {_PHI[z]}" for z in sorted(_PHI))
+    if kind == "below":
+        x = mu + z1 * sd; ans = _PHI[z1]
+        q, sol = f"P(X < {x:g})", f"$z = \\frac{{{x:g} - {mu}}}{{{sd}}} = {z1:g}$, so $P = \\Phi({z1:g}) = {ans}$."
+    elif kind == "above":
+        x = mu + z1 * sd; ans = round(1 - _PHI[z1], 4)
+        q, sol = f"P(X > {x:g})", f"$z = {z1:g}$, so $P = 1 - \\Phi({z1:g}) = 1 - {_PHI[z1]} = {ans}$."
+    else:
+        z2 = rng.choice([v for v in (0.5, 1, 1.5, 2) if v != z1])
+        lo, hi = mu - z1 * sd, mu + z2 * sd; ans = round(_PHI[z2] - (1 - _PHI[z1]), 4)
+        q = f"P({lo:g} < X < {hi:g})"
+        sol = (f"The $z$ values are $-{z1:g}$ and ${z2:g}$. $P = \\Phi({z2:g}) - \\Phi(-{z1:g}) = {_PHI[z2]} - (1 - {_PHI[z1]}) = {ans}$, "
+               f"using $\\Phi(-z) = 1 - \\Phi(z)$.")
+    return Question(
+        prompt=f"$X \\sim \\mathcal N({mu}, {sd}^2)$. Find ${q}$. Use ${table}$.",
+        kind="number", answer=ans, placeholder="e.g. 0.8413", accept=str(ans),
+        solution=sol,
+    )
+
+
+# ---------------------------------------------------------------- joint distributions
+
+def _joint_table(rng: random.Random, independent: bool | None = None):
+    """A 2×2 joint table for X, Y ∈ {0, 1} with entries in twentieths. Returns {(x, y): F}."""
+    if independent:
+        px1, py1 = F(rng.randint(1, 3), 4), F(rng.randint(1, 4), 5)
+        return {(x, y): (px1 if x else 1 - px1) * (py1 if y else 1 - py1) for x in (0, 1) for y in (0, 1)}
+    while True:
+        cuts = sorted(rng.sample(range(1, 20), 3))
+        w = [cuts[0], cuts[1] - cuts[0], cuts[2] - cuts[1], 20 - cuts[2]]
+        t = {(0, 0): F(w[0], 20), (0, 1): F(w[1], 20), (1, 0): F(w[2], 20), (1, 1): F(w[3], 20)}
+        px1, py1 = t[1, 0] + t[1, 1], t[0, 1] + t[1, 1]
+        if independent is None or t[1, 1] != px1 * py1:
+            return t
+
+
+def _joint_tex(t) -> str:
+    c = lambda v: f"{float(v):g}"
+    return (f"\\begin{{array}}{{c|cc}} & Y = 0 & Y = 1 \\\\ \\hline X = 0 & {c(t[0, 0])} & {c(t[0, 1])} \\\\ "
+            f"X = 1 & {c(t[1, 0])} & {c(t[1, 1])} \\end{{array}}")
+
+
+@quiz("joint-distributions")
+def joint_marginal(rng: random.Random) -> Question:
+    t = _joint_table(rng)
+    var, val = rng.choice(["X", "Y"]), rng.choice([0, 1])
+    cells = [(val, y) for y in (0, 1)] if var == "X" else [(x, val) for x in (0, 1)]
+    ans = sum(t[c] for c in cells)
+    return Question(
+        prompt=f"The joint pmf of $X$ and $Y$ is $${_joint_tex(t)}$$ What is $P({var} = {val})$?",
+        kind="number", answer=ans, placeholder="e.g. 0.45", accept=f"{float(ans):g}",
+        solution=f"Add the {'row' if var == 'X' else 'column'} for ${var} = {val}$: ${' + '.join(f'{float(t[c]):g}' for c in cells)} = {float(ans):g}$.",
+    )
+
+
+@quiz("joint-distributions")
+def joint_conditional(rng: random.Random) -> Question:
+    t = _joint_table(rng)
+    x = rng.choice([0, 1])
+    row = t[x, 0] + t[x, 1]
+    ans = t[x, 1] / row
+    return Question(
+        prompt=f"The joint pmf of $X$ and $Y$ is $${_joint_tex(t)}$$ What is $P(Y = 1 \\mid X = {x})$?",
+        kind="number", answer=ans, placeholder="a fraction or decimal", accept=str(ans),
+        solution=(f"$P(X = {x}) = {float(t[x, 0]):g} + {float(t[x, 1]):g} = {float(row):g}$. "
+                  f"So $P(Y = 1 \\mid X = {x}) = \\frac{{{float(t[x, 1]):g}}}{{{float(row):g}}} = {_ftex(ans)}$."),
+    )
+
+
+@quiz("joint-distributions")
+def joint_covariance(rng: random.Random) -> Question:
+    t = _joint_table(rng)
+    px1, py1 = t[1, 0] + t[1, 1], t[0, 1] + t[1, 1]
+    ans = t[1, 1] - px1 * py1
+    return Question(
+        prompt=f"The joint pmf of $X$ and $Y$ is $${_joint_tex(t)}$$ What is $\\operatorname{{Cov}}(X, Y)$?",
+        kind="number", answer=ans, placeholder="e.g. 0.06", accept=f"{float(ans):g}",
+        solution=(f"$E[X] = P(X = 1) = {float(px1):g}$ and $E[Y] = P(Y = 1) = {float(py1):g}$. "
+                  f"Only $(1, 1)$ contributes to $E[XY]$, so $E[XY] = {float(t[1, 1]):g}$. "
+                  f"$\\operatorname{{Cov}} = {float(t[1, 1]):g} - {float(px1):g}\\times{float(py1):g} = {float(ans):g}$."),
+    )
+
+
+@quiz("joint-distributions")
+def joint_independent(rng: random.Random) -> Question:
+    indep = rng.random() < 0.5
+    t = _joint_table(rng, independent=indep)
+    px1, py1 = t[1, 0] + t[1, 1], t[0, 1] + t[1, 1]
+    why = (f"Every cell equals the product of its marginals; for example $P(X = 1)P(Y = 1) = {float(px1):g}\\times{float(py1):g} = {float(t[1, 1]):g}$."
+           if indep else
+           f"$P(X = 1)P(Y = 1) = {float(px1):g}\\times{float(py1):g} = {float(px1 * py1):g}$, but $p(1, 1) = {float(t[1, 1]):g}$. One mismatched cell is enough.")
+    return Question(
+        prompt=f"The joint pmf of $X$ and $Y$ is $${_joint_tex(t)}$$ Are $X$ and $Y$ independent?",
+        kind="choice", answer=0 if indep else 1, choices=["Yes, independent", "No, dependent"],
+        solution=why,
+    )
+
+
+@quiz("joint-distributions")
+def variance_of_sum(rng: random.Random) -> Question:
+    vx, vy = rng.randint(1, 9), rng.randint(1, 9)
+    rho = rng.choice([F(-1, 2), F(1, 2), F(1, 4), F(-1, 4), F(0)])
+    sx, sy = math.sqrt(vx), math.sqrt(vy)
+    cov = float(rho) * sx * sy
+    sign = rng.choice([1, -1])
+    ans = vx + vy + 2 * sign * cov
+    op = "+" if sign > 0 else "-"
+    return Question(
+        prompt=(f"$\\operatorname{{Var}}(X) = {vx}$, $\\operatorname{{Var}}(Y) = {vy}$ and the correlation is $\\rho = {_ftex(rho) if rho >= 0 else '-' + _ftex(-rho)}$. "
+                f"Find $\\operatorname{{Var}}(X {op} Y)$. Give 3 significant figures if it isn't whole."),
+        kind="number", answer=ans, placeholder="a number",
+        solution=(f"$\\operatorname{{Cov}}(X, Y) = \\rho\\,\\sigma_X\\sigma_Y = {float(rho):g}\\times\\sqrt{{{vx}}}\\times\\sqrt{{{vy}}} \\approx {cov:.4g}$. "
+                  f"Then $\\operatorname{{Var}}(X {op} Y) = \\operatorname{{Var}}X + \\operatorname{{Var}}Y {op} 2\\operatorname{{Cov}}(X, Y) = {vx} + {vy} {op} 2({cov:.4g}) \\approx {ans:.4g}$."),
+    )
+
+
+# ---------------------------------------------------------------- limit theorems
+
+@quiz("limit-theorems")
+def markov_bound(rng: random.Random) -> Question:
+    mean = rng.choice([2, 5, 10, 20, 50, 100])
+    a = mean * rng.choice([2, 3, 4, 5, 8, 10])
+    ans = F(mean, a)
+    return Question(
+        prompt=f"A non-negative random variable has mean ${mean}$. What upper bound does Markov's inequality give for $P(X \\ge {a})$?",
+        kind="number", answer=ans, placeholder="a fraction", accept=str(ans),
+        solution=f"$P(X \\ge a) \\le \\frac{{E[X]}}{{a}} = \\frac{{{mean}}}{{{a}}} = {_ftex(ans)}$.",
+    )
+
+
+@quiz("limit-theorems")
+def chebyshev_bound(rng: random.Random) -> Question:
+    mu, sd = rng.choice([(50, 5), (100, 10), (20, 2), (70, 8), (0, 3)])
+    k = rng.choice([2, 3, 4, 5])
+    ans = F(1, k * k)
+    return Question(
+        prompt=f"$X$ has mean ${mu}$ and standard deviation ${sd}$. What upper bound does Chebyshev's inequality give for $P(|X - {mu}| \\ge {k * sd})$?",
+        kind="number", answer=ans, placeholder="a fraction", accept=str(ans),
+        solution=f"${k * sd}$ is $k = {k}$ standard deviations, so $P(|X - \\mu| \\ge k\\sigma) \\le \\frac{{1}}{{k^2}} = {_ftex(ans)}$.",
+    )
+
+
+@quiz("limit-theorems")
+def variance_of_mean(rng: random.Random) -> Question:
+    var, n = rng.choice([4, 9, 16, 25, 36, 100]), rng.choice([4, 9, 16, 25, 100])
+    ans = math.sqrt(var / n)
+    return Question(
+        prompt=(f"Each of $n = {n}$ independent measurements has variance ${var}$. What is the standard deviation of their average? "
+                f"Give 3 significant figures if it isn't whole."),
+        kind="number", answer=ans, placeholder="a number",
+        solution=(f"$\\operatorname{{Var}}(\\bar X) = \\frac{{\\sigma^2}}{{n}} = \\frac{{{var}}}{{{n}}}$, so the standard deviation is "
+                  f"$\\frac{{\\sigma}}{{\\sqrt n}} = \\frac{{{math.isqrt(var)}}}{{{math.isqrt(n)}}} = {ans:.4g}$."),
+    )
+
+
+@quiz("limit-theorems")
+def chebyshev_sample_size(rng: random.Random) -> Question:
+    eps, delta = rng.choice([F(1, 10), F(1, 20), F(1, 5)]), rng.choice([F(1, 10), F(1, 20), F(1, 4)])
+    n = F(1, 4) / (eps * eps * delta)
+    return Question(
+        prompt=(f"You flip a coin with unknown bias $p$, $n$ times. Using Chebyshev and $p(1 - p) \\le \\frac14$, how large must $n$ be to guarantee "
+                f"$P(|\\bar X_n - p| \\ge {float(eps):g}) \\le {float(delta):g}$?"),
+        kind="number", answer=n, placeholder="a whole number",
+        solution=(f"Chebyshev gives $P(|\\bar X_n - p| \\ge \\varepsilon) \\le \\frac{{p(1-p)}}{{n\\varepsilon^2}} \\le \\frac{{1}}{{4n\\varepsilon^2}}$. "
+                  f"Set $\\frac{{1}}{{4n({float(eps):g})^2}} \\le {float(delta):g}$: $n \\ge \\frac{{1}}{{4\\times{float(eps * eps):g}\\times{float(delta):g}}} = {n}$."),
+    )
+
+
+@quiz("limit-theorems")
+def hoeffding_value(rng: random.Random) -> Question:
+    n, eps = rng.choice([(200, 0.05), (500, 0.05), (1000, 0.05), (100, 0.1), (200, 0.1), (500, 0.1), (1000, 0.03)])
+    ans = 2 * math.exp(-2 * n * eps * eps)
+    return Question(
+        prompt=(f"$n = {n}$ independent coin flips, each $0$ or $1$. What bound does Hoeffding's inequality give for $P(|\\bar X_n - p| \\ge {eps:g})$? "
+                f"Give 3 significant figures."),
+        kind="number", answer=ans, placeholder="e.g. 0.271",
+        solution=f"$2e^{{-2n\\varepsilon^2}} = 2e^{{-2\\times{n}\\times{eps * eps:g}}} = 2e^{{-{2 * n * eps * eps:g}}} \\approx {ans:.3g}$.",
+    )
+
+
+# ---------------------------------------------------------------- probability in algorithms
+
+@quiz("randomised-algorithms")
+def expected_collisions(rng: random.Random) -> Question:
+    n, m = rng.choice([10, 20, 30, 50, 100]), rng.choice([50, 100, 200, 1000])
+    ans = F(n * (n - 1), 2 * m)
+    return Question(
+        prompt=f"${n}$ keys are hashed uniformly and independently into ${m}$ buckets. What is the expected number of pairs of keys that collide?",
+        kind="number", answer=ans, placeholder="a number or fraction", accept=f"{float(ans):g}",
+        solution=(f"There are $\\binom{{{n}}}{{2}} = {n * (n - 1) // 2}$ pairs, and each collides with probability $\\frac{{1}}{{{m}}}$. "
+                  f"By linearity, the expected number is $\\frac{{{n * (n - 1) // 2}}}{{{m}}} = {float(ans):g}$."),
+    )
+
+
+@quiz("randomised-algorithms")
+def birthday_no_collision(rng: random.Random) -> Question:
+    k, m = rng.choice([(10, 365), (23, 365), (30, 365), (40, 365), (100, 10000), (1000, 10 ** 6), (50, 1000)])
+    ans = math.exp(-k * (k - 1) / (2 * m))
+    return Question(
+        prompt=(f"${k}$ keys are hashed uniformly into $m = {m}$ buckets. Using $P(\\text{{no collision}}) \\approx e^{{-k(k-1)/2m}}$, "
+                f"estimate the probability that there's **no** collision. Give 3 significant figures."),
+        kind="number", answer=ans, placeholder="e.g. 0.500",
+        solution=f"$\\frac{{k(k-1)}}{{2m}} = \\frac{{{k}\\cdot{k - 1}}}{{{2 * m}}} \\approx {k * (k - 1) / (2 * m):.4g}$, so $P \\approx e^{{-{k * (k - 1) / (2 * m):.4g}}} \\approx {ans:.3g}$.",
+    )
+
+
+@quiz("randomised-algorithms")
+def coupon_collector(rng: random.Random) -> Question:
+    m = rng.randint(2, 8)
+    Hm = sum(F(1, i) for i in range(1, m + 1))
+    ans = m * Hm
+    return Question(
+        prompt=f"Keys are hashed uniformly into ${m}$ buckets. What is the expected number of keys until every bucket has been hit? Give an exact fraction.",
+        kind="number", answer=ans, placeholder="a fraction", accept=str(ans),
+        solution=(f"It's $mH_m = {m}\\left({' + '.join('1' if i == 1 else f'\\tfrac1{{{i}}}' for i in range(1, m + 1))}\\right) = {m}\\cdot{_ftex(Hm)} = {_ftex(ans)}$ "
+                  f"$\\approx {float(ans):.4g}$. Each new bucket is a geometric wait, and the waits add."),
+    )
+
+
+@quiz("randomised-algorithms")
+def quicksort_pair(rng: random.Random) -> Question:
+    n = rng.randint(8, 20)
+    i = rng.randint(1, n - 2)
+    j = rng.randint(i + 2, n)
+    ans = F(2, j - i + 1)
+    return Question(
+        prompt=(f"Randomised quicksort sorts ${n}$ distinct numbers. What is the probability that the ${i}$th smallest and the ${j}$th smallest "
+                f"are ever compared?"),
+        kind="number", answer=ans, placeholder="a fraction", accept=str(ans),
+        solution=(f"They're compared exactly when the first pivot chosen from the ${j - i + 1}$ values ranked ${i}$ to ${j}$ is one of the two. "
+                  f"Every value in that range is equally likely to be first, so $P = \\frac{{2}}{{{j - i + 1}}} = {_ftex(ans)}$."),
+    )
+
+
+@quiz("randomised-algorithms")
+def amplification(rng: random.Random) -> Question:
+    d, t = rng.choice([F(1, 2), F(1, 3), F(1, 4)]), rng.randint(2, 6)
+    ans = d ** t
+    return Question(
+        prompt=(f"A Monte Carlo test wrongly says \"prime\" for a composite with probability at most ${_ftex(d)}$ per run, independently. "
+                f"The input is composite. What is the largest possible probability that all ${t}$ runs say \"prime\"?"),
+        kind="number", answer=ans, placeholder="a fraction", accept=str(ans),
+        solution=f"It's wrong only if all ${t}$ independent runs are wrong: $\\left({_ftex(d)}\\right)^{{{t}}} = {_ftex(ans)}$.",
+    )
+
+
+@quiz("randomised-algorithms")
+def empty_buckets(rng: random.Random) -> Question:
+    m = rng.choice([10, 50, 100, 1000])
+    n = m * rng.choice([1, 2, 3])
+    ans = m * (1 - 1 / m) ** n
+    return Question(
+        prompt=f"${n}$ keys are hashed uniformly into ${m}$ buckets. What is the expected number of empty buckets? Give 3 significant figures.",
+        kind="number", answer=ans, placeholder="a number",
+        solution=(f"Each bucket misses every key with probability $(1 - \\frac{{1}}{{{m}}})^{{{n}}}$, so by linearity the expected count is "
+                  f"${m}(1 - \\frac{{1}}{{{m}}})^{{{n}}} \\approx {ans:.4g}$. That's close to $m\\,e^{{-n/m}} = {m * math.exp(-n / m):.4g}$."),
+    )
