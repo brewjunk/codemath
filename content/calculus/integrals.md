@@ -36,6 +36,14 @@ $$A'(x) = f(x).$$
 
 Toggle the amber area function in the interactive. Where $f$ is positive, $A$ rises; where $f$ is negative, $A$ falls; where $f$ crosses zero, $A$ has a peak or valley. The *rate* at which area accumulates is the height of the curve.
 
+<div class="example" markdown="1">
+#### Differentiate $G(x) = \int_0^{x^2} \cos t\,dt$
+
+1. $G$ is the area function $A(u) = \int_0^u \cos t\,dt$, evaluated at $u = x^2$.
+2. Part 1 gives $A'(u) = \cos u$, so the chain rule gives $G'(x) = A'(x^2)\cdot\dfrac{d}{dx}x^2 = 2x\cos(x^2)$.
+3. Check with Part 2: $G(x) = \sin(x^2) - \sin 0 = \sin(x^2)$, whose derivative is $2x\cos(x^2)$. ✓
+</div>
+
 **Part 2.** If $F$ is any antiderivative of $f$ (so $F' = f$), then
 
 $$\int_a^b f(x)\,dx = F(b) - F(a) = \Big[F(x)\Big]_a^b.$$

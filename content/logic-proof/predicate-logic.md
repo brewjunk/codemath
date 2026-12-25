@@ -48,7 +48,7 @@ With two variables, **order matters**:
 The second implies the first, but not the other way round. In the *Nested quantifiers* grid, $\forall x\,\exists y$ means every row has a ♥, while $\exists y\,\forall x$ means some whole column is ♥.
 
 <div class="example" markdown="1">
-#### The definition of a limit, negated
+#### The definition of a limit, negated ([Limits](/calculus/limits) explains the definition itself)
 
 1. $\lim_{x\to a} f(x) = L$ means $\forall\varepsilon > 0\;\exists\delta > 0\;\forall x\;(0 < \lvert x - a\rvert < \delta \to \lvert f(x) - L\rvert < \varepsilon)$.
 2. Negate it, flipping each quantifier: $\exists\varepsilon > 0\;\forall\delta > 0\;\exists x\;(0 < \lvert x - a\rvert < \delta \land \lvert f(x) - L\rvert \ge \varepsilon)$.

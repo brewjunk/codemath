@@ -7,7 +7,7 @@ import secrets
 from datetime import date
 from pathlib import Path
 
-from flask import Flask, abort, jsonify, render_template, request
+from flask import Flask, abort, jsonify, redirect, render_template, request
 
 from . import auth, quiz
 from .content import Library, render_markdown
@@ -88,6 +88,10 @@ def create_app(test_config: dict | None = None) -> Flask:
     def topic(section_slug: str, topic_slug: str):
         t = library.topic(section_slug, topic_slug)
         if not t:
+            # Topic slugs are unique site-wide, so a topic that moved section keeps working at its old URL.
+            moved = next((m for m in library.ordered_all() if m.slug == topic_slug), None)
+            if moved:
+                return redirect(moved.url, 301)
             abort(404)
         if not t.ready:
             return render_template("coming_soon.html", topic=t), 200

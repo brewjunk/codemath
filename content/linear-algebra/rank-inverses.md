@@ -46,6 +46,17 @@ For $2 \times 2$ matrices there's a shortcut:
 
 $$\begin{pmatrix}a & b\\ c & d\end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix}d & -b\\ -c & a\end{pmatrix}.$$
 
+<div class="example" markdown="1">
+#### Invert $A = \begin{pmatrix}2 & 1\\ 5 & 3\end{pmatrix}$ with $[A \mid I]$
+
+1. Start with $\left[\begin{array}{rr|rr} 2 & 1 & 1 & 0 \\ 5 & 3 & 0 & 1 \end{array}\right]$.
+2. $R_1 \leftarrow \tfrac12R_1$: $\left[\begin{array}{rr|rr} 1 & \tfrac12 & \tfrac12 & 0 \\ 5 & 3 & 0 & 1 \end{array}\right]$.
+3. $R_2 \leftarrow R_2 - 5R_1$, then $R_2 \leftarrow 2R_2$: $\left[\begin{array}{rr|rr} 1 & \tfrac12 & \tfrac12 & 0 \\ 0 & 1 & -5 & 2 \end{array}\right]$.
+4. $R_1 \leftarrow R_1 - \tfrac12R_2$: $\left[\begin{array}{rr|rr} 1 & 0 & 3 & -1 \\ 0 & 1 & -5 & 2 \end{array}\right]$.
+5. So $A^{-1} = \begin{pmatrix}3 & -1\\ -5 & 2\end{pmatrix}$. The shortcut agrees: $\det A = 6 - 5 = 1$, and swapping and negating gives the same matrix.
+6. Check: $AA^{-1} = \begin{pmatrix}6 - 5 & -2 + 2\\ 15 - 15 & -5 + 6\end{pmatrix} = I$. ✓
+</div>
+
 ## The invertible matrix theorem
 
 For a square $n \times n$ matrix, all of these are equivalent:

@@ -46,6 +46,17 @@ Step through *Row reduction* in the interactive. Each step names its operation, 
 4. Back-substitute: $x + 4 = 5$, so $x = 1$. The solution is $(1, 2)$.
 </div>
 
+<div class="example" markdown="1">
+#### The $3\times3$ system above
+
+1. Start from the augmented matrix $\left[\begin{array}{rrr|r} 1 & 1 & 1 & 6 \\ 0 & 2 & 5 & -4 \\ 2 & 5 & -1 & 27 \end{array}\right]$.
+2. $R_3 \leftarrow R_3 - 2R_1$ gives $[\,0\;\;3\;{-3} \mid 15\,]$. Then $R_3 \leftarrow \tfrac13R_3$ gives $[\,0\;\;1\;{-1} \mid 5\,]$.
+3. Swap $R_2$ and $R_3$, so that the pivot in column 2 is $1$: $\left[\begin{array}{rrr|r} 1 & 1 & 1 & 6 \\ 0 & 1 & -1 & 5 \\ 0 & 2 & 5 & -4 \end{array}\right]$.
+4. $R_3 \leftarrow R_3 - 2R_2$ gives $[\,0\;\;0\;\;7 \mid -14\,]$. That's row echelon form.
+5. Back-substitute: $7z = -14$ gives $z = -2$. Then $y - z = 5$ gives $y = 3$, and $x + y + z = 6$ gives $x = 5$.
+6. Check in the third original equation: $2(5) + 5(3) - (-2) = 27$. ✓
+</div>
+
 ## Reading the outcome
 
 After elimination:
@@ -74,6 +85,15 @@ where $A_i$ is $A$ with column $i$ replaced by $\mathbf b$. For $ax + by = e$, $
 $$x = \frac{ed - bf}{ad - bc},\qquad y = \frac{af - ec}{ad - bc}.$$
 
 It's elegant and handy for $2 \times 2$ systems by hand, but far slower than elimination for large ones.
+
+<div class="example" markdown="1">
+#### Cramer's rule for $2x + 3y = 8$, $x - y = -1$
+
+1. $\det A = \begin{vmatrix} 2 & 3 \\ 1 & -1 \end{vmatrix} = -2 - 3 = -5$, which isn't zero, so there's a unique solution.
+2. Replace column 1 with $\mathbf b$: $\det A_1 = \begin{vmatrix} 8 & 3 \\ -1 & -1 \end{vmatrix} = -8 + 3 = -5$, so $x = \frac{-5}{-5} = 1$.
+3. Replace column 2 with $\mathbf b$: $\det A_2 = \begin{vmatrix} 2 & 8 \\ 1 & -1 \end{vmatrix} = -2 - 8 = -10$, so $y = \frac{-10}{-5} = 2$.
+4. Check: $2 + 6 = 8$ and $1 - 2 = -1$. ✓
+</div>
 
 !!! warning "Common trap"
     A row of zeros $[\,0\;0\;0 \mid 0\,]$ is harmless: it says $0 = 0$. It's $[\,0\;0\;0 \mid 5\,]$ that means no solution.

@@ -35,7 +35,7 @@
 | "All $P$ are $Q$" | $\forall x\,(P(x) \to Q(x))$ |
 | "Some $P$ is $Q$" | $\exists x\,(P(x) \land Q(x))$ |
 | Order matters | $\exists y\,\forall x\,P(x, y) \Rightarrow \forall x\,\exists y\,P(x, y)$, but not conversely |
-| Modus ponens / tollens | $p \to q,\ p \vdash q;\quad p \to q,\ \lnot q \vdash \lnot p$ |
+| Modus ponens / tollens | $p \to q,\ p \vdash q;\quad p \to q,\ \lnot q \vdash \lnot p$ $\;$ ($\vdash$ reads "therefore": from the premises on the left, conclude the right) |
 
 ## Sets
 
@@ -49,19 +49,6 @@
 | Power set | $\lvert\mathcal P(A)\rvert = 2^{\lvert A\rvert}$ |
 | Cartesian product | $\lvert A \times B\rvert = \lvert A\rvert\,\lvert B\rvert$ |
 | Difference | $A \setminus B = A \cap \overline B$ |
-
-## Countability & infinity
-
-[Lesson →](/logic-proof/countability)
-
-| | |
-|---|---|
-| Same size | $\lvert A\rvert = \lvert B\rvert \iff$ there is a bijection $A \to B$ |
-| Countable | finite, or in bijection with $\mathbb N$ (listable) |
-| Countable sets | $\mathbb N, \mathbb Z, \mathbb Q, \mathbb N\times\mathbb N$, finite strings, programs |
-| Uncountable sets | $\mathbb R$, $[0, 1]$, infinite binary sequences, $\mathcal P(\mathbb N)$ |
-| Cantor pairing | $\langle i, j\rangle = \frac{(i + j)(i + j + 1)}{2} + j$ |
-| Cantor's theorem | $\lvert\mathcal P(S)\rvert > \lvert S\rvert$ for every set $S$ |
 
 ## Proof techniques
 

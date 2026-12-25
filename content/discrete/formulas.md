@@ -11,6 +11,19 @@
 | Number of functions $A \to B$ | $\lvert B\rvert^{\lvert A\rvert}$ |
 | Relations on an $n$-set | $2^{n^2}$ |
 
+## Countability & infinity
+
+[Lesson →](/discrete/countability)
+
+| | |
+|---|---|
+| Same size | $\lvert A\rvert = \lvert B\rvert \iff$ there is a bijection $A \to B$ |
+| Countable | finite, or in bijection with $\mathbb N$ (listable) |
+| Countable sets | $\mathbb N, \mathbb Z, \mathbb Q, \mathbb N\times\mathbb N$, finite strings, programs |
+| Uncountable sets | $\mathbb R$, $[0, 1]$, infinite binary sequences, $\mathcal P(\mathbb N)$ |
+| Cantor pairing | $\langle i, j\rangle = \frac{(i + j)(i + j + 1)}{2} + j$ |
+| Cantor's theorem | $\lvert\mathcal P(S)\rvert > \lvert S\rvert$ for every set $S$ |
+
 ## Partial orders
 
 [Lesson →](/discrete/partial-orders)

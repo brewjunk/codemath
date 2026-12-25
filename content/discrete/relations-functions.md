@@ -41,7 +41,7 @@ A relation that is reflexive, **anti**symmetric and transitive is a **partial or
 <div class="example" markdown="1">
 #### Congruence mod 3 on $\{1, \dots, 7\}$
 
-1. $a \sim b$ iff $3 \mid (a - b)$.
+1. $a \sim b$ iff $3 \mid (a - b)$. Here $3 \mid m$ reads "$3$ divides $m$": $m = 3k$ for some integer $k$.
 2. It's reflexive ($3 \mid 0$), symmetric (if $3 \mid (a - b)$ then $3 \mid (b - a)$) and transitive (add the two differences).
 3. The classes are $\{3, 6\}$, $\{1, 4, 7\}$ and $\{2, 5\}$, one for each remainder.
 </div>

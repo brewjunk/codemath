@@ -32,6 +32,8 @@ From these:
 | Monotonicity | $A \subseteq B \Rightarrow P(A) \le P(B)$ |
 | Union bound | $P(A \cup B) \le P(A) + P(B)$ |
 
+**The union bound** works for any number of events, with no independence needed: $P(A_1 \cup \cdots \cup A_n) \le \sum P(A_i)$. For example, if each of 10 servers fails with probability $0.01$, then $P(\text{some server fails}) \le 10 \times 0.01 = 0.1$. If the failures happen to be independent, the exact answer is $1 - 0.99^{10} \approx 0.0956$, so the bound is close.
+
 !!! idea "Key idea"
     "At least one" problems are almost always easier through the complement:
     $$P(\text{at least one}) = 1 - P(\text{none}).$$

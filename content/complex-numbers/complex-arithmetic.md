@@ -65,7 +65,7 @@ $$\frac{z}{w} = \frac{z\,\bar w}{|w|^2}.$$
 
 $$i^1 = i,\quad i^2 = -1,\quad i^3 = -i,\quad i^4 = 1,\quad i^5 = i,\ \dots$$
 
-The powers cycle with period 4, which is four quarter turns round the circle. To find $i^n$, reduce $n \bmod 4$.
+The powers cycle with period 4, which is four quarter turns round the circle. To find $i^n$, reduce $n \bmod 4$: the remainder when $n$ is divided by $4$. For example, $i^{27} = i^{3} = -i$, because $27 = 4\cdot6 + 3$.
 
 !!! warning "Common trap"
     $\sqrt{a}\sqrt{b} = \sqrt{ab}$ fails for negative numbers. $\sqrt{-1}\sqrt{-1} = i\cdot i = -1$, but $\sqrt{(-1)(-1)} = 1$. Work with $i$ explicitly rather than with square roots of negatives.

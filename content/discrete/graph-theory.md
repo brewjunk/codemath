@@ -9,6 +9,10 @@ quiz: true
 
 A **graph** $G = (V, E)$ is a set of **vertices** and a set of **edges**, each edge joining two vertices. Graphs model anything with connections: road networks, social networks, the web, circuits, dependencies and state machines.
 
+A graph is **simple** if it has no loops (edges from a vertex to itself) and at most one edge between any two vertices. All graphs on this page are simple unless stated otherwise.
+
+Some families have names: $K_n$ is the **complete graph** on $n$ vertices, with every pair joined. $C_n$ is the **cycle** on $n \ge 3$ vertices, joined in a ring. $K_{m,n}$ is the **complete bipartite graph**: $m$ vertices on one side, $n$ on the other, and every left vertex joined to every right one.
+
 The **degree** $\deg(v)$ is the number of edges at $v$. The interactive shows it as `d3` and so on. Build your own graph:
 
 - Click empty space (*Add vertex*) to place a vertex.
@@ -21,9 +25,17 @@ $$\sum_{v \in V}\deg(v) = 2|E|.$$
 
 Every edge has two ends, so it adds 2 to the degree total. One consequence: **the number of odd-degree vertices is always even.**
 
+<div class="example" markdown="1">
+#### The handshake lemma at work
+
+1. A graph has degrees $3, 3, 2, 2, 2$. The total is $12 = 2|E|$, so it has $|E| = 6$ edges.
+2. Can 9 people each shake hands with exactly 3 others? The degree total would be $9 \times 3 = 27$, which is odd. It must be even, so **no**.
+3. $K_n$: every vertex has degree $n - 1$, so $2|E| = n(n - 1)$ and $|E| = \binom n2$.
+</div>
+
 ## Walks, paths, connectivity
 
-A **path** follows edges from vertex to vertex without repeating a vertex. A **cycle** is a closed route of length at least 3 that repeats no vertex, except that it ends where it started. A graph is **connected** if every pair of vertices is joined by a path. A connected graph with no cycles is a **tree**. A tree on $n$ vertices always has exactly $n - 1$ edges.
+A **walk** is any sequence of vertices in which each consecutive pair is joined by an edge; vertices and edges may repeat. A **path** is a walk that doesn't repeat a vertex. A **cycle** is a closed route of length at least 3 that repeats no vertex, except that it ends where it started. A graph is **connected** if every pair of vertices is joined by a path. A connected graph with no cycles is a **tree**. A tree on $n$ vertices always has exactly $n - 1$ edges.
 
 ## Traversal: BFS and DFS
 
@@ -62,7 +74,7 @@ A **proper colouring** gives adjacent vertices different colours. The **chromati
 1. $\chi(K_n) = n$: every vertex touches every other.
 2. An even cycle $C_6$ alternates two colours, so $\chi = 2$. An odd cycle $C_5$ needs 3.
 3. Trees are bipartite: colour by depth, even or odd.
-4. The *Greedy colouring* option gives an upper bound. Greedy isn't always optimal, and computing $\chi$ exactly is NP-hard.
+4. The *Greedy colouring* option gives an upper bound. Greedy isn't always optimal, and computing $\chi$ exactly is NP-hard. (Roughly: no fast algorithm is known, and finding one would give fast algorithms for thousands of other hard problems. Complexity, in the Computation section, makes this precise.)
 </div>
 
 !!! warning "Common trap"

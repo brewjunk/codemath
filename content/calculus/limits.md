@@ -60,6 +60,16 @@ $$\forall \varepsilon > 0\;\exists \delta > 0:\quad 0 < |x - a| < \delta \Righta
 
 Switch on **Show ε band and δ** in the interactive. The amber band is $L \pm \varepsilon$, and the blue strip is the widest $\delta$ that works. Shrink $\varepsilon$ and $\delta$ shrinks too, but it never hits zero when the limit exists. For the jump function no $\delta$ works once $\varepsilon < \tfrac12$.
 
+<div class="example" markdown="1">
+#### Prove $\lim_{x \to 2}(3x + 1) = 7$ from the definition
+
+1. Given $\varepsilon > 0$, we need $|(3x + 1) - 7| < \varepsilon$.
+2. Simplify the gap: $|(3x + 1) - 7| = |3x - 6| = 3|x - 2|$.
+3. So we need $3|x - 2| < \varepsilon$, which means $|x - 2| < \varepsilon/3$. Choose $\delta = \varepsilon/3$.
+4. Check: if $0 < |x - 2| < \delta$, then $|(3x + 1) - 7| = 3|x - 2| < 3\delta = \varepsilon$. ✓
+5. For example, $\varepsilon = 0.03$ needs $\delta = 0.01$: keeping $x$ within $0.01$ of $2$ keeps $3x + 1$ within $0.03$ of $7$.
+</div>
+
 ## Continuity
 
 $f$ is **continuous at $a$** when three things hold:

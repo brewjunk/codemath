@@ -23,6 +23,13 @@ The **partial derivative** $\frac{\partial f}{\partial x}$ (also written $f_x$) 
 
 ## The gradient
 
+!!! note "Vector recap"
+    This section uses a little vector language, covered fully in [Vectors](/linear-algebra/vectors):
+    - A vector $(a, b)$ is an arrow with a direction and a length, $\sqrt{a^2 + b^2}$.
+    - A **unit vector** has length $1$.
+    - The **dot product** is $(a, b)\cdot(c, d) = ac + bd$. It is largest when the two arrows point the same way, and zero when they are perpendicular.
+    - $\mathbf r(t) = (x(t), y(t))$ is a moving point, and $\mathbf r'(t) = (x'(t), y'(t))$ is its velocity.
+
 Collect the partials into a vector:
 
 $$\nabla f = \left(\frac{\partial f}{\partial x},\; \frac{\partial f}{\partial y}\right).$$
@@ -31,6 +38,15 @@ $$\nabla f = \left(\frac{\partial f}{\partial x},\; \frac{\partial f}{\partial y
     $\nabla f$ points in the direction of **steepest ascent**, its length is that steepest slope, and it is **perpendicular to the level curves**. Drag the point in the interactive: the black arrow always crosses the amber level curve at a right angle.
 
 The **directional derivative** in the direction of a unit vector $\mathbf u$ is $D_{\mathbf u}f = \nabla f\cdot\mathbf u$. It is largest when $\mathbf u$ points along $\nabla f$ and zero along a level curve.
+
+<div class="example" markdown="1">
+#### A directional derivative of $f = x^2y + 3xy^3$ at $(1, 1)$
+
+1. From the example above, $f_x = 2xy + 3y^3 = 5$ and $f_y = x^2 + 9xy^2 = 10$ at $(1, 1)$. So $\nabla f = (5, 10)$.
+2. Take the direction $(3, 4)$. Its length is $5$, so the unit vector is $\mathbf u = (\tfrac35, \tfrac45)$.
+3. $D_{\mathbf u}f = (5, 10)\cdot(\tfrac35, \tfrac45) = 3 + 8 = 11$.
+4. The steepest possible slope is $\lVert\nabla f\rVert = \sqrt{125} \approx 11.18$, so this direction is close to the steepest one.
+</div>
 
 **Chain rule:** if $x$ and $y$ both depend on $t$, then $\frac{df}{dt} = f_x\frac{dx}{dt} + f_y\frac{dy}{dt} = \nabla f\cdot\mathbf r'(t)$.
 
@@ -65,6 +81,15 @@ To *minimise* $f$, walk downhill: repeatedly step against the gradient,
 $$\mathbf p \leftarrow \mathbf p - \eta\,\nabla f(\mathbf p),$$
 
 where $\eta$ is the **learning rate**. Press *Gradient descent* in the interactive and try different values of $\eta$.
+
+<div class="example" markdown="1">
+#### One step of gradient descent on $f = x^2 + 3y^2$
+
+1. $\nabla f = (2x, 6y)$. Start at $\mathbf p = (2, 1)$, where $f = 7$ and $\nabla f = (4, 6)$.
+2. With $\eta = 0.1$: $\mathbf p \leftarrow (2, 1) - 0.1(4, 6) = (1.6, 0.4)$.
+3. Now $f = 2.56 + 0.48 = 3.04$. It fell from $7$, heading towards the minimum at $(0, 0)$.
+4. With $\eta = 0.4$ the $y$-coordinate becomes $1 - 0.4\cdot6 = -1.4$, which is further from $0$ than it started. Too large a learning rate overshoots and diverges.
+</div>
 
 !!! warning "Common trap"
     If $\eta$ is too small, progress crawls. If it's too large, the steps overshoot, zig-zag or diverge (try $\eta > 0.33$ on $x^2 + 3y^2$). On a long, narrow valley such as Rosenbrock's function, the third preset, descent zig-zags slowly. And it only finds a **local** minimum: on the last preset, where you start decides which valley you end up in.

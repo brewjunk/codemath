@@ -56,6 +56,32 @@ $$\frac{d}{dx}\sin x = \cos x,\qquad \frac{d}{dx}\cos x = -\sin x,\qquad \frac{d
 4. Result: $$\frac{d}{dx}\sin(3x^2) = 6x\cos(3x^2).$$
 </div>
 
+<div class="example" markdown="1">
+#### Product and quotient rules: $\dfrac{d}{dx}\big(x^2 e^x\big)$ and $\dfrac{d}{dx}\dfrac{x}{x^2 + 1}$
+
+1. Product, with $f = x^2$ and $g = e^x$: $f'g + fg' = 2x\,e^x + x^2 e^x = x(x + 2)e^x$.
+2. Quotient, with $f = x$ and $g = x^2 + 1$: $\dfrac{f'g - fg'}{g^2} = \dfrac{1\cdot(x^2 + 1) - x\cdot 2x}{(x^2 + 1)^2}$.
+3. Simplify the top: $\dfrac{1 - x^2}{(x^2 + 1)^2}$. It's zero at $x = \pm1$, where the curve turns.
+</div>
+
+## Tangent lines and linear approximation
+
+The tangent line at $x = a$ passes through $(a, f(a))$ with slope $f'(a)$. Point–slope form (from Coordinates & straight lines) gives its equation:
+
+$$y = f(a) + f'(a)(x - a).$$
+
+Close to $a$, the curve and its tangent are almost the same. So the tangent gives the **linear approximation**:
+
+$$f(x) \approx f(a) + f'(a)(x - a) \qquad \text{for } x \text{ near } a.$$
+
+For example, $\sqrt{x}$ has derivative $\frac{1}{2\sqrt x}$, which is $\frac14$ at $a = 4$. So $\sqrt{4.1} \approx 2 + \frac14(0.1) = 2.025$, and the true value is $2.0248\ldots$. Newton's method (in Applications of derivatives) is this idea used over and over.
+
+## Higher derivatives
+
+Differentiate again and you get the **second derivative**, $f''(x)$ or $\dfrac{d^2f}{dx^2}$. It's the rate of change of the slope: positive where the graph curves upward, negative where it curves downward. Keep going for $f'''$, and in general the **$n$-th derivative** $f^{(n)}$. The brackets distinguish it from the power $f^n$.
+
+For $f(x) = x^3$: $f' = 3x^2$, $f'' = 6x$, $f''' = 6$, and $f^{(4)} = 0$. If $s(t)$ is position, then $s'$ is velocity and $s''$ is acceleration.
+
 ## When the derivative doesn't exist
 
 Pick $|x|$ in the interactive and put the point near $0$. Secants from the right have slope $+1$ and secants from the left have slope $-1$. The two one-sided limits disagree, so $|x|$ has **no derivative at $0$**: the graph has a corner.

@@ -44,18 +44,35 @@ $$\chi^2 = \sum_{\text{letters}} \frac{(\text{observed} - \text{expected})^2}{\t
 
 The lowest score wins. A single sentence is usually enough.
 
+<div class="example" markdown="1">
+#### Score two candidate decryptions
+
+1. Two keys give the candidates `HELLO` and `IFMMP`. For a 5-letter text the expected count of each letter is $5\times$ its English frequency: H $0.305$, E $0.635$, L $0.20$ and O $0.375$.
+2. `HELLO`: the terms for the letters present are $\frac{(1 - 0.305)^2}{0.305} + \frac{(1 - 0.635)^2}{0.635} + \frac{(2 - 0.2)^2}{0.2} + \frac{(1 - 0.375)^2}{0.375} \approx 1.58 + 0.21 + 16.2 + 1.04$. Each absent letter adds its own expected count, which comes to $3.49$ in total. So $\chi^2 \approx 22.5$.
+3. `IFMMP` uses rarer letters (F, M and P), and the same sum gives $\chi^2 \approx 50.8$.
+4. Lower is more English-like, so `HELLO` wins.
+</div>
+
 ## The Vigenère cipher
 
 To defeat frequency analysis, shift each letter by a *different* amount, cycling through a keyword:
 
 $$E(x_i) = x_i + k_{i \bmod L} \bmod 26.$$
 
-With key **LEMON**, shifts of $11, 4, 12, 14, 13$ repeat. The same plaintext letter now encrypts to several different ciphertext letters, and the frequency chart flattens out. It was called *le chiffre indéchiffrable*, the indecipherable cipher, for 300 years.
+With key **LEMON**, shifts of $11, 4, 12, 14, 13$ repeat. The same plaintext letter now encrypts to several different ciphertext letters, and the frequency chart flattens out. For example:
+
+| Plaintext | A | T | T | A | C | K | A | T | D | A | W | N |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Key | L | E | M | O | N | L | E | M | O | N | L | E |
+| Shift | 11 | 4 | 12 | 14 | 13 | 11 | 4 | 12 | 14 | 13 | 11 | 4 |
+| Ciphertext | L | X | F | O | P | V | E | F | R | N | H | R |
+
+Each column adds mod 26. For example, T is $19$, and $19 + 12 = 31 \equiv 5$, which is F. The four A's become L, O, E and N. It was called *le chiffre indéchiffrable*, the indecipherable cipher, for 300 years.
 
 <div class="example" markdown="1">
 #### Breaking Vigenère
 
-1. **Find the key length $L$.** Split the ciphertext into $L$ columns, taking every $L$-th letter. With the right $L$, each column is a Caesar cipher, so its *index of coincidence* looks like English (about $0.066$ rather than $0.038$).
+1. **Find the key length $L$.** Split the ciphertext into $L$ columns, taking every $L$-th letter. With the right $L$, each column is a Caesar cipher, so its *index of coincidence* looks like English (about $0.066$ rather than $0.038$). The index of coincidence is the chance that two letters picked at random from the text are the same: $\mathrm{IC} = \sum_{\ell} \frac{n_\ell(n_\ell - 1)}{N(N - 1)}$, where $n_\ell$ counts letter $\ell$ and $N$ is the length. Uniform random letters give $1/26 \approx 0.038$.
 2. **Crack each column** as a Caesar cipher using frequency analysis.
 3. The column shifts spell out the key.
 4. Press *Crack it* in Vigenère mode to run exactly these steps.

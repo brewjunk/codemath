@@ -36,7 +36,7 @@ For divisors, $b$ covers $a$ exactly when $b/a$ is prime. Pick different $n$ in 
 - A **lattice** is a poset where every pair has a join and a meet.
 
 !!! idea "Key idea"
-    In the divisor lattice, join = **lcm** and meet = **gcd**. In the subset lattice, join = **∪** and meet = **∩**. Click two elements in the interactive to see this.
+    In the divisor lattice, join = **lcm** (least common multiple, the smallest number both divide) and meet = **gcd** (greatest common divisor, the largest number dividing both). In the subset lattice, join = **∪** and meet = **∩**. Click two elements in the interactive to see this.
 
 <div class="example" markdown="1">
 #### Divisors of 12

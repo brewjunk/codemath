@@ -59,6 +59,15 @@ $$y_{n+1} = y_n + h\,f(x_n, y_n), \qquad x_{n+1} = x_n + h.$$
 
 The red polyline in the interactive is Euler's method. With a large $h$ it drifts away from the true curve, because each step uses the slope at the *start* of the step. Halve $h$ and the error roughly halves: Euler's method is **first-order accurate**.
 
+<div class="example" markdown="1">
+#### Euler's method for $y' = y$, $y(0) = 1$, up to $x = 1$
+
+1. Here $f(x, y) = y$, so each step is $y_{n+1} = y_n + h\,y_n = (1 + h)\,y_n$.
+2. With $h = 0.5$: $y_1 = 1.5$ at $x = 0.5$, then $y_2 = 2.25$ at $x = 1$.
+3. With $h = 0.25$: four steps give $(1.25)^4 \approx 2.441$.
+4. The exact answer is $y(1) = e \approx 2.718$. The errors are $0.468$ and $0.277$, so halving $h$ cut the error roughly in half. In general $(1 + \frac1n)^n \to e$ as the step $\frac1n \to 0$.
+</div>
+
 !!! warning "Common trap"
     When separating, dividing by $h(y)$ can lose solutions where $h(y) = 0$. For $y' = y(1-y)$, dividing by $y(1-y)$ assumes $y \ne 0, 1$, so check the constant solutions separately. In the form $y = 1/(1 + Ce^{-x})$, $y = 1$ is the case $C = 0$, but $y = 0$ is missing.
 

@@ -51,6 +51,14 @@ $$\binom{n + k - 1}{k - 1}$$
 
 ways. If every bin must get at least one, hand those out first and share the remaining $n - k$.
 
+<div class="example" markdown="1">
+#### Share 10 identical sweets among 4 children
+
+1. Here $n = 10$ stars and $k = 4$ bins, so $3$ bars. Arrange $13$ symbols and choose where the bars go: $\binom{13}{3} = 286$ ways.
+2. If every child must get at least one, give each child one sweet first. That leaves $6$ to share freely: $\binom{6 + 3}{3} = \binom93 = 84$ ways.
+3. This is the same count as the solutions of $x_1 + x_2 + x_3 + x_4 = 10$ in non-negative integers (or in positive integers, for step 2).
+</div>
+
 ## Pascal's triangle
 
 Switch to *Pascal's triangle*. Entry $k$ of row $n$ is $\binom{n}{k}$, and each entry is the sum of the two above it:
@@ -62,6 +70,15 @@ Here's why: fix one element. Subsets of size $k$ either contain it (choose the o
 $$(x + y)^n = \sum_{k=0}^{n}\binom{n}{k}x^{k}y^{n-k}.$$
 
 Colour by *odd / even* to see Sierpiński's triangle appear.
+
+<div class="example" markdown="1">
+#### The coefficient of $x^3$ in $(2x - 1)^5$
+
+1. Use the binomial theorem with $2x$ in place of $x$, $-1$ in place of $y$, and $n = 5$.
+2. The $x^3$ term has $k = 3$: $\binom53(2x)^3(-1)^{2}$.
+3. That's $10 \cdot 8x^3 \cdot 1 = 80x^3$, so the coefficient is $80$.
+4. Setting $x = y = 1$ in the theorem gives $\sum_k\binom nk = 2^n$, which is the row sums of Pascal's triangle.
+</div>
 
 ## The pigeonhole principle
 

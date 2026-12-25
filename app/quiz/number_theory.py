@@ -486,7 +486,7 @@ def primitive_root(rng: random.Random) -> Question:
         prompt=f"What is the order of ${g}$ modulo ${p}$, the smallest $k \\ge 1$ with ${g}^k \\equiv 1 \\pmod{{{p}}}$?",
         kind="number", answer=order, placeholder="order",
         solution=(f"Powers: " + ", ".join(f"${g}^{{{k}}} \\equiv {pow(g, k, p)}$" for k in range(1, order + 1))
-                  + f". So the order is ${order}$, which divides $p - 1 = {p - 1}$ (Lagrange). "
+                  + f". So the order is ${order}$, which divides $p - 1 = {p - 1}$, as it must. "
                   + ("It's a **primitive root**: its powers generate every nonzero residue." if order == p - 1 else "It is not a primitive root.")),
     )
 

@@ -23,6 +23,14 @@ $$S_n = \frac n2\big(a_1 + a_n\big) = \frac n2\big(2a + (n - 1)d\big).$$
 
 Turn on *Gauss's pairing trick* in the interactive to see why. In particular, $1 + 2 + \cdots + n = \frac{n(n+1)}{2}$.
 
+<div class="example" markdown="1">
+#### $3 + 7 + 11 + \cdots + 99$
+
+1. It's arithmetic with $a = 3$ and $d = 4$.
+2. Count the terms: solve $3 + (n - 1)4 = 99$, so $n - 1 = 24$ and $n = 25$.
+3. $S_{25} = \frac{25}{2}(3 + 99) = \frac{25}{2}\cdot102 = 1275$.
+</div>
+
 ## Geometric sequences
 
 Each term **multiplies** by a constant ratio $r$: $a_k = ar^{k-1}$.
@@ -30,6 +38,15 @@ Each term **multiplies** by a constant ratio $r$: $a_k = ar^{k-1}$.
 $$S_n = a\,\frac{1 - r^n}{1 - r} \quad (r \ne 1), \qquad S_\infty = \frac{a}{1 - r} \quad \text{if } |r| < 1.$$
 
 **Derivation:** subtract $rS_n$ from $S_n$. Everything cancels except the first term of one and the last term of the other: $S_n - rS_n = a - ar^n$.
+
+<div class="example" markdown="1">
+#### $3 + 6 + 12 + \cdots + 1536$
+
+1. It's geometric with $a = 3$ and $r = 2$.
+2. Count the terms: $3\cdot2^{n-1} = 1536$ gives $2^{n-1} = 512 = 2^9$, so $n = 10$.
+3. $S_{10} = 3\cdot\frac{1 - 2^{10}}{1 - 2} = 3(2^{10} - 1) = 3\cdot1023 = 3069$.
+4. A doubling array that grows to size $n$ copies $1 + 2 + 4 + \cdots + n < 2n$ elements in total. That's why appending to it is $O(1)$ on average.
+</div>
 
 !!! idea "Key idea"
     An infinite geometric sum **converges** exactly when $|r| < 1$. In the interactive, set $r = 0.5$ and watch the red partial sums level off at the green limit. Then try $r = 1.1$ and they run away.

@@ -36,6 +36,15 @@ $$r_1e^{i\theta_1}\cdot r_2e^{i\theta_2} = r_1r_2\,e^{i(\theta_1 + \theta_2)}.$$
 
 **Multiply the lengths, add the angles.** Dividing divides the lengths and subtracts the angles. This is the geometric meaning of complex multiplication that the arithmetic topic hinted at.
 
+<div class="example" markdown="1">
+#### Divide $\dfrac{2 + 2\sqrt3\,i}{1 + i}$ in polar form
+
+1. Top: $|2 + 2\sqrt3\,i| = \sqrt{4 + 12} = 4$, at angle $\frac\pi3$. Bottom: $|1 + i| = \sqrt2$, at angle $\frac\pi4$.
+2. Divide the lengths: $\frac4{\sqrt2} = 2\sqrt2$. Subtract the angles: $\frac\pi3 - \frac\pi4 = \frac\pi{12}$.
+3. So the quotient is $2\sqrt2\,e^{i\pi/12}$.
+4. Check in rectangular form: multiplying top and bottom by $1 - i$ gives $(1 + \sqrt3) + (\sqrt3 - 1)i$, whose length is $\sqrt{(1 + \sqrt3)^2 + (\sqrt3 - 1)^2} = \sqrt8 = 2\sqrt2$. ✓
+</div>
+
 ## De Moivre's theorem: powers
 
 Apply the rule repeatedly:

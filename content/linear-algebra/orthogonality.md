@@ -26,7 +26,7 @@ Gram–Schmidt turns any basis $\mathbf v_1, \mathbf v_2, \dots$ into an orthono
 
 $$\mathbf u_1 = \mathbf v_1,\qquad \mathbf u_2 = \mathbf v_2 - \text{proj}_{\mathbf u_1}\mathbf v_2,\qquad \mathbf u_3 = \mathbf v_3 - \text{proj}_{\mathbf u_1}\mathbf v_3 - \text{proj}_{\mathbf u_2}\mathbf v_3, \;\dots$$
 
-Then $\mathbf q_i = \mathbf u_i / \lVert\mathbf u_i\rVert$. In matrix form, this is the **QR factorisation** $A = QR$.
+Then $\mathbf q_i = \mathbf u_i / \lVert\mathbf u_i\rVert$. In matrix form, this is the **QR factorisation** $A = QR$. Here $Q$ has orthonormal columns and $R$ is upper triangular. A square matrix with orthonormal columns is an **orthogonal matrix**: $Q^{\mathsf T}Q = I$, so $Q^{-1} = Q^{\mathsf T}$. Rotations and reflections are the examples to picture, since they never change lengths or angles.
 
 <div class="example" markdown="1">
 #### Orthogonalise $(1, 1, 0)$ and $(1, 0, 1)$

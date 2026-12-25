@@ -41,6 +41,15 @@ $$\log_b x = \frac{\ln x}{\ln b}.$$
 In computer science, $\log$ with no base usually means $\log_2$. Inside $O(\cdot)$ the base doesn't matter, because changing it only multiplies by a constant.
 
 <div class="example" markdown="1">
+#### Expand, then condense
+
+1. Expand $\log_2\dfrac{8x^3}{y}$: the quotient law gives $\log_2 8 + \log_2 x^3 - \log_2 y$, and the power law gives $3 + 3\log_2 x - \log_2 y$.
+2. Condense $2\ln x - \ln(x + 1) + \ln 3$: the power law gives $\ln x^2 - \ln(x + 1) + \ln 3$, then $\ln\dfrac{3x^2}{x + 1}$.
+3. Evaluate $\log_2 48 - \log_2 3 = \log_2 \frac{48}{3} = \log_2 16 = 4$, without a calculator.
+4. Trap: $\log(x + y)$ does **not** split. There is no law for the log of a sum.
+</div>
+
+<div class="example" markdown="1">
 #### Solve $5 \cdot 2^{x} = 80$
 
 1. Isolate the exponential: $2^x = 16$.

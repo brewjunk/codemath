@@ -54,6 +54,13 @@ Grover's algorithm only halves symmetric strength, which leaves 128 bits or more
 - Whether the host's own TLS supports ML-KEM.
 - Whether to add a "delete my account" button.
 
+## Phase 2 defaults (chosen by the builder, reversible; for owner review)
+
+- **School-maths skip check.** Each school page opens with one line: "School maths. Already know it? Try the N quick checks." It links to the quick checks. Getting each one right once marks the topic done, exactly as on any other page. There is no separate placement test.
+- **Moved topics redirect.** Topic slugs are unique site-wide, so an old URL such as `/logic-proof/countability` answers with a 301 to the topic's new home. Phase 3's move of partial derivatives gets this for free.
+- **Matrix algebra** is its own topic, between Matrix transformations and Determinants, rather than a section inside Matrix transformations.
+- **Inverse trig** goes in Trigonometry, with an *Inverse trig* mode in the unit-circle interactive. **Long division** goes in Polynomials, with a *Divide by* choice in the polynomial interactive.
+
 ## Out of scope
 
 - Server-side anything beyond accounts and progress (decisions 10–20)
@@ -87,8 +94,8 @@ Grover's algorithm only halves symmetric strength, which leaves 128 bits or more
 |---|---|
 | 0. Audit fixes | done, approved (81ab09f) |
 | 1. Stages, path map, progress | done, approved (cb7903a) |
-| 1b. Accounts and synced progress | done: awaiting owner review |
-| 2. GAPS Phase 1 (G1–G18) | not started |
+| 1b. Accounts and synced progress | done, approved (36b417d) |
+| 2. GAPS Phase 1 (G1–G18) | done: awaiting owner review |
 | 3. GAPS Phase 2 (G19–G38) | not started |
 | 4. GAPS Phase 3 (G39–G56) | not started |
 | 5. GAPS Phase 4 (G57–G61) | not started |

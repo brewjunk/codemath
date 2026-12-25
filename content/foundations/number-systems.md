@@ -46,7 +46,7 @@ $$\texttt{11111111} = -128 + 127 = -1.$$
 4. Check: $-128 + 64 + 16 + 2 + 1 = -45$. ✓
 </div>
 
-**Overflow:** $127 + 1$ in 8-bit signed arithmetic wraps round to $-128$. Arithmetic on $n$ bits is really arithmetic mod $2^n$. Press **+1** at 127 in the interactive.
+**Overflow:** $127 + 1$ in 8-bit signed arithmetic wraps round to $-128$. Arithmetic on $n$ bits is really arithmetic mod $2^n$: only the remainder on division by $2^n$ is kept, like a clock that wraps round. Press **+1** at 127 in the interactive.
 
 ## Floating point (IEEE 754)
 
@@ -59,6 +59,20 @@ for 32-bit `float`: 1 sign bit, 8 exponent bits (stored with a bias of 127) and 
 - The leading `1.` is implicit, which buys one free bit of precision.
 - An exponent field of all zeros gives **zero** and the *subnormal* numbers. All ones gives **±∞** and **NaN**.
 - Precision is relative: about 7 significant decimal digits for `float` and 16 for `double`.
+
+<div class="example" markdown="1">
+#### Encode $-6.25$ as a 32-bit float
+
+1. Sign: the number is negative, so $s = 1$.
+2. Binary: $6.25 = 4 + 2 + \tfrac14 = 110.01_2$.
+3. Normalise to $1.m \times 2^{p}$: $110.01_2 = 1.1001_2 \times 2^{2}$.
+4. Exponent field: $p + 127 = 129 = 10000001_2$.
+5. Mantissa field: the bits after the point, padded to 23: $1001\,0000\ldots0$.
+6. Together: `1 10000001 10010000000000000000000`, which is `0xC0C80000`.
+7. Decode to check: $(-1)^1 \times 1.1001_2 \times 2^{129 - 127} = -1.5625 \times 4 = -6.25$. ✓
+</div>
+
+By contrast, $0.1 = 0.000110011\ldots_2$ repeats forever in binary, so a float can only store the nearest $24$-bit approximation.
 
 !!! warning "Common trap"
     $0.1$ has no finite binary expansion (just as $\frac13$ has none in decimal), so `0.1 + 0.2 == 0.3` is **false** in almost every language. Compare floats with a tolerance, `abs(a - b) < 1e-9`, and never use floats for money.

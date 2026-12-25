@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import random
+from fractions import Fraction
 
 from . import Question, quiz
+from .calculus import _frac
 
 
 def _mat(a, b, c, d) -> str:
@@ -732,4 +734,113 @@ def eigenvector_y(rng: random.Random) -> Question:
         kind="number", answer=y, placeholder="y",
         solution=(f"Solve $(A - {lam}I)\\mathbf v = \\mathbf 0$. The first row gives $({a} - {lam})\\cdot1 + {b}y = 0$, so "
                   f"$y = \\frac{{{lam - a}}}{{{b}}} = {y}$. Check with the second row: ${c} + ({d} - {lam})({y}) = {c + (d - lam) * y}$."),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Matrix algebra
+# ---------------------------------------------------------------------------
+
+def _matrix_tex(M) -> str:
+    return r"\begin{pmatrix} " + r" \\ ".join(" & ".join(str(v) for v in row) for row in M) + r" \end{pmatrix}"
+
+
+def _rand_matrix(rng: random.Random, r: int, c: int, lo: int = -4, hi: int = 5):
+    return [[rng.randint(lo, hi) for _ in range(c)] for _ in range(r)]
+
+
+def _matmul(X, Y):
+    return [[sum(X[i][k] * Y[k][j] for k in range(len(Y))) for j in range(len(Y[0]))] for i in range(len(X))]
+
+
+@quiz("matrix-algebra")
+def product_entry(rng: random.Random) -> Question:
+    A, B = _rand_matrix(rng, 2, 3), _rand_matrix(rng, 3, 2)
+    i, j = rng.randint(0, 1), rng.randint(0, 1)
+    terms = [f"({A[i][k]})({B[k][j]})" for k in range(3)]
+    val = sum(A[i][k] * B[k][j] for k in range(3))
+    return Question(
+        prompt=f"Let $A = {_matrix_tex(A)}$ and $B = {_matrix_tex(B)}$. Find the entry $(AB)_{{{i + 1}{j + 1}}}$.",
+        kind="number", answer=val, placeholder="a number",
+        solution=f"Row ${i + 1}$ of $A$ dotted with column ${j + 1}$ of $B$: ${' + '.join(terms)} = {val}$.",
+    )
+
+
+@quiz("matrix-algebra")
+def product_2x2(rng: random.Random) -> Question:
+    A, B = _rand_matrix(rng, 2, 2, -3, 4), _rand_matrix(rng, 2, 2, -3, 4)
+    C = _matmul(A, B)
+    flat = [v for row in C for v in row]
+    return Question(
+        prompt=f"Compute $\\;{_matrix_tex(A)}{_matrix_tex(B)}$. Give the four entries row by row: $a, b, c, d$.",
+        kind="vector", answer=tuple(flat), placeholder="a, b, c, d",
+        solution=(f"Each entry is a row of the first times a column of the second: "
+                  f"${_matrix_tex(C)}$. For example, the top-left is $({A[0][0]})({B[0][0]}) + ({A[0][1]})({B[1][0]}) = {C[0][0]}$."),
+    )
+
+
+@quiz("matrix-algebra")
+def product_shape(rng: random.Random) -> Question:
+    m, n, p = rng.randint(1, 5), rng.randint(1, 5), rng.randint(1, 5)
+    defined = rng.random() < 0.7
+    n2 = n if defined else rng.choice([v for v in range(1, 6) if v != n])
+    good = f"{m}\\times{p}" if defined else "not defined"
+    opts = list(dict.fromkeys([good, f"{n}\\times{n2}", f"{p}\\times{m}", f"{m}\\times{n2}", "not defined", f"{m}\\times{p}"]))
+    for extra in (f"{n}\\times{p}", f"{m}\\times{m}", f"{p}\\times{p}", f"{n}\\times{m}", f"{m + 1}\\times{p}", f"{m}\\times{p + 1}"):
+        if len(opts) >= 4:
+            break
+        if extra not in opts:
+            opts.append(extra)
+    opts = [good] + [o for o in opts if o != good][:3]
+    rng.shuffle(opts)
+    return Question(
+        prompt=f"$A$ is ${m}\\times{n}$ and $B$ is ${n2}\\times{p}$. What size is $AB$?",
+        kind="choice", answer=opts.index(good), choices=[f"${o}$" if o != "not defined" else o for o in opts],
+        solution=(f"$AB$ needs the columns of $A$ (${n}$) to equal the rows of $B$ (${n2}$). "
+                  + (f"They match, and the outer sizes give ${m}\\times{p}$." if defined else "They don't, so $AB$ is not defined.")),
+    )
+
+
+@quiz("matrix-algebra")
+def inverse_2x2(rng: random.Random) -> Question:
+    while True:
+        a, b, c, d = (rng.randint(-5, 6) for _ in range(4))
+        det = a * d - b * c
+        if det in (1, -1, 2, -2):
+            break
+    inv = [Fraction(d, det), Fraction(-b, det), Fraction(-c, det), Fraction(a, det)]
+    return Question(
+        prompt=f"Find the inverse of $A = {_mat(a, b, c, d)}$. Give its entries row by row.",
+        kind="vector", answer=tuple(inv), placeholder="a, b, c, d", accept=", ".join(str(v) for v in inv),
+        solution=(f"$\\det A = ({a})({d}) - ({b})({c}) = {det}$. Swap the diagonal, negate the off-diagonal, divide by ${det}$: "
+                  f"$A^{{-1}} = \\frac{{1}}{{{det}}}{_mat(d, -b, -c, a)} = {_mat(*(_frac(v) for v in inv))}$. Check that $AA^{{-1}} = I$."),
+    )
+
+
+@quiz("matrix-algebra")
+def transpose_of_product(rng: random.Random) -> Question:
+    good = "B^{\\mathsf T}A^{\\mathsf T}"
+    opts = [good, "A^{\\mathsf T}B^{\\mathsf T}", "AB", "(BA)^{-1}"]
+    rng.shuffle(opts)
+    return Question(
+        prompt="For matrices where the product is defined, $(AB)^{\\mathsf T}$ always equals…",
+        kind="choice", answer=opts.index(good), choices=[f"${o}$" for o in opts],
+        solution=("Transposing reverses the order: $(AB)^{\\mathsf T} = B^{\\mathsf T}A^{\\mathsf T}$. Sizes confirm it: if $A$ is $m\\times n$ "
+                  "and $B$ is $n\\times p$, then $B^{\\mathsf T}$ ($p\\times n$) times $A^{\\mathsf T}$ ($n\\times m$) is $p\\times m$, the size of $(AB)^{\\mathsf T}$."),
+    )
+
+
+@quiz("matrix-algebra")
+def ba_entry(rng: random.Random) -> Question:
+    while True:
+        A, B = _rand_matrix(rng, 2, 2, -3, 4), _rand_matrix(rng, 2, 2, -3, 4)
+        if _matmul(A, B) != _matmul(B, A):
+            break
+    AB, BA = _matmul(A, B), _matmul(B, A)
+    return Question(
+        prompt=(f"With $A = {_matrix_tex(A)}$ and $B = {_matrix_tex(B)}$, we have $AB = {_matrix_tex(AB)}$. "
+                f"What is the top-left entry of $BA$?"),
+        kind="number", answer=BA[0][0], placeholder="a number",
+        solution=(f"Row 1 of $B$ times column 1 of $A$: $({B[0][0]})({A[0][0]}) + ({B[0][1]})({A[1][0]}) = {BA[0][0]}$. "
+                  f"In full, $BA = {_matrix_tex(BA)} \\ne AB$: matrix multiplication isn't commutative."),
     )

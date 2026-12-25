@@ -5,6 +5,7 @@ from fractions import Fraction
 
 from . import Question, quiz
 from .calculus import _frac, _nz, _signed
+from .school import _lin, _term
 
 
 # ---------------------------------------------------------------------------
@@ -424,4 +425,71 @@ def half_life(rng: random.Random) -> Question:
         kind="number", answer=h * k, placeholder="years",
         solution=(f"$\\left(\\tfrac12\\right)^{{t/{h}}} = 2^{{-{k}}}$, so $t/{h} = {k}$ and $t = {h * k}$ years. "
                   f"In general $t = h\\log_2(m_0/m)$."),
+    )
+
+
+_INVERSE = [  # (function, input TeX, principal value TeX, other angles with the same value)
+    ("arcsin", "\\tfrac12", "\\tfrac{\\pi}{6}", ["\\tfrac{5\\pi}{6}", "-\\tfrac{\\pi}{6}", "\\tfrac{\\pi}{3}"]),
+    ("arcsin", "-\\tfrac12", "-\\tfrac{\\pi}{6}", ["\\tfrac{7\\pi}{6}", "\\tfrac{\\pi}{6}", "\\tfrac{11\\pi}{6}"]),
+    ("arcsin", "\\tfrac{\\sqrt3}{2}", "\\tfrac{\\pi}{3}", ["\\tfrac{2\\pi}{3}", "\\tfrac{\\pi}{6}", "-\\tfrac{\\pi}{3}"]),
+    ("arccos", "\\tfrac12", "\\tfrac{\\pi}{3}", ["-\\tfrac{\\pi}{3}", "\\tfrac{5\\pi}{3}", "\\tfrac{\\pi}{6}"]),
+    ("arccos", "-\\tfrac12", "\\tfrac{2\\pi}{3}", ["-\\tfrac{2\\pi}{3}", "\\tfrac{4\\pi}{3}", "-\\tfrac{\\pi}{3}"]),
+    ("arccos", "-\\tfrac{\\sqrt2}{2}", "\\tfrac{3\\pi}{4}", ["\\tfrac{5\\pi}{4}", "-\\tfrac{\\pi}{4}", "\\tfrac{\\pi}{4}"]),
+    ("arctan", "1", "\\tfrac{\\pi}{4}", ["\\tfrac{5\\pi}{4}", "-\\tfrac{\\pi}{4}", "\\tfrac{3\\pi}{4}"]),
+    ("arctan", "-\\sqrt3", "-\\tfrac{\\pi}{3}", ["\\tfrac{2\\pi}{3}", "\\tfrac{5\\pi}{3}", "\\tfrac{\\pi}{3}"]),
+]
+_RANGES = {"arcsin": "[-\\tfrac\\pi2, \\tfrac\\pi2]", "arccos": "[0, \\pi]", "arctan": "(-\\tfrac\\pi2, \\tfrac\\pi2)"}
+
+
+@quiz("trigonometry")
+def principal_value(rng: random.Random) -> Question:
+    fn, x, good, others = rng.choice(_INVERSE)
+    opts = [good] + others
+    rng.shuffle(opts)
+    base = {"arcsin": "\\sin", "arccos": "\\cos", "arctan": "\\tan"}[fn]
+    return Question(
+        prompt=f"Evaluate $\\{fn}\\left({x}\\right)$.",
+        kind="choice", answer=opts.index(good), choices=[f"${o}$" for o in opts],
+        solution=(f"Several angles have ${base}\\theta = {x}$, but $\\{fn}$ returns the one in its principal range ${_RANGES[fn]}$: "
+                  f"$\\{fn}\\left({x}\\right) = {good}$."),
+    )
+
+
+@quiz("trigonometry")
+def reciprocal_value(rng: random.Random) -> Question:
+    # (function, angle TeX, exact value as a number, value TeX)
+    _deg, rad, fn, val, vt = rng.choice([
+        (60, "\\tfrac{\\pi}{3}", "sec", 2.0, "2"), (30, "\\tfrac{\\pi}{6}", "csc", 2.0, "2"),
+        (45, "\\tfrac{\\pi}{4}", "sec", 2 ** 0.5, "\\sqrt2"), (120, "\\tfrac{2\\pi}{3}", "sec", -2.0, "-2"),
+        (210, "\\tfrac{7\\pi}{6}", "csc", -2.0, "-2"), (0, "0", "sec", 1.0, "1"), (90, "\\tfrac{\\pi}{2}", "csc", 1.0, "1"),
+    ])
+    base = "\\cos" if fn == "sec" else "\\sin"
+    return Question(
+        prompt=f"Evaluate $\\{fn}\\left({rad}\\right)$. Give a decimal if it isn't a whole number.",
+        kind="number", answer=val, placeholder="a number",
+        solution=f"$\\{fn}\\theta = \\dfrac{{1}}{{{base}\\theta}}$, and ${base}\\left({rad}\\right) = {_frac_tex(1 / val)}$, so the answer is ${vt}$.",
+    )
+
+
+def _frac_tex(v: float) -> str:
+    table = {0.5: "\\tfrac12", -0.5: "-\\tfrac12", 1.0: "1", -1.0: "-1", round(2 ** -0.5, 12): "\\tfrac{\\sqrt2}{2}"}
+    return table.get(round(v, 12), f"{v:.4g}")
+
+
+@quiz("polynomials")
+def long_division_remainder(rng: random.Random) -> Question:
+    k, m = rng.randint(-4, 4), rng.choice([1, 2, 3])
+    a, b = rng.randint(-5, 5), rng.randint(-6, 6)
+    # p = (x² + m)(x + k) + (a x + b) = x³ + k x² + (m + a) x + (m k + b)
+    c2, c1, c0 = k, m + a, m * k + b
+    p_tex = "x^3" + _term(c2, "x^2") + _term(c1, "x") + (f" {_signed(c0)}" if c0 else "")
+    q_tex = "x" + (f" {_signed(k)}" if k else "")
+    r_tex = (("x" if a == 1 else "-x" if a == -1 else f"{a}x") + (f" {_signed(b)}" if b else "")) if a else str(b)
+    return Question(
+        prompt=f"Divide $p(x) = {p_tex}$ by $x^2 + {m}$. The remainder is $ax + b$. Give $a, b$.",
+        kind="vector", answer=(a, b), placeholder="a, b",
+        solution=(f"$x^3 \\div x^2 = x$: subtract $x(x^2 + {m}) = x^3 + {'' if m == 1 else m}x$. "
+                  + (f"Then ${_lin(k, 0)}^2 \\div x^2 = {k}$: subtract ${k}(x^2 + {m})$. " if k else "")
+                  + f"The quotient is ${q_tex}$ and what's left is ${r_tex}$, so $a = {a}$ and $b = {b}$. "
+                  f"Check: $(x^2 + {m})({q_tex}) + ({r_tex}) = p(x)$."),
     )

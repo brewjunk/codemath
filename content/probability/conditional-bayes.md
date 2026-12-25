@@ -31,7 +31,7 @@ $A$ and $B$ are **independent** if $P(A \cap B) = P(A)\,P(B)$. Equivalently (whe
 
 ## The law of total probability
 
-If $B_1, \dots, B_n$ partition $\Omega$, each with $P(B_i) > 0$:
+If $B_1, \dots, B_n$ **partition** $\Omega$ (they don't overlap, and together they cover every outcome; see [partitions](/discrete/relations-functions)), each with $P(B_i) > 0$:
 
 $$P(A) = \sum_i P(A \mid B_i)\,P(B_i).$$
 

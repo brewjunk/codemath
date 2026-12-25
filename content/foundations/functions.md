@@ -30,6 +30,15 @@ $$y = a\,f\big(b(x - h)\big) + k.$$
 !!! idea "Key idea"
     Changes *outside* $f$ act on outputs and behave as you'd expect. Changes *inside* $f$ act on inputs and behave **backwards**: $f(x - 3)$ moves the graph *right* by 3, because you need a larger $x$ to feed $f$ the same value.
 
+<div class="example" markdown="1">
+#### Sketch $y = 2\sqrt{x + 3} - 1$ from $y = \sqrt x$
+
+1. Match $y = a\,f(b(x - h)) + k$: $f = \sqrt{\ }$, $a = 2$, $b = 1$, $h = -3$ and $k = -1$.
+2. A point $(x, y)$ on $\sqrt x$ moves to $(x + h,\ 2y + k) = (x - 3,\ 2y - 1)$.
+3. So the start $(0, 0)$ moves to $(-3, -1)$, and $(4, 2)$ moves to $(1, 3)$.
+4. Check: $2\sqrt{1 + 3} - 1 = 3$. ✓ The graph is $\sqrt x$ shifted left 3, stretched up by 2, then down 1.
+</div>
+
 ## Composition
 
 $(f\circ g)(x) = f(g(x))$: apply $g$ first, then $f$. In general $f\circ g \neq g\circ f$.

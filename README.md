@@ -141,12 +141,12 @@ options:
 
 Visualisers, by section:
 
-- **Foundations:** bases, poly, sequences, functions, explog, unitcircle
+- **Foundations:** fractions, powers, tiles, balance, lines, notation, bases, poly (with long division), sequences, functions, explog, unitcircle (with inverse trig)
 - **Calculus:** limit, derivative, optimise, riemann, parts, series, slopefield, oscillator, gradient
-- **Linear algebra:** vectors, matrix, linsys, span, rank, leastsq, markov
+- **Linear algebra:** vectors, matrix, matmul, linsys, span, rank, leastsq, markov
 - **Complex numbers:** complex (modes arith/polar/roots)
-- **Logic & proof:** truthtable, kmap, quantifier, venn, diagonal, conjecture, induction
-- **Discrete:** relations, hasse, counting, genfunc, growth, rectree, graph, wgraph, planar
+- **Logic & proof:** truthtable, kmap, quantifier, venn, conjecture, induction
+- **Discrete:** relations, diagonal, hasse, counting, genfunc, growth, rectree, graph, wgraph, planar
 - **Probability:** samplespace, bayes, expectation, distributions
 - **Number theory & cryptography:** euclid, modclock, crt, sieve, cipher, dh, rsa, hamming
 - **Algebra:** cayley, fields

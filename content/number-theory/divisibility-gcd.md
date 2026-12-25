@@ -62,7 +62,7 @@ This is the **extended Euclidean algorithm**, and the coefficients appear when y
 4. Check: $1008 - 990 = 18$. ✓ So $s = 4$ and $t = -5$.
 </div>
 
-The most important consequence: if $\gcd(a, n) = 1$, Bézout gives $sa + tn = 1$, so $sa \equiv 1 \pmod n$. **$s$ is the inverse of $a$ mod $n$.** This is how RSA computes its private key.
+The most important consequence: if $\gcd(a, n) = 1$, Bézout gives $sa + tn = 1$, so $sa \equiv 1 \pmod n$. Read this as "$sa$ leaves remainder $1$ on division by $n$"; Modular arithmetic, next, develops it. **$s$ is the inverse of $a$ mod $n$.** This is how RSA computes its private key.
 
 $\operatorname{lcm}(a, b) = \dfrac{ab}{\gcd(a, b)}$.
 

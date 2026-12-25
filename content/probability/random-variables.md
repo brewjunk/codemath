@@ -49,7 +49,7 @@ and the **standard deviation** is $\sigma = \sqrt{\operatorname{Var}(X)}$, in th
 |---|---|
 | Shift and scale | $\operatorname{Var}(aX + b) = a^2\operatorname{Var}(X)$ |
 | Independent sum | $\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)$ |
-| In general | $\operatorname{Var}(X + Y) = \operatorname{Var}X + \operatorname{Var}Y + 2\operatorname{Cov}(X, Y)$ |
+| In general | $\operatorname{Var}(X + Y) = \operatorname{Var}X + \operatorname{Var}Y + 2\operatorname{Cov}(X, Y)$, where the **covariance** is $\operatorname{Cov}(X, Y) = E[XY] - E[X]E[Y]$ (zero when $X$ and $Y$ are independent) |
 
 <div class="example" markdown="1">
 #### A fair die
@@ -58,6 +58,7 @@ and the **standard deviation** is $\sigma = \sqrt{\operatorname{Var}(X)}$, in th
 2. $E[X^2] = \frac{1 + 4 + 9 + 16 + 25 + 36}{6} = \frac{91}{6}$.
 3. $\operatorname{Var}(X) = \frac{91}{6} - 3.5^2 = \frac{91}{6} - \frac{49}{4} = \frac{35}{12} \approx 2.92$, so $\sigma \approx 1.71$.
 4. The sum of two dice has mean $7$ and variance $\frac{35}{6}$, because the dice are independent.
+5. Shift and scale: you win $Y = 2X + 3$ dollars. Then $E[Y] = 2(3.5) + 3 = 10$ and $\operatorname{Var}(Y) = 2^2\cdot\frac{35}{12} = \frac{35}{3} \approx 11.67$. The $+3$ moves every outcome equally, so it adds no spread.
 </div>
 
 !!! warning "Common trap"

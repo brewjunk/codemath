@@ -68,3 +68,9 @@ def test_topic_index_matches_library(client, library):
 def test_planned_sections_render(client):
     for slug in ("statistics", "multivariable", "numerical", "computation"):
         assert client.get(f"/{slug}").status_code == 200
+
+
+def test_moved_topic_redirects(client):
+    r = client.get("/logic-proof/countability")
+    assert r.status_code == 301 and r.headers["Location"].endswith("/discrete/countability")
+    assert client.get("/discrete/countability").status_code == 200

@@ -44,12 +44,23 @@ A **spanning tree** connects every vertex using exactly $V - 1$ edges and no cyc
 Both are correct because of the **cut property**: for any division of the vertices into two groups, the cheapest edge crossing between them belongs to some MST. Switch between Prim and Kruskal in the interactive. They choose edges in different orders but reach the same total weight.
 
 <div class="example" markdown="1">
+#### Prim from A on the interactive's graph
+
+1. Tree $\{A\}$. The edges leaving it are AB (4) and AC (2). Take **AC (2)**.
+2. Tree $\{A, C\}$. The cheapest edge leaving it is **CD (3)**; AB (4), BC (5) and CF (9) are dearer.
+3. Tree $\{A, C, D\}$. Take **DE (2)**.
+4. Tree $\{A, C, D, E\}$. Take **AB (4)**; EG (6) and BE (7) are dearer.
+5. Now BC, BD and BE join two tree vertices, so they would make cycles. Of the edges leaving the tree, **EG (6)** is cheapest; DF (8) and CF (9) are dearer.
+6. Take **FG (1)**. All 7 vertices are in, using 6 edges. The total weight is $2 + 3 + 2 + 4 + 6 + 1 = 18$.
+</div>
+
+<div class="example" markdown="1">
 #### Kruskal on the interactive's graph
 
 1. Sorted weights: 1 (FG), 2 (AC), 2 (DE), 3 (CD), 4 (AB), 5 (BC), …
 2. Take FG, AC, DE and CD, since none of them makes a cycle.
 3. Take AB (4). Skip BC (5), because A, B and C are already connected.
-4. Continue until there are $7 - 1 = 6$ edges. The MST weight is shown in the panel.
+4. Next take EG (6), which completes the tree with $7 - 1 = 6$ edges. The total is again $18$: the same tree Prim found.
 </div>
 
 !!! warning "Common trap"

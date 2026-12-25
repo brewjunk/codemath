@@ -56,6 +56,15 @@ $$|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |
 4. $50 + 33 - 16 = 67$.
 </div>
 
+<div class="example" markdown="1">
+#### Divisible by 2, 3 or 5
+
+1. How many of $1, \dots, 100$ are divisible by 2, 3 or 5? Singles: $50$ are divisible by 2, $33$ by 3 and $20$ by 5.
+2. Pairs: $16$ are divisible by 6, $10$ by 10 and $6$ by 15.
+3. Triple: $3$ are divisible by 30.
+4. $|A \cup B \cup C| = 50 + 33 + 20 - 16 - 10 - 6 + 3 = 74$.
+</div>
+
 ## Power sets and products
 
 The **power set** $\mathcal P(A)$ is the set of all subsets of $A$. Each element is either in a subset or not, so $|\mathcal P(A)| = 2^{|A|}$.

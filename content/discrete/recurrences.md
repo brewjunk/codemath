@@ -66,6 +66,16 @@ For $T(n) = a\,T(n/b) + \Theta(n^d)$, with $a \ge 1$ and $b > 1$, draw the **rec
 | Karatsuba multiplication | $3T(n/2) + n$ | $\Theta(n^{1.585})$ |
 | Strassen matrix multiplication | $7T(n/2) + n^2$ | $\Theta(n^{2.807})$ |
 
+<div class="example" markdown="1">
+#### Walk through $T(n) = 3T(n/2) + n$ (Karatsuba)
+
+1. Read off $a = 3$, $b = 2$ and $d = 1$.
+2. Recursion tree: level $i$ has $3^i$ calls of size $n/2^i$, each costing $n/2^i$. So level $i$ costs $n\left(\tfrac32\right)^i$: the work **grows** going down.
+3. There are $\log_2 n$ levels, so the bottom level has $3^{\log_2 n} = n^{\log_2 3}$ leaves, and they dominate.
+4. Compare $d = 1$ with $\log_b a = \log_2 3 \approx 1.585$. Since $d < \log_b a$, this is case 1: $T(n) = \Theta(n^{\log_2 3}) \approx \Theta(n^{1.585})$.
+5. Two more: $4T(n/2) + n^2$ has $d = 2 = \log_2 4$, which is case 2, so it's $\Theta(n^2\log n)$. $2T(n/4) + n$ has $d = 1 > \log_4 2 = \tfrac12$, which is case 3, so it's $\Theta(n)$.
+</div>
+
 !!! warning "Common trap"
     The master theorem needs subproblems of **equal size** $n/b$. It doesn't apply to $T(n) = T(n-1) + n$ (which is $\Theta(n^2)$, by unrolling) or to uneven splits like $T(n/3) + T(2n/3) + n$. For those, draw the recursion tree directly, or use the Akra–Bazzi theorem.
 

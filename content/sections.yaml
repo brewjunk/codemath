@@ -18,14 +18,20 @@ sections:
     short: Foundations
     title: Foundations
     icon: "f(x)"
-    blurb: "Numbers, functions, logarithms and trigonometry: the toolkit everything else is built on."
+    blurb: "School maths and the toolkit: numbers, algebra, functions, logs and trig. Skip what you already know."
     topics:
-      - {slug: number-systems, group: Numbers, title: Number systems, needs: [], summary: 'Binary, hexadecimal, two''s complement and floating point.'}
-      - {slug: functions, group: Functions, title: Functions & graphs, needs: [], summary: 'Domain, range, composition and inverses, and what a graph really shows.'}
-      - {slug: polynomials, group: Functions, title: Polynomials, needs: [functions], summary: 'Roots, factors, division and the shape of a polynomial graph.'}
-      - {slug: exponentials-logs, group: Functions, title: Exponentials & logarithms, needs: [functions], summary: 'Growth, decay and the inverse that turns multiplication into addition.'}
-      - {slug: trigonometry, group: Functions, title: Trigonometry, needs: [functions], summary: 'The unit circle, radians, identities and the shape of sine and cosine.'}
-      - {slug: sequences-sums, group: Sequences, title: Sequences & sums, needs: [exponentials-logs], summary: 'Sigma notation, arithmetic and geometric sequences, and their sums.'}
+      - {slug: arithmetic, group: Numbers, title: Arithmetic & fractions, needs: [], school: true, summary: 'Negatives, order of operations, fractions, percentages and scientific notation.'}
+      - {slug: powers-roots, group: Numbers, title: Powers, roots & absolute value, needs: [arithmetic], school: true, summary: 'Negative and fractional exponents, surds, and |x| as distance.'}
+      - {slug: algebraic-manipulation, group: Algebra, title: Algebraic manipulation, needs: [powers-roots], school: true, summary: 'Expanding, factorising and completing the square.'}
+      - {slug: equations-inequalities, group: Algebra, title: Equations & inequalities, needs: [algebraic-manipulation], school: true, summary: 'Solving and rearranging, simultaneous equations, inequalities and intervals.'}
+      - {slug: coordinates-lines, group: Graphs, title: Coordinates & straight lines, needs: [equations-inequalities], school: true, summary: 'Gradient, y = mx + c, distance, midpoint and where two lines meet.'}
+      - {slug: notation, group: Reading maths, title: Reading maths notation, needs: [arithmetic, equations-inequalities], summary: 'Σ, ∈, ⌊x⌋, n!, ⇒ and friends, each with the code it stands for.'}
+      - {slug: number-systems, group: Computer numbers, title: Number systems, needs: [powers-roots], summary: 'Binary, hexadecimal, two''s complement and floating point.'}
+      - {slug: functions, group: Functions, title: Functions & graphs, needs: [equations-inequalities, coordinates-lines], summary: 'Domain, range, composition and inverses, and what a graph really shows.'}
+      - {slug: polynomials, group: Functions, title: Polynomials, needs: [functions, algebraic-manipulation], summary: 'Roots, factors, division and the shape of a polynomial graph.'}
+      - {slug: exponentials-logs, group: Functions, title: Exponentials & logarithms, needs: [functions, powers-roots], summary: 'Growth, decay and the inverse that turns multiplication into addition.'}
+      - {slug: trigonometry, group: Functions, title: Trigonometry, needs: [functions, coordinates-lines], summary: 'The unit circle, radians, identities, inverse trig and the shape of sine and cosine.'}
+      - {slug: sequences-sums, group: Sequences, title: Sequences & sums, needs: [exponentials-logs, notation], summary: 'Sigma notation, arithmetic and geometric sequences, and their sums.'}
 
   # Stage 2: Core
   - slug: logic-proof
@@ -39,7 +45,6 @@ sections:
       - {slug: boolean-algebra, group: Logic, title: Boolean algebra & circuits, needs: [propositional-logic, number-systems], summary: 'Laws of Boolean algebra, logic gates and Karnaugh-map simplification.'}
       - {slug: predicate-logic, group: Logic, title: Predicate logic, needs: [propositional-logic], summary: 'Quantifiers, nested quantifiers, negation and translating English.'}
       - {slug: sets, group: Sets, title: Sets, needs: [propositional-logic], summary: 'Set operations, Venn diagrams, power sets and Cartesian products.'}
-      - {slug: countability, group: Sets, title: Countability & infinity, needs: [sets, functions], summary: 'Bijections, countable sets and Cantor''s diagonal argument.'}
       - {slug: proof-techniques, group: Proof, title: Proof techniques, needs: [predicate-logic], summary: 'Direct proof, contrapositive, contradiction and counterexample.'}
       - {slug: induction, group: Proof, title: Induction, needs: [proof-techniques, sequences-sums], summary: Proving infinitely many statements with one domino argument.}
 
@@ -80,7 +85,8 @@ sections:
     topics:
       - {slug: vectors, group: Vectors & matrices, title: Vectors, needs: [sets, trigonometry], summary: 'Addition, scaling, dot products, lengths and angles.'}
       - {slug: matrix-transformations, group: Vectors & matrices, title: Matrix transformations, needs: [vectors], summary: A matrix is a function that moves the plane. See where the basis vectors land.}
-      - {slug: determinants, group: Vectors & matrices, title: Determinants, needs: [matrix-transformations], summary: 'The factor by which a matrix scales area, and what zero means.'}
+      - {slug: matrix-algebra, group: Vectors & matrices, title: Matrix algebra, needs: [matrix-transformations], summary: 'Multiplying, transposing and inverting matrices, and why AB ≠ BA.'}
+      - {slug: determinants, group: Vectors & matrices, title: Determinants, needs: [matrix-algebra], summary: 'The factor by which a matrix scales area, and what zero means.'}
       - {slug: linear-systems, group: Systems & spaces, title: Systems of equations, needs: [matrix-transformations], summary: 'Gaussian elimination, row-echelon form and what the solutions look like.'}
       - {slug: span-independence, group: Systems & spaces, title: 'Span, independence & basis', needs: [vectors, linear-systems], summary: 'Which vectors you can reach, when vectors are redundant, and dimension.'}
       - {slug: rank-inverses, group: Systems & spaces, title: 'Rank, null space & inverses', needs: [linear-systems, determinants], summary: 'Column space, null space, the rank–nullity theorem and inverting a matrix.'}
@@ -96,6 +102,7 @@ sections:
     blurb: "Relations, counting, graphs and the analysis of algorithms."
     topics:
       - {slug: relations-functions, group: Relations, title: Relations & functions, needs: [sets, functions], summary: 'Equivalence relations, injective and surjective maps.'}
+      - {slug: countability, group: Relations, title: Countability & infinity, needs: [relations-functions], summary: 'Bijections, countable sets and Cantor''s diagonal argument.'}
       - {slug: partial-orders, group: Relations, title: Partial orders, needs: [relations-functions], summary: 'Hasse diagrams, lattices and topological sorting.'}
       - {slug: counting, group: Counting, title: Counting, needs: [sets], summary: 'Permutations, combinations, the pigeonhole principle and inclusion-exclusion.'}
       - {slug: generating-functions, group: Counting, title: Generating functions, needs: [counting, series], summary: Encoding a sequence as a power series to count and solve.}

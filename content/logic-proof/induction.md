@@ -47,7 +47,30 @@ Induction proves inequalities, divisibility and facts about recursive structures
 
 ## Strong induction
 
-Sometimes $P(k+1)$ needs more than $P(k)$: it needs *some* earlier case. **Strong induction** lets you assume $P(1), P(2), \dots, P(k)$ all hold when proving $P(k+1)$. The classic example: every integer $n \ge 2$ is a product of primes. Either $n$ is prime, or $n = ab$ with $2 \le a, b < n$, and both $a$ and $b$ already have factorisations.
+Sometimes $P(k+1)$ needs more than $P(k)$: it needs *some* earlier case. **Strong induction** lets you assume $P(1), P(2), \dots, P(k)$ all hold when proving $P(k+1)$. The classic example: every integer $n \ge 2$ is a product of primes. (A **prime** is an integer $p \ge 2$ whose only positive divisors are $1$ and $p$.) Either $n$ is prime, or $n = ab$ with $2 \le a, b < n$, and both $a$ and $b$ already have factorisations.
+
+<div class="example" markdown="1">
+#### Strong induction: every amount $n \ge 12$ can be paid with 4c and 5c stamps
+
+1. **Base cases:** $12 = 4 + 4 + 4$, $13 = 4 + 4 + 5$, $14 = 4 + 5 + 5$ and $15 = 5 + 5 + 5$.
+2. **Step:** let $n \ge 16$, and assume every amount from $12$ to $n - 1$ can be paid.
+3. Then $n - 4 \ge 12$, so $n - 4$ can be paid. Add one 4c stamp to pay $n$.
+4. We needed $P(n - 4)$, not $P(n - 1)$: that's why this is *strong* induction, and why it needs four base cases.
+</div>
+
+## Inequalities
+
+Induction proves inequalities too. The trick is to use the hypothesis once, then show that what's left is big enough.
+
+<div class="example" markdown="1">
+#### Prove $2^n > n^2$ for all $n \ge 5$
+
+1. **Base case:** $2^5 = 32 > 25 = 5^2$. (It fails at $n = 4$, where $16 = 16$, so the start matters.)
+2. **Hypothesis:** assume $2^k > k^2$ for some $k \ge 5$.
+3. **Step:** $2^{k+1} = 2\cdot2^k > 2k^2$. It's enough to show $2k^2 \ge (k + 1)^2$.
+4. That's $k^2 \ge 2k + 1$, or $(k - 1)^2 \ge 2$, which holds for every $k \ge 3$.
+5. So $2^{k+1} > (k + 1)^2$, and by induction $2^n > n^2$ for all $n \ge 5$. ∎
+</div>
 
 !!! warning "Common trap"
     The "all horses are the same colour" fallacy hides a broken step: the argument from $k$ to $k+1$ silently needs $k \ge 2$, so the step from $1$ to $2$ fails. Always check that your inductive step works for the **smallest** $k$, starting right from the base case.

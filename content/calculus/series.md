@@ -73,6 +73,14 @@ In the interactive, the amber bars are the terms $a_n$ and the blue line is the 
 3. $\sum\frac1{n^2}$ converges (a $p$-series with $p = 2$), so the original series converges too.
 </div>
 
+<div class="example" markdown="1">
+#### Three more tests in action
+
+1. **Comparison:** $\sum \dfrac{1}{2^n + n}$. Each term is less than $\dfrac{1}{2^n}$, and $\sum \frac1{2^n}$ is a convergent geometric series. So it **converges**.
+2. **Alternating:** $\sum \dfrac{(-1)^{n+1}}{\sqrt n}$. Here $b_n = \frac1{\sqrt n}$ decreases to $0$, so it **converges**. But $\sum\frac1{\sqrt n}$ is a $p$-series with $p = \frac12 \le 1$, which diverges. So the convergence is only conditional.
+3. **Integral:** $\sum_{n\ge2} \dfrac{1}{n(\ln n)^2}$. Take $f(x) = \frac{1}{x(\ln x)^2}$, which is positive and decreasing, and substitute $u = \ln x$: $$\int_2^\infty \frac{dx}{x(\ln x)^2} = \Big[-\frac{1}{\ln x}\Big]_2^\infty = \frac{1}{\ln 2}.$$ The integral is finite, so the series **converges**.
+</div>
+
 !!! warning "Common trap"
     $a_n \to 0$ is **necessary but not sufficient**. The harmonic series $\sum\frac1n$ has terms that shrink to zero, yet it diverges: its partial sums grow like $\ln N$. Pick $\tfrac1n$ in the interactive and push $N$ to $60$. It creeps upwards forever.
 
@@ -87,6 +95,15 @@ For the standard functions ($e^x$, $\sin$, $\cos$, $\ln(1+x)$, polynomials) this
 Switch the interactive to **Taylor polynomials** and raise the degree $n$: the red dashed polynomial hugs $f$ over a wider and wider range.
 
 $$e^x = \sum_{n=0}^{\infty}\frac{x^n}{n!}, \qquad \sin x = \sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}, \qquad \frac{1}{1-x} = \sum_{n=0}^\infty x^n \;\; (\lvert x\rvert < 1).$$
+
+<div class="example" markdown="1">
+#### Build the degree-3 Taylor polynomial of $\cos x$ about $0$
+
+1. Derivatives at $0$: $\cos 0 = 1$, $-\sin 0 = 0$, $-\cos 0 = -1$ and $\sin 0 = 0$.
+2. Divide each by $n!$: $T_3(x) = 1 + 0\cdot x - \dfrac{1}{2!}x^2 + \dfrac{0}{3!}x^3 = 1 - \dfrac{x^2}{2}$.
+3. At $x = 0.5$: $T_3 = 0.875$, while $\cos 0.5 = 0.87758\ldots$. The error is $0.0026$.
+4. **Error bound:** the next derivative is bounded by $1$, so the Lagrange remainder gives $|\cos x - T_3(x)| \le \dfrac{|x|^4}{4!}$. At $x = 0.5$ that's $\dfrac{0.0625}{24} \approx 0.0026$, so the bound is almost exact here.
+</div>
 
 <div class="example" markdown="1">
 #### Radius of convergence of $\ln(1+x)$

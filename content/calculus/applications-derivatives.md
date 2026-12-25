@@ -54,7 +54,7 @@ provided $f$ and $g$ are differentiable near $a$ with $g'(x) \ne 0$ there, and t
 1. $\lim_{x\to\infty} \frac{\ln x}{x}$ has the form $\frac\infty\infty$.
 2. L'Hôpital: $\lim \frac{1/x}{1} = 0$.
 3. So $\ln x$ grows more slowly than $x$. Applying the rule repeatedly shows $\frac{x^k}{e^{cx}} \to 0$ and $\frac{\ln x}{x^k} \to 0$ for every $k > 0$ and $c > 0$.
-4. Since $2^n = e^{n\ln 2}$, this proves the hierarchy $\log n \ll n^k \ll 2^n$ used in algorithm analysis.
+4. Since $2^n = e^{n\ln 2}$, this proves the hierarchy $\log n \ll n^k \ll 2^n$ used in algorithm analysis. Here $f \ll g$ means $f(n)/g(n) \to 0$; see Asymptotic notation.
 </div>
 
 ## Newton's method
@@ -64,6 +64,15 @@ To solve $f(x) = 0$, start with a guess $x_0$ and follow the tangent line down t
 $$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.$$
 
 Near a simple root it converges **quadratically**: the number of correct digits roughly doubles each step. In *Newton's method* mode, drag $x_0$ and press *Next iteration*.
+
+<div class="example" markdown="1">
+#### Compute $\sqrt2$ with Newton's method
+
+1. $\sqrt2$ is the positive root of $f(x) = x^2 - 2$, and $f'(x) = 2x$. The update is $x_{n+1} = x_n - \dfrac{x_n^2 - 2}{2x_n}$.
+2. Start at $x_0 = 1$: $x_1 = 1 - \dfrac{-1}{2} = 1.5$.
+3. $x_2 = 1.5 - \dfrac{0.25}{3} = \dfrac{17}{12} \approx 1.41667$.
+4. $x_3 = \dfrac{577}{408} \approx 1.4142157$. The true value is $1.4142136\ldots$, so the correct digits went from 1 to 3 to 6: they roughly double each step.
+</div>
 
 !!! warning "Common trap"
     Newton's method can fail. It divides by zero at a stationary point ($f'(x_n) = 0$), it can jump to a different root, and for $x e^{-x}$ starting at $x_0 > 1$ it runs off to infinity. A good starting guess matters.

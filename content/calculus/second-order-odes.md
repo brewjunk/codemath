@@ -43,6 +43,16 @@ The complex case comes from Euler's formula, $e^{(\alpha + \beta i)t} = e^{\alph
 </div>
 
 <div class="example" markdown="1">
+#### A repeated root: $y'' + 4y' + 4y = 0$, $y(0) = 1$, $y'(0) = 0$
+
+1. $r^2 + 4r + 4 = (r + 2)^2 = 0$, so $r = -2$ twice, and $\Delta = 0$.
+2. The general solution is $y = (A + Bt)\,e^{-2t}$. The extra factor $t$ supplies the second independent solution.
+3. $y(0) = A = 1$.
+4. $y' = Be^{-2t} - 2(A + Bt)e^{-2t}$, so $y'(0) = B - 2A = 0$ and $B = 2$.
+5. $y = (1 + 2t)\,e^{-2t}$: critically damped. It returns to $0$ as fast as possible without overshooting.
+</div>
+
+<div class="example" markdown="1">
 #### Undamped oscillation
 
 1. $y'' + 9y = 0$ gives $r^2 + 9 = 0$, so $r = \pm 3i$ (here $\alpha = 0$, $\beta = 3$).
@@ -66,6 +76,16 @@ where $y_h$ is the homogeneous solution found above and $y_p$ is **any one** par
 | $K\cos\omega t$ or $K\sin\omega t$ | $C\cos\omega t + D\sin\omega t$ |
 
 If your guess already solves the homogeneous equation, multiply it by $t$. If it still does (a repeated root), multiply by $t^2$.
+
+<div class="example" markdown="1">
+#### Solve $y'' + y = t$
+
+1. Homogeneous part: $r^2 + 1 = 0$, so $r = \pm i$ and $y_h = A\cos t + B\sin t$.
+2. $g(t) = t$ is a degree-1 polynomial, so try $y_p = Ct + D$. Then $y_p'' = 0$.
+3. Substitute: $0 + (Ct + D) = t$. Match coefficients: $C = 1$ and $D = 0$, so $y_p = t$.
+4. General solution: $y = A\cos t + B\sin t + t$.
+5. Check: $y'' = -A\cos t - B\sin t$, so $y'' + y = t$. ✓
+</div>
 
 !!! warning "Common trap"
     Apply the initial conditions to the **full** solution $y_h + y_p$, not to $y_h$ alone. And with a repeated root, the second solution is $te^{rt}$, not another copy of $e^{rt}$.

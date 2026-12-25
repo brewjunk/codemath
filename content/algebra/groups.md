@@ -18,7 +18,7 @@ A **group** $(G, \circ)$ is a set with an operation such that:
 
 If also $a \circ b = b \circ a$ for all $a, b$, the group is **abelian** (commutative).
 
-Examples: $(\mathbb Z, +)$; $(\mathbb Z_n, +)$; $(\mathbb Z_p^*, \times)$, the nonzero residues mod a prime; invertible matrices under multiplication; the symmetries of a shape under composition; and permutations of $n$ items under composition, the symmetric group $S_n$. Non-examples: in $(\mathbb Z, \times)$ most elements have no inverse ($2$ has none), and $(\mathbb N, +)$ has no negatives.
+Examples: $(\mathbb Z, +)$; $(\mathbb Z_n, +)$; $(\mathbb Z_p^*, \times)$, the nonzero residues mod a prime. More generally, $\mathbb Z_n^*$ is the **units mod $n$**: the residues coprime to $n$, which are exactly the ones with a multiplicative inverse. For example, $\mathbb Z_8^* = \{1, 3, 5, 7\}$. Further examples: invertible matrices under multiplication; the symmetries of a shape under composition; and permutations of $n$ items under composition, the symmetric group $S_n$. Non-examples: in $(\mathbb Z, \times)$ most elements have no inverse ($2$ has none), and $(\mathbb N, +)$ has no negatives.
 
 ## Cayley tables
 
@@ -47,7 +47,16 @@ A **subgroup** $H \le G$ is a subset that is itself a group under the same opera
 !!! idea "Lagrange's theorem"
     If $H$ is a subgroup of a finite group $G$, then $|H|$ **divides** $|G|$. In particular, the order of every element divides $|G|$.
 
-The proof partitions $G$ into **cosets** $gH = \{gh : h \in H\}$. Each coset has exactly $|H|$ elements and two cosets are either equal or disjoint, so $|G| = (\text{number of cosets}) \times |H|$. Click an element in the interactive to see its cosets.
+The proof partitions $G$ into **cosets** $gH = \{gh : h \in H\}$. Each coset has exactly $|H|$ elements and two cosets are either equal or disjoint, so $|G| = (\text{number of cosets}) \times |H|$. The number of cosets is called the **index** of $H$ in $G$, written $[G:H]$, so $|G| = [G:H]\,|H|$. Click an element in the interactive to see its cosets.
+
+<div class="example" markdown="1">
+#### The cosets of $H = \langle 4\rangle$ in $\mathbb Z_{12}$
+
+1. $H = \{0, 4, 8\}$, so $|H| = 3$. In an additive group, cosets are written $a + H$.
+2. $0 + H = \{0, 4, 8\}$, $1 + H = \{1, 5, 9\}$, $2 + H = \{2, 6, 10\}$ and $3 + H = \{3, 7, 11\}$.
+3. $4 + H$ is just $H$ again, so there are no more: the four cosets cover all 12 elements without overlapping.
+4. So $[G:H] = 4$ and $|G| = 4 \times 3 = 12$, as Lagrange says.
+</div>
 
 <div class="example" markdown="1">
 #### Consequences
@@ -59,7 +68,7 @@ The proof partitions $G$ into **cosets** $gH = \{gh : h \in H\}$. Each coset has
 </div>
 
 !!! warning "Common trap"
-    Lagrange's theorem doesn't work in reverse: a divisor of $|G|$ need not be the order of a subgroup. The alternating group $A_4$ has order 12 but no subgroup of order 6. Also, $(ab)^{-1} = b^{-1}a^{-1}$, with the order reversed (think socks and shoes). It equals $a^{-1}b^{-1}$ only in an abelian group.
+    Lagrange's theorem doesn't work in reverse: a divisor of $|G|$ need not be the order of a subgroup. The alternating group $A_4$ (the 12 *even* permutations of 4 items: those that are a product of an even number of swaps) has order 12 but no subgroup of order 6. Also, $(ab)^{-1} = b^{-1}a^{-1}$, with the order reversed (think socks and shoes). It equals $a^{-1}b^{-1}$ only in an abelian group.
 
 !!! cs "Why CS cares"
     Diffie–Hellman, DSA and elliptic-curve cryptography all work inside a cyclic group where the discrete log is hard. Lagrange explains why the group's order matters for security. Permutation groups describe Rubik's cubes, card shuffles and symmetry reduction in model checking. Linear error-correcting codes, such as Hamming codes, are subgroups of $\mathbb Z_2^n$, hash functions use group operations, and the quantum algorithms (Shor's) solve the "hidden subgroup problem".

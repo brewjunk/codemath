@@ -22,7 +22,7 @@ That's why a single counterexample, an $x$ with $\lnot P(x)$, disproves a "for a
 
 ## Direct proof
 
-To prove $p \to q$, assume $p$ and reason step by step to $q$. Start from the **definitions**: *even* means $n = 2k$, *odd* means $n = 2k + 1$, and *$a$ divides $b$* means $b = ak$, in each case for some integer $k$.
+To prove $p \to q$, assume $p$ and reason step by step to $q$. Start from the **definitions**: *even* means $n = 2k$, *odd* means $n = 2k + 1$, and *$a$ divides $b$*, written $a \mid b$, means $b = ak$, in each case for some integer $k$. Note that $a \mid b$ is a statement (true or false), while $a/b$ is a number.
 
 <div class="example" markdown="1">
 #### The sum of two odd numbers is even

@@ -56,6 +56,14 @@ $$\det(AB) = \det A\,\det B, \qquad \det(A^{-1}) = \frac{1}{\det A}.$$
 The first makes sense geometrically: do one transformation, then the other, and the area factors multiply.
 
 <div class="example" markdown="1">
+#### Check $\det(AB) = \det A\,\det B$
+
+1. Take $A = \begin{pmatrix}2 & 1\\ 1 & 3\end{pmatrix}$ and $B = \begin{pmatrix}1 & 4\\ 0 & 2\end{pmatrix}$. Then $\det A = 6 - 1 = 5$, and $\det B = 2$ because $B$ is triangular.
+2. $AB = \begin{pmatrix}2 & 10\\ 1 & 10\end{pmatrix}$, so $\det(AB) = 20 - 10 = 10 = 5 \times 2$. ✓
+3. Two more from the table: $\det(3A) = 3^2\cdot5 = 45$, because a $2\times2$ has two rows to scale, and $\det(A^{-1}) = \frac15$.
+</div>
+
+<div class="example" markdown="1">
 #### Determinant by elimination
 
 1. Row reduce to triangular form, keeping track of the operations.
