@@ -102,7 +102,7 @@ CM.register("markov", root => {
     startChips.innerHTML = ""; startChips.append(ui.chips(ch.states.map(s => ({ label: s })), i => { S.start = i; S.n = 0; sync(); }, S.start).el);
     if (S.mode === 0) {
       const x = dist(S.n), pi = stationary();
-      tex(formula, `\\begin{aligned} P &= \\begin{pmatrix}${ch.P.map(r => r.map(f).join(" & ")).join("\\\\")}\\end{pmatrix} \\\\ \\pi P &= \\pi \\\\ \\pi &\\approx (${pi.map(v => fmt(v, 2)).join(",\\ ")}) \\end{aligned}`, true);
+      tex(formula, `\\begin{aligned} T &= \\begin{pmatrix}${ch.P.map(r => r.map(f).join(" & ")).join("\\\\")}\\end{pmatrix} \\\\ \\pi T &= \\pi \\\\ \\pi &\\approx (${pi.map(v => fmt(v, 2)).join(",\\ ")}) \\end{aligned}`, true);
       const gap = Math.max(...x.map((v, i) => Math.abs(v - pi[i])));
       readout.innerHTML = `<div><span class="k">x${sub(S.n)} = x₀Pⁿ</span> (${x.map(v => fmt(v, 3)).join(", ")})</div>` +
         `<div><span class="k">distance to steady state</span> ${gap.toExponential(2)}</div>` +

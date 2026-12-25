@@ -23,6 +23,41 @@
 
 Finding IDs: **A** is Foundations, Logic & proof and Discrete; **B** is Calculus, Linear algebra and Complex numbers; **C** is Probability, Number theory and Algebra. **W** is WRONG and **U** is UNSURE.
 
+## Resolution (2026-12-26)
+
+**All 50 findings (25 WRONG, 25 UNSURE) and notation conflicts N1–N29 are resolved.** N24–N29 are listed in GAPS.md. A second math-verifier pass checked every changed line and confirmed each fix. Its follow-ups were fixed too:
+- leftover uses of the old symbols after the π(i, j) → ⟨i, j⟩ and d → d_min renames;
+- a caption that would have shown raw TeX;
+- two kinds of correct input that the stricter checker rejected.
+
+**Decided not to change:**
+- **N15 ($\mid$)** and **N18 ("order"):** standard usage, each defined where it's used.
+- **N20 (`\boldsymbol\pi`):** intentional, because `\mathbf` doesn't bold Greek letters.
+- **Bare $d$ in RSA, Miller–Rabin and the Hamming data vector:** each is local to its page and defined there.
+
+**Symbol renames made:**
+| Symbol | Was | Now |
+|---|---|---|
+| Markov transition matrix | $P$ | $T$ |
+| Tower of Hanoi moves | $H_n$ | $T_n$ |
+| Cantor pairing | $\pi(i,j)$ | $\langle i,j\rangle$ |
+| Divisor count | $d(n)$ | $\tau(n)$ |
+| Code distance | $d$ | $d_{\min}$ |
+| Complex-sheet angle | $\varphi$ | $\theta$ |
+| Negation in lesson sources | `\neg` | `\lnot` |
+
+**Answer checker:**
+- The absolute tolerance is now $10^{-12}$ (was $10^{-6}$).
+- Rounded answers (at least 3 significant figures, within half a unit in the last digit) may be written in scientific notation.
+- Rounding is accepted per component in vector answers.
+- Regression tests are in `tests/test_answers.py`.
+
+**Checks:**
+- pytest: 99 passed.
+- All 212 generators × 300 seeds are clean.
+- All 19,050 lesson and quiz formulas compile in KaTeX.
+- vizcheck passes on every page whose visualiser changed.
+
 ## Coverage
 
 Every page was audited. "Lesson" means its worked examples and claims were checked. "Sheet" means every row of the formula sheet was checked against the lessons.

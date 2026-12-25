@@ -21,7 +21,7 @@ Most real problems fit a handful of standard distributions. Recognise the situat
 #### Binomial: exam guessing
 
 1. A quiz has 10 multiple-choice questions with 4 options each. You guess every one. What's $P(\text{exactly 3 right})$?
-2. Each question is an independent trial with $p = \frac14$, so $X \sim \text{Binomial}(10, \frac14)$.
+2. Each question is an independent trial with $p = \frac14$, so $X \sim \text{Binomial}(10, \frac14)$, read as "$X$ is distributed as Binomial$(10, \frac14)$".
 3. $P(X = 3) = \binom{10}{3}\left(\frac14\right)^3\left(\frac34\right)^7 = 120\cdot\frac{1}{64}\cdot\frac{2187}{16384} \approx 0.250$.
 4. The expected score is $np = 2.5$.
 </div>

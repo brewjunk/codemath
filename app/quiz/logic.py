@@ -469,9 +469,9 @@ def pairing_function(rng: random.Random) -> Question:
     i, j = rng.randint(0, 6), rng.randint(0, 6)
     v = (i + j) * (i + j + 1) // 2 + j
     return Question(
-        prompt=f"Cantor's pairing function is $\\pi(i, j) = \\frac{{(i + j)(i + j + 1)}}{{2}} + j$ (for $i, j \\ge 0$). Compute $\\pi({i}, {j})$.",
-        kind="number", answer=v, placeholder="π(i, j)",
-        solution=f"$i + j = {i + j}$, so $\\pi = \\frac{{{i + j}\\cdot{i + j + 1}}}{{2}} + {j} = {(i + j) * (i + j + 1) // 2} + {j} = {v}$. Every pair gets a unique natural number.",
+        prompt=f"Cantor's pairing function is $\\langle i, j\\rangle = \\frac{{(i + j)(i + j + 1)}}{{2}} + j$ (for $i, j \\ge 0$). Compute $\\langle {i}, {j}\\rangle$.",
+        kind="number", answer=v, placeholder="⟨i, j⟩",
+        solution=f"$i + j = {i + j}$, so $\\langle {i}, {j}\\rangle = \\frac{{{i + j}\\cdot{i + j + 1}}}{{2}} + {j} = {(i + j) * (i + j + 1) // 2} + {j} = {v}$. Every pair gets a unique natural number.",
     )
 
 

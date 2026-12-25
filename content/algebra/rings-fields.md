@@ -10,7 +10,7 @@ quiz: true
 A **ring** $(R, +, \times)$ has two operations:
 
 - $(R, +)$ is an abelian group, with identity $0$;
-- $\times$ is associative and has an identity $1$;
+- $\times$ is associative and has an identity $1$ (on this site, rings always have a $1$);
 - multiplication **distributes** over addition: $a(b + c) = ab + ac$.
 
 Examples: $\mathbb Z$; $\mathbb Z_n$; polynomials $\mathbb R[x]$; $n\times n$ matrices, which form a non-commutative ring. A ring needn't have multiplicative inverses.
@@ -19,14 +19,14 @@ Examples: $\mathbb Z$; $\mathbb Z_n$; polynomials $\mathbb R[x]$; $n\times n$ ma
 
 ## Fields
 
-A **field** is a commutative ring where every **nonzero** element has a multiplicative inverse. You can add, subtract, multiply and divide (except by zero). Examples: $\mathbb Q$, $\mathbb R$ and $\mathbb C$, but not $\mathbb Z$.
+A **field** is a commutative ring with $1 \ne 0$ in which every **nonzero** element has a multiplicative inverse. You can add, subtract, multiply and divide (except by zero). Examples: $\mathbb Q$, $\mathbb R$ and $\mathbb C$, but not $\mathbb Z$.
 
 !!! idea "Key idea"
     $\mathbb Z_n$ is a field **if and only if $n$ is prime.** If $n = ab$ is composite, then $a$ and $b$ are zero divisors. If $p$ is prime, Bézout gives every $a \not\equiv 0$ an inverse, since $\gcd(a, p) = 1$. Slide $n$ in the interactive and watch the red zero divisors appear and disappear.
 
 ## Polynomials over a field
 
-With coefficients in a field $F$, polynomials $F[x]$ behave like the integers. There is division with remainder, a Euclidean algorithm, and unique factorisation. An **irreducible** polynomial plays the role of a prime: it has no factors of lower degree.
+With coefficients in a field $F$, polynomials $F[x]$ behave like the integers. There is division with remainder, a Euclidean algorithm, and unique factorisation. An **irreducible** polynomial plays the role of a prime: it is non-constant and can't be written as a product of two polynomials of lower degree.
 
 Over $\mathbb Z_2$, arithmetic is especially simple: coefficients are bits, and **addition is XOR**, because $1 + 1 = 0$, so $x^k + x^k = 0$.
 
@@ -67,4 +67,4 @@ A byte $b_7\cdots b_0$ is the polynomial $b_7x^7 + \cdots + b_0$. AES uses $\mat
     In characteristic 2, $-1 = 1$, so subtraction is the same as addition. And $(a + b)^2 = a^2 + b^2$, because the cross term $2ab$ vanishes. Don't carry when multiplying bytes: `0x02` · `0x80` is not `0x100`; it is reduced to `0x1b`.
 
 !!! cs "Why CS cares"
-    AES's S-box is the inverse map in $\mathrm{GF}(2^8)$, and MixColumns is matrix multiplication over it. Reed–Solomon codes (QR codes, CDs, RAID-6, deep-space links) evaluate polynomials over $\mathrm{GF}(2^8)$. CRC checksums are polynomial remainders over $\mathbb Z_2$. Elliptic-curve cryptography works over $\mathbb F_p$ or $\mathbb F_{2^n}$, and GCM authentication multiplies in $\mathrm{GF}(2^{128})$, which is why CPUs have carry-less multiply instructions.
+    AES's S-box is the inverse map in $\mathrm{GF}(2^8)$ (with $0 \mapsto 0$) followed by a fixed affine transformation over $\mathbb Z_2$, and MixColumns is matrix multiplication over the field. Reed–Solomon codes (QR codes, CDs, RAID-6, deep-space links) evaluate polynomials over $\mathrm{GF}(2^8)$. CRC checksums are polynomial remainders over $\mathbb Z_2$. Elliptic-curve cryptography works over $\mathbb F_p$ or $\mathbb F_{2^n}$, and GCM authentication multiplies in $\mathrm{GF}(2^{128})$, which is why CPUs have carry-less multiply instructions.

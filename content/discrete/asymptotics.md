@@ -16,7 +16,8 @@ Exact operation counts depend on the machine, the language and the compiler. Asy
 | $f = O(g)$ | $f$ grows **at most** like $g$ | $\exists c > 0,\ n_0:\ \forall n \ge n_0,\ f(n) \le c\,g(n)$ |
 | $f = \Omega(g)$ | $f$ grows **at least** like $g$ | $\exists c > 0,\ n_0:\ \forall n \ge n_0,\ f(n) \ge c\,g(n)$ |
 | $f = \Theta(g)$ | $f$ grows **exactly** like $g$ | both $O(g)$ and $\Omega(g)$ |
-| $f = o(g)$ | $f$ grows strictly slower | $f(n)/g(n) \to 0$ |
+| $f = o(g)$, also $f \ll g$ (in number theory, $\ll$ often means $O$) | $f$ grows strictly slower | $f(n)/g(n) \to 0$ |
+| $f \sim g$ | $f$ is **asymptotically equal** to $g$ | $f(n)/g(n) \to 1$ |
 
 To *prove* $f = O(g)$, exhibit a **witness**: specific constants $c$ and $n_0$. In *Big-O witness* mode, slide $c$ and watch $n_0$ move: a bigger $c$ needs a smaller $n_0$.
 

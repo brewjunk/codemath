@@ -9,7 +9,7 @@ quiz: true
 
 A **linear combination** of $\mathbf u$ and $\mathbf v$ is any vector $a\mathbf u + b\mathbf v$, with scalars $a, b$. The **span** of a set of vectors is the set of *all* their linear combinations: everywhere you can reach by scaling and adding them.
 
-In the interactive, the skewed blue grid is made of the lines $a\mathbf u + b\mathbf v$ for whole numbers $a$ and $b$. Use the sliders to reach any point. When $\mathbf u$ and $\mathbf v$ point in different directions, the grid covers the **whole plane**, so you can reach the purple target $\mathbf w$ wherever you drag it.
+In the interactive, the skewed blue grid is made of the lines $a\mathbf u + b\mathbf v$ for whole numbers $a$ and $b$. Use the sliders to reach any point. When $\mathbf u$ and $\mathbf v$ are not parallel, the grid covers the **whole plane**, so you can reach the purple target $\mathbf w$ wherever you drag it.
 
 ## Linear independence
 

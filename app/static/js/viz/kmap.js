@@ -157,7 +157,7 @@ CM.register("kmap", root => {
     const naive = ones.length * S.n, lits = res.terms ? res.terms.reduce((a, t) => a + S.n - popcount(t.mask), 0) : 0;
     readout.innerHTML = `<div><span class="k">F = Σm</span>(${ones.join(", ") || "–"})${dcs.length ? ` <span class="k">+ d</span>(${dcs.join(", ")})` : ""}</div>` +
       `<div><span class="k">literals</span> ${lits} <span class="k">vs ${naive} for the canonical sum of minterms</span></div>` +
-      `<div class="k">Groups are blocks of 1, 2, 4 or 8 adjacent cells (edges wrap). Bigger groups mean fewer literals. Gray-code ordering means neighbouring cells differ in one variable.</div>`;
+      `<div class="k">Groups are blocks of 1, 2, 4, 8 (or all 16) adjacent cells (edges wrap). Bigger groups mean fewer literals. Gray-code ordering means neighbouring cells differ in one variable.</div>`;
     st.redraw();
   }
   sync();

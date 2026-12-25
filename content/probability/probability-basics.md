@@ -7,7 +7,7 @@ quiz: true
 
 ## Sample spaces and events
 
-An experiment has a **sample space** $\Omega$: the set of all possible outcomes. An **event** is a subset of $\Omega$. Rolling two dice gives $\Omega = \{1, \dots, 6\}^2$, which has $36$ ordered outcomes. "The sum is 7" is the event $\{(1,6), (2,5), \dots, (6,1)\}$.
+An experiment has a **sample space** $\Omega$: the set of all possible outcomes. (This $\Omega$ is unrelated to Big-$\Omega$ in asymptotics.) An **event** is a subset of $\Omega$. Rolling two dice gives $\Omega = \{1, \dots, 6\}^2$, which has $36$ ordered outcomes. "The sum is 7" is the event $\{(1,6), (2,5), \dots, (6,1)\}$.
 
 When all outcomes are **equally likely**, probability is just counting:
 

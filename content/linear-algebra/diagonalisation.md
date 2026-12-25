@@ -14,9 +14,9 @@ $$A = PDP^{-1}.$$
 **In words:** change to the eigenbasis ($P^{-1}$), where $A$ just scales each axis ($D$), then change back ($P$). In the eigenbasis, a complicated matrix becomes a list of numbers.
 
 !!! idea "Key idea"
-    Powers become easy: $A^k = PD^kP^{-1}$, and $D^k$ just raises each diagonal entry to the $k$-th power. For large $k$, the **largest eigenvalue dominates**, so $A^k\mathbf v$ swings round to line up with its eigenvector.
+    Powers become easy: $A^k = PD^kP^{-1}$, and $D^k$ just raises each diagonal entry to the $k$-th power. For large $k$, the eigenvalue of **largest absolute value** dominates, so $A^k\mathbf v$ swings round to line up with its eigenvector (provided $\mathbf v$ has some component along it).
 
-Switch the interactive to *Matrix powers* and step. However $\mathbf v$ starts, $A^k\mathbf v$ aligns with the green eigenvector for $\lambda_1$.
+Switch the interactive to *Matrix powers* and step. For almost any starting $\mathbf v$, $A^k\mathbf v$ aligns with the green eigenvector for $\lambda_1$.
 
 **When is $A$ diagonalisable?**
 
@@ -35,11 +35,11 @@ Switch the interactive to *Matrix powers* and step. However $\mathbf v$ starts, 
 
 ## Markov chains
 
-A **Markov chain** moves randomly between states, where the next state depends only on the current one. The transition matrix $P$ has entries $P_{ij}$ = Pr(next state $j$ | current state $i$), so **each row sums to 1**. If $\mathbf x_0$ is the starting distribution (a row vector), then after $n$ steps it is
+A **Markov chain** moves randomly between states, where the next state depends only on the current one. The transition matrix $T$ has entries $T_{ij}$ = Pr(next state $j$ | current state $i$), so **each row sums to 1**. If $\mathbf x_0$ is the starting distribution (a row vector), then after $n$ steps it is
 
-$$\mathbf x_n = \mathbf x_0P^n.$$
+$$\mathbf x_n = \mathbf x_0T^n.$$
 
-A **stationary distribution** $\boldsymbol\pi$ satisfies $\boldsymbol\pi P = \boldsymbol\pi$, with entries summing to 1. It's a (left) eigenvector of $P$ for the eigenvalue $\lambda = 1$. For a *regular* chain, one where some power of $P$ has every entry positive, $\mathbf x_n \to \boldsymbol\pi$ from **any** start. Try different starting states in the interactive.
+A **stationary distribution** $\boldsymbol\pi$ satisfies $\boldsymbol\pi T = \boldsymbol\pi$, with entries summing to 1. It's a (left) eigenvector of $T$ for the eigenvalue $\lambda = 1$. For a *regular* chain, one where some power of $T$ has every entry positive, $\mathbf x_n \to \boldsymbol\pi$ from **any** start. Try different starting states in the interactive.
 
 <div class="example" markdown="1">
 #### A two-state chain
@@ -51,7 +51,7 @@ A **stationary distribution** $\boldsymbol\pi$ satisfies $\boldsymbol\pi P = \bo
 </div>
 
 !!! warning "Common trap"
-    Conventions differ. Here rows sum to 1 and distributions are row vectors ($\mathbf xP$). Many textbooks use columns that sum to 1 and write $P\mathbf x$ instead. Either works; just don't mix them.
+    Conventions differ. Here rows sum to 1 and distributions are row vectors ($\mathbf xT$). Many textbooks use columns that sum to 1 and write $T\mathbf x$ instead. Either works; just don't mix them.
 
 !!! cs "Why CS cares"
-    **PageRank** is the stationary distribution of a random surfer clicking links, found by power iteration: keep multiplying by $P$. Markov chains model queues, caching, network reliability and text generation (n-gram models). Markov chain Monte Carlo powers Bayesian machine learning. Diagonalisation gives closed forms for linear recurrences: the Fibonacci matrix $\begin{pmatrix}1 & 1\\ 1 & 0\end{pmatrix}$ has eigenvalues $\varphi$ and $-1/\varphi$, which is where Binet's formula comes from.
+    **PageRank** is the stationary distribution of a random surfer clicking links, found by power iteration: keep multiplying by $T$. Markov chains model queues, caching, network reliability and text generation (n-gram models). Markov chain Monte Carlo powers Bayesian machine learning. Diagonalisation gives closed forms for linear recurrences: the Fibonacci matrix $\begin{pmatrix}1 & 1\\ 1 & 0\end{pmatrix}$ has eigenvalues $\varphi$ and $-1/\varphi$ ($\varphi$ is the golden ratio here, not Euler's totient), which is where Binet's formula comes from.

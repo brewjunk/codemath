@@ -80,11 +80,13 @@ In the interactive, the amber bars are the terms $a_n$ and the blue line is the 
 
 A **power series** is an "infinite polynomial" $\sum c_n x^n$. The **Taylor series** of $f$ about $0$ (also called the Maclaurin series) chooses the coefficients so that every derivative matches at $0$:
 
-$$f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!}x^n = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 + \cdots$$
+$$\sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!}x^n = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 + \cdots$$
+
+For the standard functions ($e^x$, $\sin$, $\cos$, $\ln(1+x)$, polynomials) this series equals $f(x)$ inside its radius of convergence. That isn't automatic: a few smooth functions have a Taylor series that converges to something else.
 
 Switch the interactive to **Taylor polynomials** and raise the degree $n$: the red dashed polynomial hugs $f$ over a wider and wider range.
 
-$$e^x = \sum_{n=0}^{\infty}\frac{x^n}{n!}, \qquad \sin x = \sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}, \qquad \frac{1}{1-x} = \sum_{n=0}^\infty x^n.$$
+$$e^x = \sum_{n=0}^{\infty}\frac{x^n}{n!}, \qquad \sin x = \sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}, \qquad \frac{1}{1-x} = \sum_{n=0}^\infty x^n \;\; (\lvert x\rvert < 1).$$
 
 <div class="example" markdown="1">
 #### Radius of convergence of $\ln(1+x)$

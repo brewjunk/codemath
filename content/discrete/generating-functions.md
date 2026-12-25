@@ -24,7 +24,7 @@ Think of $x$ as a placeholder: the exponent marks the position, and the coeffici
 | $\frac{1}{(1 - x)^k}$ | $\binom{n + k - 1}{k - 1}$ (multisets) |
 | $e^x$ | $\frac{1}{n!}$ |
 
-Operations on sequences become algebra: shifting is multiplying by $x$, differentiating multiplies $a_n$ by $n$, and **multiplying two generating functions convolves the sequences**: $[x^n]A(x)B(x) = \sum_k a_kb_{n-k}$.
+Operations on sequences become algebra: shifting is multiplying by $x$, applying $x\frac{d}{dx}$ multiplies $a_n$ by $n$ (plain differentiation also shifts the index down by one), and **multiplying two generating functions convolves the sequences**: $[x^n]A(x)B(x) = \sum_k a_kb_{n-k}$.
 
 ## Counting by multiplying
 
@@ -50,7 +50,7 @@ The same idea gives dice-sum distributions, $(x + x^2 + \cdots + x^6)^k$, and co
 1. Let $F(x) = \sum F_nx^n$ with $F_0 = 0$, $F_1 = 1$ and $F_n = F_{n-1} + F_{n-2}$.
 2. Multiply the recurrence by $x^n$ and sum over $n \ge 2$: $F(x) - x = x F(x) + x^2F(x)$.
 3. Solve: $F(x) = \dfrac{x}{1 - x - x^2}$.
-4. Partial fractions with the roots of $1 - x - x^2$ give **Binet's formula**, $F_n = \frac{\varphi^n - \psi^n}{\sqrt5}$ with $\varphi = \frac{1 + \sqrt5}{2}$ and $\psi = \frac{1 - \sqrt5}{2}$.
+4. Partial fractions with the roots of $1 - x - x^2$ give **Binet's formula**, $F_n = \frac{\varphi^n - \psi^n}{\sqrt5}$ with $\varphi = \frac{1 + \sqrt5}{2}$ (the golden ratio, not Euler's totient) and $\psi = \frac{1 - \sqrt5}{2}$.
 </div>
 
 **The recipe:** (1) multiply the recurrence by $x^n$ and sum; (2) solve for $A(x)$; (3) use partial fractions; (4) read off the coefficients using $\frac{1}{1 - rx} = \sum r^nx^n$.

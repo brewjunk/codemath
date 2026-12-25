@@ -4,11 +4,11 @@
 
 | | |
 |---|---|
-| Division algorithm | $a = qb + r$, $\;0 \le r < b$ |
+| Division algorithm | $a = qb + r$, $\;0 \le r < b$ (for $b > 0$) |
 | Euclid | $\gcd(a, b) = \gcd(b, a \bmod b)$, $\;\gcd(a, 0) = a$ |
 | Bézout | $\gcd(a, b) = ax + by$ for some integers $x, y$ (extended Euclid) |
 | LCM | $\operatorname{lcm}(a, b) = \frac{ab}{\gcd(a, b)}$ |
-| Number of divisors | $n = \prod p_i^{e_i} \Rightarrow d(n) = \prod (e_i + 1)$ |
+| Number of divisors | $n = \prod p_i^{e_i} \Rightarrow \tau(n) = \prod (e_i + 1)$ |
 
 ## Modular arithmetic
 
@@ -20,7 +20,7 @@
 | Inverse | $a^{-1} \bmod n$ exists $\iff \gcd(a, n) = 1$ |
 | Fermat's little theorem | $p$ prime, $p \nmid a \Rightarrow a^{p-1} \equiv 1 \pmod p$ |
 | Euler | $\gcd(a, n) = 1 \Rightarrow a^{\varphi(n)} \equiv 1 \pmod n$ |
-| Totient | $\varphi(p) = p - 1$, $\;\varphi(pq) = (p-1)(q-1)$, $\;\varphi(p^k) = p^k - p^{k-1}$ |
+| Totient | $\varphi(p) = p - 1$, $\;\varphi(pq) = (p-1)(q-1)$ for primes $p \ne q$, $\;\varphi(p^k) = p^k - p^{k-1}$ |
 | Linear congruence | $ax \equiv b \pmod n$ is solvable iff $\gcd(a, n) \mid b$ |
 
 ## Chinese remainder theorem
@@ -63,7 +63,7 @@
 |---|---|
 | Exchange | $A = g^a$, $\;B = g^b$, $\;K = B^a = A^b = g^{ab} \pmod p$ |
 | Discrete log | given $g^x \bmod p$, find $x$: believed hard |
-| Order | the smallest $k$ with $g^k \equiv 1$; it divides $p - 1$ |
+| Order | the smallest $k \ge 1$ with $g^k \equiv 1$ (for $p \nmid g$); it divides $p - 1$ |
 | Primitive root | order $= p - 1$ |
 
 ## RSA
@@ -82,6 +82,6 @@
 
 | | |
 |---|---|
-| Minimum distance $d$ | detects $d - 1$ errors; corrects $\lfloor (d-1)/2 \rfloor$ |
-| Hamming(7,4) | 4 data bits, 3 parity bits, $d = 3$; the syndrome gives the error position |
+| Minimum distance $d_{\min}$ | detects $d_{\min} - 1$ errors; corrects $\lfloor (d_{\min}-1)/2 \rfloor$ |
+| Hamming(7,4) | 4 data bits, 3 parity bits, $d_{\min} = 3$; the syndrome gives the error position |
 | Parity bit | detects any odd number of errors |

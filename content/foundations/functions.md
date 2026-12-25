@@ -45,7 +45,7 @@ $(f\circ g)(x) = f(g(x))$: apply $g$ first, then $f$. In general $f\circ g \neq 
 
 ## Inverses
 
-$f^{-1}$ undoes $f$: $f^{-1}(f(x)) = x$. An inverse exists only when $f$ is **one-to-one** (injective), meaning different inputs always give different outputs. Graphically, $f^{-1}$ is the reflection of $f$ in the line $y = x$, since swapping $x$ and $y$ swaps inputs and outputs.
+$f^{-1}$ undoes $f$: $f^{-1}(f(x)) = x$. An inverse exists only when $f$ is **one-to-one** (injective), meaning different inputs always give different outputs. Strictly, that gives an inverse defined on the range of $f$; an inverse on the whole codomain needs $f$ to be a [bijection](/discrete/relations-functions). Graphically, $f^{-1}$ is the reflection of $f$ in the line $y = x$, since swapping $x$ and $y$ swaps inputs and outputs.
 
 Turn on **Inverse** in the interactive. For $x^3$ or $2^x$ the reflection is a function. For $x^2$ it fails the vertical line test, because $2$ and $-2$ both square to $4$. Restricting the domain to $x \ge 0$ fixes that and gives $\sqrt{x}$.
 

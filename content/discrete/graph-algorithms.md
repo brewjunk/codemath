@@ -24,7 +24,7 @@ Dijkstra's algorithm finds the shortest distance from a source $s$ to every vert
 #### Dijkstra from A in the interactive
 
 1. Settle A ($d = 0$). Relax its edges: C becomes 2, B becomes 4.
-2. Settle C (2). Relax: D becomes $2 + 3 = 5$. B stays 4, because $2 + 5 = 7 > 4$.
+2. Settle C (2). Relax: D becomes $2 + 3 = 5$ and F becomes $2 + 9 = 11$. B stays 4, because $2 + 5 = 7 > 4$.
 3. Settle B (4). Relax: E becomes $4 + 7 = 11$.
 4. Settle D (5): E improves to $5 + 2 = 7$. Continue until every vertex is settled.
 </div>

@@ -143,7 +143,7 @@ CM.register("complex", (root, opts = {}) => {
     } else {
       const T = S.target, n = S.rootN, R = abs(T) ** (1 / n);
       f = `\\begin{aligned} z^{${n}} &= ${ctex(T)} = ${fmt(abs(T), 3)}\\,e^{i\\,${angTex(arg(T))}} \\\\ z_k &= ${fmt(R, 3)}\\,e^{i(${angTex(arg(T))} + 2\\pi k)/${n}} \\\\ k &= 0, 1, \\dots, ${n - 1} \\end{aligned}`;
-      info = `<div>${n} roots, evenly spaced ${fmt(360 / n, 1)}° apart on a circle of radius ${fmt(R, 3)}.</div>` +
+      info = abs(T) < 1e-9 ? `<div>z = 0 is the only root (of multiplicity ${n}).</div>` : `<div>${n} roots, evenly spaced ${fmt(360 / n, 1)}° apart on a circle of radius ${fmt(R, 3)}.</div>` +
         (T[0] === 1 && T[1] === 0 ? `<div class="k">These are the ${n}th roots of unity: they sum to 0.</div>` : "");
     }
     tex(formula, f, true);

@@ -10,6 +10,10 @@ CM.register("sieve", root => {
   const powmod = (b, e, m) => { let r = 1n, B = BigInt(b) % BigInt(m), E = BigInt(e); const Mb = BigInt(m); while (E > 0n) { if (E & 1n) r = r * B % Mb; B = B * B % Mb; E >>= 1n; } return Number(r); };
   const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
   const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  // Korselt's criterion: composite, squarefree, and p - 1 | n - 1 for every prime p | n.
+  const isCarmichael = n => { if (n < 3 || isPrime(n)) return false; let m = n, k = 0;
+    for (let p = 2; p * p <= m; p++) if (m % p === 0) { m /= p; k++; if (m % p === 0 || (n - 1) % (p - 1)) return false; }
+    if (m > 1) { k++; if ((n - 1) % (m - 1)) return false; } return k >= 2; };
 
   const stageEl = h("div", { class: "viz-stage" });
   const modeChips = ui.chips([{ label: "Sieve" }, { label: "Prime counting" }, { label: "Primality tests" }], i => { S.mode = i; sync(); });
@@ -103,7 +107,7 @@ CM.register("sieve", root => {
       tex(formula, `\\begin{aligned} &\\text{Fermat: } p \\text{ prime} \\Rightarrow a^{p-1} \\equiv 1 \\\\ &\\text{MR: } a^d \\equiv 1 \\text{ or some } a^{2^r d} \\equiv -1 \\end{aligned}`, true);
       readout.innerHTML = `<div><span class="k">Fermat passes for bases</span> ${fooled.join(", ") || "none"} <span class="k">(of the coprime bases 2–12)</span></div>` +
         `<div><span class="k">Miller–Rabin, bases 2, 3, 5, 7, 11:</span> ${mrPass ? "probably prime" : "<b>composite</b>"}</div>` +
-        (!isPrime(n) && fooled.length && fooled.length === [...Array(11)].map((_, i) => i + 2).filter(a => gcd(a, n) === 1).length ? `<div class="k">${n} is a <b>Carmichael number</b>: it fools Fermat for every coprime base. Miller–Rabin's square-root check still catches it.</div>` : "");
+        (isCarmichael(n) ? `<div class="k">${n} is a <b>Carmichael number</b>: it fools Fermat for every coprime base. Miller–Rabin's square-root check still catches it.</div>` : "");
     }
     st.redraw();
   }

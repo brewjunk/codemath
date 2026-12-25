@@ -42,7 +42,7 @@ where $\operatorname{tr}A = a + d$ is the **trace**. Solve it for the eigenvalue
 </div>
 
 !!! idea "Key idea"
-    For any square matrix, the eigenvalues **sum to the trace** and **multiply to the determinant**. That's a quick check on any answer.
+    For any square matrix, the eigenvalues, counted with multiplicity (including complex ones), **sum to the trace** and **multiply to the determinant**. That's a quick check on any answer.
 
 ## When there are none (in the reals)
 

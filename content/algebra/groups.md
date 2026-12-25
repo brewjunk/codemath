@@ -13,12 +13,12 @@ A **group** $(G, \circ)$ is a set with an operation such that:
 |---|---|
 | Closure | $a \circ b \in G$ for all $a, b \in G$ |
 | Associativity | $(a \circ b) \circ c = a \circ (b \circ c)$ |
-| Identity | there is $e$ with $e \circ a = a \circ e = a$ |
+| Identity | there is $e$ with $e \circ a = a \circ e = a$ (this $e$ is not $2.718\ldots$) |
 | Inverses | every $a$ has $a^{-1}$ with $a \circ a^{-1} = a^{-1} \circ a = e$ |
 
 If also $a \circ b = b \circ a$ for all $a, b$, the group is **abelian** (commutative).
 
-Examples: $(\mathbb Z, +)$; $(\mathbb Z_n, +)$; $(\mathbb Z_p^*, \times)$, the nonzero residues mod a prime; invertible matrices under multiplication; the symmetries of a shape under composition; and permutations of $n$ items under composition, the symmetric group $S_n$. Non-examples: $(\mathbb Z, \times)$ has no inverses, and $(\mathbb N, +)$ has no negatives.
+Examples: $(\mathbb Z, +)$; $(\mathbb Z_n, +)$; $(\mathbb Z_p^*, \times)$, the nonzero residues mod a prime; invertible matrices under multiplication; the symmetries of a shape under composition; and permutations of $n$ items under composition, the symmetric group $S_n$. Non-examples: in $(\mathbb Z, \times)$ most elements have no inverse ($2$ has none), and $(\mathbb N, +)$ has no negatives.
 
 ## Cayley tables
 
@@ -62,4 +62,4 @@ The proof partitions $G$ into **cosets** $gH = \{gh : h \in H\}$. Each coset has
     Lagrange's theorem doesn't work in reverse: a divisor of $|G|$ need not be the order of a subgroup. The alternating group $A_4$ has order 12 but no subgroup of order 6. Also, $(ab)^{-1} = b^{-1}a^{-1}$, with the order reversed (think socks and shoes). It equals $a^{-1}b^{-1}$ only in an abelian group.
 
 !!! cs "Why CS cares"
-    Diffie–Hellman, DSA and elliptic-curve cryptography all work inside a cyclic group where the discrete log is hard. Lagrange explains why the group's order matters for security. Permutation groups describe Rubik's cubes, card shuffles and symmetry reduction in model checking. Error-correcting codes are subgroups of $\mathbb Z_2^n$, hash functions use group operations, and the quantum algorithms (Shor's) solve the "hidden subgroup problem".
+    Diffie–Hellman, DSA and elliptic-curve cryptography all work inside a cyclic group where the discrete log is hard. Lagrange explains why the group's order matters for security. Permutation groups describe Rubik's cubes, card shuffles and symmetry reduction in model checking. Linear error-correcting codes, such as Hamming codes, are subgroups of $\mathbb Z_2^n$, hash functions use group operations, and the quantum algorithms (Shor's) solve the "hidden subgroup problem".

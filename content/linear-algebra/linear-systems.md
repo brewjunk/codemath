@@ -51,7 +51,7 @@ Step through *Row reduction* in the interactive. Each step names its operation, 
 After elimination:
 
 - a row $[\,0\;0\;0 \mid c\,]$ with $c \ne 0$ says $0 = c$, so there is **no solution**;
-- a column with no pivot gives a **free variable**, so there are **infinitely many** solutions, described by a parameter;
+- if there is no contradiction row, a column with no pivot gives a **free variable**, so there are **infinitely many** solutions, described by a parameter;
 - a pivot in every column (and no contradiction) means a **unique** solution.
 
 <div class="example" markdown="1">

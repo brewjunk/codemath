@@ -16,7 +16,7 @@ Sets are written either by listing, $\{2, 4, 6\}$, or by a rule (set-builder not
 | $\varnothing$ | the empty set |
 | $A \subseteq B$ | every element of $A$ is in $B$ |
 | $\lvert A\rvert$ | the number of elements (cardinality) |
-| $\mathbb N, \mathbb Z, \mathbb Q, \mathbb R$ | naturals, integers, rationals, reals |
+| $\mathbb N, \mathbb Z, \mathbb Q, \mathbb R$ | naturals, integers, rationals, reals (on this site $\mathbb N = \{0, 1, 2, \dots\}$; write $\mathbb Z^+$ for $\{1, 2, 3, \dots\}$) |
 
 ## Operations
 
@@ -27,7 +27,7 @@ Each operation corresponds to a logical connective on membership:
 | $A \cup B$ (union) | in $A$ **or** in $B$ | $\lor$ |
 | $A \cap B$ (intersection) | in $A$ **and** in $B$ | $\land$ |
 | $A \setminus B$ or $A - B$ (difference) | in $A$ but **not** in $B$ | $\land\lnot$ |
-| $\overline A$ or $A'$ (complement) | in the universe $U$ but not in $A$ | $\lnot$ |
+| $\overline A$, $A'$ or $A^c$ (complement; probability uses $A^c$) | in the universe $U$ but not in $A$ | $\lnot$ |
 | $A \mathbin\triangle B$ (symmetric difference) | in exactly one | $\oplus$ |
 
 Type any expression into the interactive to shade it, for example `(A ∪ B)' ` or `A ∩ (B − C)`. Fill in the second box to test whether two expressions describe the same set.
@@ -72,7 +72,7 @@ The **Cartesian product** $A \times B = \{(a, b) : a \in A, b \in B\}$ is the se
 </div>
 
 !!! warning "Common trap"
-    $\varnothing \ne \{\varnothing\}$. The first is empty, and the second has one element (which happens to be the empty set). Likewise $a \in \{a\}$, but $a \not\subseteq \{a\}$ unless $a$ is itself a set.
+    $\varnothing \ne \{\varnothing\}$. The first is empty, and the second has one element (which happens to be the empty set). Likewise $a \in \{a\}$ always, but $a \subseteq \{a\}$ is false in general: it only makes sense when $a$ is a set, and even then it holds only for $a = \varnothing$.
 
 !!! cs "Why CS cares"
     SQL is set algebra: `UNION`, `INTERSECT`, `EXCEPT`, and `JOIN` built on Cartesian products. Bitmasks store subsets of a small universe as integers, so `|` is union, `&` is intersection and `~` is complement. Enumerating the $2^n$ subsets is the brute-force core of many search problems. Hash sets, type systems and access-control lists are all sets underneath.

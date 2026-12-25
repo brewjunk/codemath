@@ -24,14 +24,14 @@ Conditioning on $B$ **shrinks the sample space** to $B$, then asks what fraction
 
 ## Independence
 
-$A$ and $B$ are **independent** if $P(A \cap B) = P(A)\,P(B)$. Equivalently, $P(A \mid B) = P(A)$: knowing $B$ tells you nothing about $A$.
+$A$ and $B$ are **independent** if $P(A \cap B) = P(A)\,P(B)$. Equivalently (when $P(B) > 0$), $P(A \mid B) = P(A)$: knowing $B$ tells you nothing about $A$.
 
 !!! warning "Common trap"
     *Independent* is not the same as *disjoint*. If $A$ and $B$ are disjoint, with positive probabilities, then knowing $B$ happened tells you $A$ **didn't**. That's as dependent as it gets.
 
 ## The law of total probability
 
-If $B_1, \dots, B_n$ partition $\Omega$:
+If $B_1, \dots, B_n$ partition $\Omega$, each with $P(B_i) > 0$:
 
 $$P(A) = \sum_i P(A \mid B_i)\,P(B_i).$$
 
@@ -41,7 +41,7 @@ Split by cases, then weight each case by how likely it is. That's what a probabi
 
 $$P(B \mid A) = \frac{P(A \mid B)\,P(B)}{P(A)} = \frac{P(A \mid B)\,P(B)}{P(A \mid B)P(B) + P(A \mid B^c)P(B^c)}.$$
 
-Bayes lets you **reverse** a conditional. You often know $P(\text{evidence} \mid \text{cause})$ but want $P(\text{cause} \mid \text{evidence})$. The terms have names: $P(B)$ is the **prior**, $P(A \mid B)$ the **likelihood**, and $P(B \mid A)$ the **posterior**.
+(This needs $P(A) > 0$, and $0 < P(B) < 1$ for the expanded form.) Bayes lets you **reverse** a conditional. You often know $P(\text{evidence} \mid \text{cause})$ but want $P(\text{cause} \mid \text{evidence})$. The terms have names: $P(B)$ is the **prior**, $P(A \mid B)$ the **likelihood**, and $P(B \mid A)$ the **posterior**.
 
 !!! idea "Key idea"
     The posterior depends heavily on the **base rate** (the prior). When the condition is rare, even a very accurate test produces mostly false positives. In the interactive, set $P(D) = 0.01$ with a 95% test: only about 16% of positives are real.

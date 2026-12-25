@@ -38,7 +38,7 @@ So $p \to q \equiv \lnot p \lor q$. Try entering both in the interactive.
 From $p \to q$ you can form three related statements:
 
 - its **converse** $q \to p$, which is *not* equivalent;
-- its **inverse** $\lnot p \to \lnot q$, which is *not* equivalent;
+- its **inverse** $\lnot p \to \lnot q$, which is *not* equivalent (nothing to do with an inverse function);
 - its **contrapositive** $\lnot q \to \lnot p$, which **is** equivalent.
 
 ## Equivalence, tautology, contradiction

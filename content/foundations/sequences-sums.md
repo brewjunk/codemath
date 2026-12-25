@@ -44,7 +44,7 @@ $$S_n = a\,\frac{1 - r^n}{1 - r} \quad (r \ne 1), \qquad S_\infty = \frac{a}{1 -
 
 ## Useful closed forms
 
-| Sum | Closed form | Growth |
+| Sum | Closed form | Growth ($\sim$: the ratio tends to 1) |
 |---|---|---|
 | $\sum_{k=1}^n 1$ | $n$ | $n$ |
 | $\sum_{k=1}^n k$ | $\frac{n(n+1)}{2}$ | $\sim\frac{n^2}{2}$ |

@@ -25,16 +25,16 @@ Watch for vacuous truth: if there are no circles at all, then "every circle is r
 
 De Morgan's laws for quantifiers:
 
-$$\neg\forall x\; P(x) \equiv \exists x\; \neg P(x), \qquad \neg\exists x\; P(x) \equiv \forall x\; \neg P(x).$$
+$$\lnot\forall x\; P(x) \equiv \exists x\; \lnot P(x), \qquad \lnot\exists x\; P(x) \equiv \forall x\; \lnot P(x).$$
 
 Push the negation inwards, flipping each quantifier as it passes.
 
 <div class="example" markdown="1">
 #### Negate "every circle is red"
 
-1. $\neg\,\forall x\,(\text{Circle}(x) \to \text{Red}(x))$
-2. $\equiv \exists x\; \neg(\text{Circle}(x) \to \text{Red}(x))$
-3. $\equiv \exists x\,(\text{Circle}(x) \land \neg\text{Red}(x))$, using $\neg(p \to q) \equiv p \land \neg q$.
+1. $\lnot\,\forall x\,(\text{Circle}(x) \to \text{Red}(x))$
+2. $\equiv \exists x\; \lnot(\text{Circle}(x) \to \text{Red}(x))$
+3. $\equiv \exists x\,(\text{Circle}(x) \land \lnot\text{Red}(x))$, using $\lnot(p \to q) \equiv p \land \lnot q$.
 4. "Some circle is not red." That is exactly what a counterexample looks like.
 </div>
 
@@ -62,14 +62,14 @@ Valid argument forms let you derive new statements:
 | Rule | From | Conclude |
 |---|---|---|
 | Modus ponens | $p \to q$, $p$ | $q$ |
-| Modus tollens | $p \to q$, $\neg q$ | $\neg p$ |
+| Modus tollens | $p \to q$, $\lnot q$ | $\lnot p$ |
 | Hypothetical syllogism | $p \to q$, $q \to r$ | $p \to r$ |
 | Universal instantiation | $\forall x\,P(x)$ | $P(c)$ for any $c$ |
 | Universal generalisation | $P(c)$ for an *arbitrary* $c$ | $\forall x\,P(x)$ |
 | Existential instantiation | $\exists x\,P(x)$ | $P(c)$ for some new name $c$ |
 
 !!! warning "Common trap"
-    Two fallacies: **affirming the consequent** (from $p \to q$ and $q$, concluding $p$) and **denying the antecedent** (from $p \to q$ and $\neg p$, concluding $\neg q$). "If it rains the grass is wet; the grass is wet; so it rained" is invalid, because a sprinkler would do it.
+    Two fallacies: **affirming the consequent** (from $p \to q$ and $q$, concluding $p$) and **denying the antecedent** (from $p \to q$ and $\lnot p$, concluding $\lnot q$). "If it rains the grass is wet; the grass is wet; so it rained" is invalid, because a sprinkler would do it.
 
 !!! cs "Why CS cares"
     Database queries are predicate logic: SQL's `WHERE`, `EXISTS` and `NOT EXISTS` are quantifiers over rows. Formal specifications and verification (Hoare logic, loop invariants, TLA+), type systems, Prolog and Datalog are all built on it. Big-O itself is a quantified statement: $\exists c\,\exists n_0\,\forall n \ge n_0\; f(n) \le c\,g(n)$.

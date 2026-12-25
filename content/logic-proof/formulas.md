@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| Implication | $p \to q \equiv \neg p \lor q$; false only when $p$ is true and $q$ is false |
-| Contrapositive | $p \to q \equiv \neg q \to \neg p$ (the converse $q \to p$ is **not** equivalent) |
+| Implication | $p \to q \equiv \lnot p \lor q$; false only when $p$ is true and $q$ is false |
+| Contrapositive | $p \to q \equiv \lnot q \to \lnot p$ (the converse $q \to p$ is **not** equivalent) |
 | Biconditional | $p \leftrightarrow q \equiv (p \to q) \land (q \to p)$ |
-| De Morgan | $\neg(p \land q) \equiv \neg p \lor \neg q,\quad \neg(p \lor q) \equiv \neg p \land \neg q$ |
+| De Morgan | $\lnot(p \land q) \equiv \lnot p \lor \lnot q,\quad \lnot(p \lor q) \equiv \lnot p \land \lnot q$ |
 | Distributive | $p \land (q \lor r) \equiv (p \land q) \lor (p \land r)$ |
 | Truth table size | $n$ variables give $2^n$ rows |
 
@@ -31,11 +31,11 @@
 
 | | |
 |---|---|
-| Negation | $\neg\forall x\,P \equiv \exists x\,\neg P,\quad \neg\exists x\,P \equiv \forall x\,\neg P$ |
+| Negation | $\lnot\forall x\,P \equiv \exists x\,\lnot P,\quad \lnot\exists x\,P \equiv \forall x\,\lnot P$ |
 | "All $P$ are $Q$" | $\forall x\,(P(x) \to Q(x))$ |
 | "Some $P$ is $Q$" | $\exists x\,(P(x) \land Q(x))$ |
 | Order matters | $\exists y\,\forall x\,P(x, y) \Rightarrow \forall x\,\exists y\,P(x, y)$, but not conversely |
-| Modus ponens / tollens | $p \to q,\ p \vdash q;\quad p \to q,\ \neg q \vdash \neg p$ |
+| Modus ponens / tollens | $p \to q,\ p \vdash q;\quad p \to q,\ \lnot q \vdash \lnot p$ |
 
 ## Sets
 
@@ -60,7 +60,7 @@
 | Countable | finite, or in bijection with $\mathbb N$ (listable) |
 | Countable sets | $\mathbb N, \mathbb Z, \mathbb Q, \mathbb N\times\mathbb N$, finite strings, programs |
 | Uncountable sets | $\mathbb R$, $[0, 1]$, infinite binary sequences, $\mathcal P(\mathbb N)$ |
-| Cantor pairing | $\pi(i, j) = \frac{(i + j)(i + j + 1)}{2} + j$ |
+| Cantor pairing | $\langle i, j\rangle = \frac{(i + j)(i + j + 1)}{2} + j$ |
 | Cantor's theorem | $\lvert\mathcal P(S)\rvert > \lvert S\rvert$ for every set $S$ |
 
 ## Proof techniques
@@ -70,8 +70,8 @@
 | | |
 |---|---|
 | Direct | assume $p$, derive $q$ |
-| Contrapositive | assume $\neg q$, derive $\neg p$ |
-| Contradiction | assume $\neg q$ (with $p$), derive something false |
+| Contrapositive | assume $\lnot q$, derive $\lnot p$ |
+| Contradiction | assume $\lnot q$ (with $p$), derive something false |
 | Counterexample | one case where $\forall x\,P(x)$ fails |
 | Cases | split into exhaustive cases and prove each one |
 | Even / odd | $n$ even $\iff n = 2k$; $n$ odd $\iff n = 2k + 1$ |

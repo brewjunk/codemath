@@ -50,7 +50,7 @@ Drag $z$ in the interactive and raise $n$. The powers $z, z^2, z^3, \dots$ step 
 1. $|1 + i| = \sqrt2$ and $\arg(1 + i) = \frac{\pi}{4}$, so $1 + i = \sqrt2\,e^{i\pi/4}$.
 2. $(1 + i)^8 = (\sqrt2)^8\,e^{i\cdot 8\pi/4} = 16\,e^{2\pi i}$.
 3. $e^{2\pi i} = 1$ (a full turn).
-4. So $(1 + i)^8 = 16$. Expanding the brackets would take eight multiplications.
+4. So $(1 + i)^8 = 16$. Multiplying it out directly would take seven multiplications.
 </div>
 
 <div class="example" markdown="1">

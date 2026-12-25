@@ -18,9 +18,9 @@ $$a_n = a_{n-1} + c \;\Rightarrow\; a_n = a_0 + cn, \qquad a_n = r\,a_{n-1} \;\R
 <div class="example" markdown="1">
 #### Tower of Hanoi
 
-1. Moving $n$ discs means: move $n - 1$ off the top, move the biggest disc, then move the $n - 1$ back on. So $H_n = 2H_{n-1} + 1$, with $H_0 = 0$.
-2. Add 1 to both sides: $H_n + 1 = 2(H_{n-1} + 1)$. So $H_n + 1$ doubles each step.
-3. Therefore $H_n = 2^n - 1$. Check: $H_3 = 7$.
+1. Moving $n$ discs means: move $n - 1$ off the top, move the biggest disc, then move the $n - 1$ back on. So $T_n = 2T_{n-1} + 1$, with $T_0 = 0$.
+2. Add 1 to both sides: $T_n + 1 = 2(T_{n-1} + 1)$. So $T_n + 1$ doubles each step.
+3. Therefore $T_n = 2^n - 1$. Check: $T_3 = 7$.
 4. Prove it rigorously by induction.
 </div>
 

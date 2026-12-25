@@ -24,7 +24,7 @@ It runs in $O(N\log\log N)$ time. Step through it in the interactive.
 ## How common are primes?
 
 !!! idea "Prime number theorem"
-    $\pi(n)$, the number of primes $\le n$, satisfies $\pi(n) \sim \dfrac{n}{\ln n}$. Near $n$, roughly **one number in $\ln n$** is prime.
+    $\pi(n)$, the number of primes $\le n$ (a function here, not the constant $3.14\ldots$), satisfies $\pi(n) \sim \dfrac{n}{\ln n}$. Near $n$, roughly **one number in $\ln n$** is prime.
 
 For a 1024-bit number, $\ln(2^{1024}) \approx 710$, so about 1 in 710 random numbers of that size is prime, or about 1 in 355 odd ones. Random search finds an RSA prime after a few hundred tests. But each test must be fast, and trial division up to $2^{512}$ is hopeless.
 
@@ -63,4 +63,4 @@ either the first term is $1$, or $-1$ appears somewhere before the end. If neith
 For composite $n$, at least $\frac34$ of bases are witnesses. So $k$ random rounds give an error probability $\le 4^{-k}$, and 40 rounds is far below the chance of a hardware fault. Fixed sets of bases make it *deterministic* for every $n < 3.3 \times 10^{24}$.
 
 !!! cs "Why CS cares"
-    Every RSA and Diffie–Hellman key generation runs Miller–Rabin many times. It's in OpenSSL and in the `isProbablePrime` methods of Java, Python and Go. It's also the classic example of a **randomised algorithm** with one-sided error. In 2002 the AKS algorithm showed that primality is in P deterministically, but Miller–Rabin stays the practical choice.
+    Every RSA and Diffie–Hellman key generation runs Miller–Rabin many times. It's in OpenSSL, Java's `BigInteger.isProbablePrime`, Go's `big.Int.ProbablyPrime` and libraries such as SymPy's `isprime`. It's also the classic example of a **randomised algorithm** with one-sided error. In 2002 the AKS algorithm showed that primality is in P deterministically, but Miller–Rabin stays the practical choice.

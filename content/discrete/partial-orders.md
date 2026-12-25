@@ -32,7 +32,7 @@ For divisors, $b$ covers $a$ exactly when $b/a$ is prime. Pick different $n$ in 
 ## Special elements and lattices
 
 - **Maximal**: nothing is above it. **Greatest**: it is above everything. A poset can have many maximal elements but at most one greatest.
-- An **upper bound** of $\{a, b\}$ is an element above both. The **join** $a \vee b$ is the *least* upper bound, and the **meet** $a \wedge b$ is the *greatest* lower bound.
+- An **upper bound** of $\{a, b\}$ is an element above both. The **join** $a \vee b$ is the *least* upper bound, and the **meet** $a \wedge b$ is the *greatest* lower bound. The symbols are borrowed from logic: in the lattice of truth values, or of subsets, meet and join *are* AND and OR.
 - A **lattice** is a poset where every pair has a join and a meet.
 
 !!! idea "Key idea"

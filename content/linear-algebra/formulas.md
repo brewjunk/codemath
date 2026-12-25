@@ -42,7 +42,7 @@
 | | |
 |---|---|
 | Elementary row ops | swap rows, scale a row by $k \ne 0$, add a multiple of one row to another |
-| Solutions | none (a row $0 = c \ne 0$), one (a pivot in every column), or infinitely many (free variables) |
+| Solutions | none (a row $0 = c \ne 0$), one (a pivot in every column), or infinitely many (consistent, with a free variable) |
 | Cramer's rule | $x_i = \det A_i / \det A$, where $A_i$ has column $i$ replaced by $\mathbf b$ |
 
 ## Span, independence & basis
@@ -90,7 +90,7 @@
 | Definition | $A\mathbf v = \lambda\mathbf v$, $\mathbf v \ne \mathbf 0$ |
 | Characteristic equation | $\det(A - \lambda I) = 0$ |
 | $2\times2$ | $\lambda^2 - (\text{tr}A)\lambda + \det A = 0$ |
-| Trace and determinant | $\text{tr}A = \sum\lambda_i,\quad \det A = \prod\lambda_i$ |
+| Trace and determinant | $\text{tr}A = \sum\lambda_i,\quad \det A = \prod\lambda_i$ (with multiplicity, including complex $\lambda_i$) |
 | Eigenvectors | a basis of $\text{Null}(A - \lambda I)$ |
 
 ## Diagonalisation & Markov chains
@@ -102,6 +102,6 @@
 | Diagonalisation | $A = PDP^{-1}$ (eigenvectors in $P$, eigenvalues in $D$) |
 | Powers | $A^k = PD^kP^{-1}$ |
 | Diagonalisable if | $n$ distinct eigenvalues, or $A$ symmetric (then $P$ is orthogonal) |
-| Markov step | $\mathbf x_{n+1} = \mathbf x_nP$ (rows of $P$ sum to 1) |
-| Stationary distribution | $\boldsymbol\pi P = \boldsymbol\pi$, $\sum\pi_i = 1$ (eigenvalue 1) |
+| Markov step | $\mathbf x_{n+1} = \mathbf x_nT$ (rows of $T$ sum to 1) |
+| Stationary distribution | $\boldsymbol\pi T = \boldsymbol\pi$, $\sum\pi_i = 1$ (eigenvalue 1) |
 | Two-state chain | $\pi_A = \frac{q}{p+q}$ |

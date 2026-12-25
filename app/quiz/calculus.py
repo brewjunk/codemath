@@ -285,6 +285,8 @@ def by_parts(rng: random.Random) -> Question:
 def partial_fractions(rng: random.Random) -> Question:
     a, b = rng.sample([-4, -3, -2, -1, 1, 2, 3, 4, 5], 2)
     p, q = rng.randint(1, 4), rng.randint(-6, 6)
+    while p * a + q == 0 or p * b + q == 0:  # a cancelling factor makes the decomposition trivial
+        q = rng.randint(-6, 6)
     A = Fraction(p * a + q, a - b)
     B = Fraction(p * b + q, b - a)
     num = f"{'' if p == 1 else p}x {_signed(q)}" if q else f"{'' if p == 1 else p}x"

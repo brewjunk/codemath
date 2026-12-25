@@ -56,7 +56,7 @@ $$\lim_{x\to0}\frac{\sin x}{x} = 1, \qquad \lim_{x\to0}\frac{e^x - 1}{x} = 1.$$
 
 "Gets close" is made precise as a challenge and response. Someone names a tolerance $\varepsilon > 0$ around $L$, and you must find a $\delta > 0$ around $a$ that keeps $f$ inside that tolerance:
 
-$$\forall \varepsilon > 0\;\exists \delta > 0:\quad 0 < |x - a| < \delta \implies |f(x) - L| < \varepsilon.$$
+$$\forall \varepsilon > 0\;\exists \delta > 0:\quad 0 < |x - a| < \delta \Rightarrow |f(x) - L| < \varepsilon.$$
 
 Switch on **Show ε band and δ** in the interactive. The amber band is $L \pm \varepsilon$, and the blue strip is the widest $\delta$ that works. Shrink $\varepsilon$ and $\delta$ shrinks too, but it never hits zero when the limit exists. For the jump function no $\delta$ works once $\varepsilon < \tfrac12$.
 

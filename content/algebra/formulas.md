@@ -21,8 +21,8 @@
 | | |
 |---|---|
 | Ring | abelian group under $+$, associative $\times$ with $1$, distributive |
-| Field | commutative ring where every nonzero element has an inverse |
-| $\mathbb Z_n$ | a field $\iff$ $n$ prime; otherwise $\gcd(a, n) > 1$ means $a$ is a zero divisor |
+| Field | commutative ring with $1 \ne 0$ where every nonzero element has an inverse |
+| $\mathbb Z_n$ | a field $\iff$ $n$ prime; for $a \ne 0$, $\gcd(a, n) > 1$ means $a$ is a zero divisor |
 | Units of $\mathbb Z_n$ | $\lvert\mathbb Z_n^*\rvert = \varphi(n)$ |
 | Finite fields | $\lvert F\rvert = p^n$; $\;\mathrm{GF}(p^n) = \mathbb Z_p[x]/(\text{irreducible of degree } n)$ |
 | $\mathrm{GF}(8)$ | $\mathbb Z_2[x]/(x^3 + x + 1)$, using $x^3 = x + 1$ |

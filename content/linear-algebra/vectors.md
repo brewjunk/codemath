@@ -24,7 +24,7 @@ Geometrically, put the tail of $\mathbf v$ on the tip of $\mathbf u$ (*tip to ta
 
 Multiplying by a scalar $c$ stretches the arrow by $|c|$. If $c < 0$ it also reverses the direction.
 
-A **linear combination** $a\mathbf u + b\mathbf v$ mixes vectors with weights. If $\mathbf u$ and $\mathbf v$ point in different directions, their linear combinations reach every point in the plane. They **span** it.
+A **linear combination** $a\mathbf u + b\mathbf v$ mixes vectors with weights. If $\mathbf u$ and $\mathbf v$ are not parallel (neither is a multiple of the other, and neither is $\mathbf 0$), their linear combinations reach every point in the plane. They **span** it.
 
 ## Length
 

@@ -15,13 +15,13 @@ Append a bit that makes the number of 1s even: $1011 \to 1011\mathbf{1}$. If a s
 
 ## Hamming distance
 
-The **Hamming distance** $d(x, y)$ between two bit strings is the number of positions where they differ. For example, $d(10110, 11100) = 2$. The **minimum distance** $d$ of a code is the smallest distance between any two different codewords.
+The **Hamming distance** $d(x, y)$ between two bit strings is the number of positions where they differ. For example, $d(10110, 11100) = 2$. The **minimum distance** $d_{\min}$ of a code is the smallest distance between any two different codewords.
 
 !!! idea "Key idea"
-    A code with minimum distance $d$ can **detect** up to $d - 1$ errors and **correct** up to $\left\lfloor\frac{d-1}{2}\right\rfloor$.
+    A code with minimum distance $d_{\min}$ can **detect** up to $d_{\min} - 1$ errors and **correct** up to $\left\lfloor\frac{d_{\min}-1}{2}\right\rfloor$.
     Picture each codeword with a ball of radius $t$ around it. If the balls don't overlap, every received word with at most $t$ errors is still closest to the codeword that was sent.
 
-Parity bits give $d = 2$: they detect 1 error and correct none. To correct a single error you need $d \ge 3$.
+Parity bits give $d_{\min} = 2$: they detect 1 error and correct none. To correct a single error you need $d_{\min} \ge 3$.
 
 ## The Hamming (7,4) code
 
@@ -57,7 +57,7 @@ At the receiver, recheck each circle. The circles with odd parity identify the e
 4. The syndrome is $101_2 = 5$, so flip bit 5 back. The data is $1011$ again.
 </div>
 
-Flip *two* bits in the interactive and watch it go wrong. The syndrome points at a third, innocent bit, so the decoder "corrects" to the wrong codeword. Hamming(7,4) has $d = 3$: it corrects one error, and detects two errors only if it doesn't also try to correct.
+Flip *two* bits in the interactive and watch it go wrong. The syndrome points at a third, innocent bit, so the decoder "corrects" to the wrong codeword. Hamming(7,4) has $d_{\min} = 3$: it corrects one error, and detects two errors only if it doesn't also try to correct.
 
 !!! warning "Common trap"
     The syndrome gives the error's **position**, not the corrected value. Flip that bit. And the code's *rate* is $4/7$: you pay 75% overhead for single-error correction. Longer Hamming codes such as $(15, 11)$ and $(31, 26)$ are more efficient.

@@ -68,7 +68,7 @@ CM.register("bayes", root => {
     tex(formula, `\\begin{aligned} P(D \\mid +) &= \\frac{P(+ \\mid D)\\,P(D)}{P(+)} \\\\ P(+) &= ${f(S.sens)}(${f(p)}) \\\\ &\\quad + ${f(1 - S.spec)}(${f(1 - p)}) \\\\ &= ${f(tp + fp)} \\\\ P(D \\mid +) &= \\frac{${f(tp)}}{${f(tp + fp)}} = ${f(tp / (tp + fp))} \\end{aligned}`, true);
     readout.innerHTML = `<div class="k">P(D) is the prior (base rate), P(+ | D) the sensitivity and P(− | Dᶜ) the specificity. P(+) comes from the law of total probability.</div>` +
       `<div><b>${fmt(100 * tp / (tp + fp), 3)}%</b> of people who test positive actually have it${S.second ? " (after two positives: the first test's posterior becomes the new prior)" : ""}.</div>` +
-      (p < 0.05 && tp / (tp + fp) < 0.5 ? `<div class="k">The base-rate fallacy: even a 95%-accurate test is usually wrong about a positive when the condition is rare, because false positives from the large healthy group swamp the true ones.</div>` : "");
+      (p < 0.05 && tp / (tp + fp) < 0.5 ? `<div class="k">The base-rate fallacy: even an accurate-looking test is usually wrong about a positive when the condition is rare, because false positives from the large healthy group swamp the true ones.</div>` : "");
     st.redraw();
   }
   sync();

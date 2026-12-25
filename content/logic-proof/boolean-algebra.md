@@ -13,8 +13,8 @@ quiz: true
 |---|---|---|
 | $p \land q$ | $AB$ (product) | AND |
 | $p \lor q$ | $A + B$ (sum) | OR |
-| $\neg p$ | $\overline A$ | NOT |
-| $\neg(p \land q)$ | $\overline{AB}$ | NAND |
+| $\lnot p$ | $\overline A$ | NOT |
+| $\lnot(p \land q)$ | $\overline{AB}$ | NAND |
 | $p \oplus q$ | $A\overline B + \overline AB$ | XOR |
 
 Values are $0$ and $1$, and "$1 + 1 = 1$": OR, not addition.
@@ -51,7 +51,7 @@ Any truth table can be written as a **sum of minterms**: OR together one product
 A **K-map** arranges the truth table in a grid using **Gray code** order ($00, 01, 11, 10$), so neighbouring cells differ in exactly one variable. The edges **wrap around**, like a torus.
 
 !!! idea "Key idea"
-    Circle rectangular blocks of $1, 2, 4$ or $8$ adjacent 1-cells. A block of $2^k$ cells eliminates $k$ variables, the ones that change inside it. Cover every 1 with the **fewest, largest** blocks. Each block becomes one product term.
+    Circle rectangular blocks of $1, 2, 4$ or $8$ adjacent 1-cells (or all 16, when $F = 1$). A block of $2^k$ cells eliminates $k$ variables, the ones that change inside it. Cover every 1 with the **fewest, largest** blocks. Each block becomes one product term.
 
 Click cells in the interactive to build a function. The coloured outlines are the groups chosen for the minimal form, and the circuit on the right is drawn from the result. **Don't-cares** (×) are inputs that can never occur, such as BCD codes 10–15. Count them as 1 if it makes a group bigger.
 

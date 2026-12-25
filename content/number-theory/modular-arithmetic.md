@@ -11,7 +11,7 @@ Nine o'clock plus five hours is two o'clock. That's arithmetic **modulo 12**: yo
 
 $$a \equiv b \pmod n \quad\iff\quad n \mid (a - b).$$
 
-Read it as "$a$ is congruent to $b$ mod $n$". Two numbers are congruent when they leave the same remainder on division by $n$. The values $\{0, 1, \dots, n-1\}$ are written $\mathbb Z_n$.
+Read it as "$a$ is congruent to $b$ mod $n$". (In logic, $\equiv$ means logical equivalence. Here it always comes with a modulus.) Two numbers are congruent when they leave the same remainder on division by $n$. The values $\{0, 1, \dots, n-1\}$ are written $\mathbb Z_n$.
 
 ## Reduce whenever you like
 
@@ -27,7 +27,7 @@ Read it as "$a$ is congruent to $b$ mod $n$". Two numbers are congruent when the
 4. The last digit is **1**, found without computing an 85-digit number.
 </div>
 
-For large exponents, **repeated squaring** computes $a^e \bmod n$ in about $\log_2 e$ multiplications. Square to get $a, a^2, a^4, a^8, \dots$, reducing each time, then multiply together the powers that make up $e$ in binary.
+For large exponents, **repeated squaring** computes $a^e \bmod n$ in at most about $2\log_2 e$ multiplications, so $O(\log e)$. Square to get $a, a^2, a^4, a^8, \dots$, reducing each time, then multiply together the powers that make up $e$ in binary.
 
 ## Division and inverses
 
@@ -52,9 +52,9 @@ Open *Table & inverses* in the interactive. A row contains a dark cell (a produc
 
 $$a^{p-1} \equiv 1 \pmod p.$$
 
-**Euler's theorem** generalises it: if $\gcd(a, n) = 1$, then $a^{\varphi(n)} \equiv 1 \pmod n$, where $\varphi(n)$ counts the integers in $1..n$ that are coprime to $n$. For a prime, $\varphi(p) = p - 1$, and for two primes, $\varphi(pq) = (p-1)(q-1)$.
+**Euler's theorem** generalises it: if $\gcd(a, n) = 1$, then $a^{\varphi(n)} \equiv 1 \pmod n$, where $\varphi(n)$ counts the integers in $1..n$ that are coprime to $n$. For a prime, $\varphi(p) = p - 1$, and for two distinct primes, $\varphi(pq) = (p-1)(q-1)$.
 
-Consequence: reduce exponents mod $\varphi(n)$. For example, $3^{100} \bmod 7$: since $3^6 \equiv 1$ and $100 = 6\cdot16 + 4$, we get $3^{100} \equiv 3^4 = 81 \equiv 4$.
+Consequence: when $\gcd(a, n) = 1$, you can reduce exponents mod $\varphi(n)$. For example, $3^{100} \bmod 7$: since $3^6 \equiv 1$ and $100 = 6\cdot16 + 4$, we get $3^{100} \equiv 3^4 = 81 \equiv 4$.
 
 ## The Chinese Remainder Theorem
 

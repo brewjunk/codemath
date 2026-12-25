@@ -56,7 +56,7 @@
 |---|---|
 | Substitution | $\int f(g(x))g'(x)\,dx = \int f(u)\,du$ |
 | By parts | $\int u\,dv = uv - \int v\,du$ (choose $u$ by LIATE) |
-| Partial fractions | $\frac{1}{(x-a)(x-b)} = \frac{A}{x-a} + \frac{B}{x-b}$ |
+| Partial fractions | $\frac{1}{(x-a)(x-b)} = \frac{1}{a-b}\left(\frac{1}{x-a} - \frac{1}{x-b}\right)$ for $a \ne b$ |
 | Trig substitution | $\sqrt{a^2-x^2}: x = a\sin\theta,\;\; \sqrt{a^2+x^2}: x = a\tan\theta,\;\; \sqrt{x^2-a^2}: x = a\sec\theta$ |
 | Trig powers | $\sin^2x = \frac{1-\cos2x}2,\quad \cos^2x = \frac{1+\cos2x}2$ |
 | Inverse trig integrals | $\int\frac{dx}{a^2+x^2} = \frac1a\arctan\frac xa,\quad \int\frac{dx}{\sqrt{a^2-x^2}} = \arcsin\frac xa$ |
@@ -72,8 +72,8 @@
 | Divergence test | $a_n \not\to 0 \Rightarrow$ diverges |
 | Ratio / root | $\rho = \lim\left\lvert\frac{a_{n+1}}{a_n}\right\rvert$ or $\lim\sqrt[n]{\lvert a_n\rvert}$: $\rho<1$ converges, $\rho>1$ diverges |
 | Alternating | $b_n \downarrow 0 \Rightarrow \sum(-1)^nb_n$ converges |
-| Taylor | $f(x) = \sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$ |
-| Key series | $e^x = \sum\frac{x^n}{n!},\;\; \sin x = \sum\frac{(-1)^nx^{2n+1}}{(2n+1)!},\;\; \frac1{1-x} = \sum x^n$ |
+| Taylor | $\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$; equals $f(x)$ inside the radius of convergence for the standard functions |
+| Key series | $e^x = \sum\frac{x^n}{n!},\;\; \sin x = \sum\frac{(-1)^nx^{2n+1}}{(2n+1)!},\;\; \frac1{1-x} = \sum x^n\ (\lvert x\rvert<1)$ |
 
 ## First-order ODEs
 

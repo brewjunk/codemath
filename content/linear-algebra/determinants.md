@@ -46,7 +46,7 @@ Each small determinant is a **minor**: delete the entry's row and column. You ca
 | Multiply one row by $k$ | multiplies by $k$ |
 | Add a multiple of one row to another | no change |
 | $kA$ for an $n\times n$ matrix | multiplies by $k^n$ |
-| Transpose | no change: $\det A^T = \det A$ |
+| Transpose | no change: $\det A^{\mathsf T} = \det A$ |
 | Triangular matrix | product of the diagonal |
 
 And the two big ones:

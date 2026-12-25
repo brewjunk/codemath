@@ -11,7 +11,7 @@ A **linear second-order ODE with constant coefficients** has the form
 
 $$a\,y'' + b\,y' + c\,y = g(t).$$
 
-It is **homogeneous** if $g = 0$. The classic example is a mass on a spring: $m\,x'' + c\,x' + k\,x = 0$, where $m$ is the mass, $c$ the damping (friction) and $k$ the spring stiffness. Newton's second law, $F = ma$, says the acceleration $x''$ is driven by the spring force $-kx$ and the friction $-cx'$.
+It is **homogeneous** if $g = 0$. The classic example is a mass on a spring: $m\,x'' + c\,x' + k\,x = 0$, where $m$ is the mass, $c$ the damping (friction) and $k$ the spring stiffness. Newton's second law, $F = ma$, says the acceleration $x''$ is driven by the spring force $-kx$ and the friction $-cx'$. (Matching it to the general form, $a = m$, $b = c$ and the general form's $c$ is $k$, so the discriminant below is $c^2 - 4mk$.)
 
 ## The characteristic equation
 
@@ -65,7 +65,7 @@ where $y_h$ is the homogeneous solution found above and $y_p$ is **any one** par
 | $Ke^{kt}$ | $Ce^{kt}$ |
 | $K\cos\omega t$ or $K\sin\omega t$ | $C\cos\omega t + D\sin\omega t$ |
 
-If your guess already solves the homogeneous equation, multiply it by $t$.
+If your guess already solves the homogeneous equation, multiply it by $t$. If it still does (a repeated root), multiply by $t^2$.
 
 !!! warning "Common trap"
     Apply the initial conditions to the **full** solution $y_h + y_p$, not to $y_h$ alone. And with a repeated root, the second solution is $te^{rt}$, not another copy of $e^{rt}$.

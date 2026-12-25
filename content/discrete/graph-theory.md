@@ -23,7 +23,7 @@ Every edge has two ends, so it adds 2 to the degree total. One consequence: **th
 
 ## Walks, paths, connectivity
 
-A **path** follows edges from vertex to vertex without repeating a vertex. A **cycle** is a path that returns to its start. A graph is **connected** if every pair of vertices is joined by a path. A connected graph with no cycles is a **tree**. A tree on $n$ vertices always has exactly $n - 1$ edges.
+A **path** follows edges from vertex to vertex without repeating a vertex. A **cycle** is a closed route of length at least 3 that repeats no vertex, except that it ends where it started. A graph is **connected** if every pair of vertices is joined by a path. A connected graph with no cycles is a **tree**. A tree on $n$ vertices always has exactly $n - 1$ edges.
 
 ## Traversal: BFS and DFS
 

@@ -151,7 +151,7 @@ def power_sum(rng: random.Random) -> Question:
                   (f"Since ${n}$ divides ${k}$, $\\omega^{{{k}}} = 1$ and every term is 1: the sum is ${n}$."
                    if ans else
                    f"Since ${n} \\nmid {k}$, the ratio is not 1, so the sum is $\\frac{{1 - \\omega^{{{k}\\cdot{n}}}}}{{1 - \\omega^{{{k}}}}} = "
-                   f"\\frac{{1 - 1}}{{1 - \\omega^{{{k}}}}} = 0$. Geometrically: the points are symmetric about the origin.")),
+                   f"\\frac{{1 - 1}}{{1 - \\omega^{{{k}}}}} = 0$. Geometrically: the points are balanced about the origin (their centroid is 0).")),
     )
 
 

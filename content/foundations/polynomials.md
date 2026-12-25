@@ -48,7 +48,7 @@ The **discriminant** $\Delta = b^2 - 4ac$ tells you how many there are: two real
 <div class="example" markdown="1">
 #### Factor $x^3 - 6x^2 + 11x - 6$
 
-1. Try small integer roots. By the rational root theorem, any rational root divides the constant 6. $p(1) = 1 - 6 + 11 - 6 = 0$, so $(x - 1)$ is a factor.
+1. Try small integer roots. By the rational root theorem (the leading coefficient is 1, so any rational root is an integer), any rational root divides the constant 6. $p(1) = 1 - 6 + 11 - 6 = 0$, so $(x - 1)$ is a factor.
 2. Synthetic division by $1$: the coefficients $1, -6, 11, -6$ become $1, -5, 6$ with remainder $0$.
 3. So $p(x) = (x - 1)(x^2 - 5x + 6)$.
 4. Factor the quadratic: $p(x) = (x - 1)(x - 2)(x - 3)$.

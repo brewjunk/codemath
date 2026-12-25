@@ -38,6 +38,8 @@ The logarithm's domain is $x > 0$: you can't raise a positive base to any power 
 
 $$\log_b x = \frac{\ln x}{\ln b}.$$
 
+In computer science, $\log$ with no base usually means $\log_2$. Inside $O(\cdot)$ the base doesn't matter, because changing it only multiplies by a constant.
+
 <div class="example" markdown="1">
 #### Solve $5 \cdot 2^{x} = 80$
 

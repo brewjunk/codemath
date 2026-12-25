@@ -89,7 +89,7 @@ CM.register("diagonal", root => {
     } else {
       const { out } = zig(S.steps, S.mode === 2);
       readout.innerHTML = `<div><span class="k">first ${out.length}</span> ${out.map(p => S.mode === 2 ? `${p[0]}/${p[1]}` : `(${p[0]},${p[1]})`).join(", ")}</div>` +
-        `<div class="k">Walking the anti-diagonals reaches every cell after finitely many steps, so this is a bijection with ℕ.${S.mode === 2 ? " Non-reduced fractions like 2/4 are skipped (struck out), since they're already listed as 1/2." : " An explicit formula: Cantor's pairing function π(i, j) = (i + j)(i + j + 1)/2 + j is a bijection ℕ × ℕ → ℕ (counting from 0)."}</div>`;
+        `<div class="k">Walking the anti-diagonals reaches every cell after finitely many steps, so this is a bijection with ℕ.${S.mode === 2 ? " Non-reduced fractions like 2/4 are skipped (struck out), since they're already listed as 1/2." : " An explicit formula: Cantor's pairing function ⟨i, j⟩ = (i + j)(i + j + 1)/2 + j is a bijection ℕ × ℕ → ℕ (counting from 0)."}</div>`;
     }
     st.redraw();
   }

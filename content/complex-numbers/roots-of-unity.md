@@ -29,7 +29,7 @@ The special case $w = 1$ gives the **$n$th roots of unity**:
 
 $$\omega^k = e^{2\pi ik/n}, \qquad k = 0, \dots, n - 1, \qquad \text{where } \omega = e^{2\pi i/n}.$$
 
-They always include $1$ itself. Each one is a power of $\omega$, the *primitive* root: stepping round the circle by $\omega$ visits every root and returns to $1$ after $n$ steps.
+They always include $1$ itself. Each one is a power of $\omega = e^{2\pi i/n}$, the *principal primitive* root (every $e^{2\pi ik/n}$ with $\gcd(k, n) = 1$ is also primitive): stepping round the circle by $\omega$ visits every root and returns to $1$ after $n$ steps.
 
 <div class="example" markdown="1">
 #### Cube roots of unity

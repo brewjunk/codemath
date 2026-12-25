@@ -60,7 +60,7 @@ $$y_{n+1} = y_n + h\,f(x_n, y_n), \qquad x_{n+1} = x_n + h.$$
 The red polyline in the interactive is Euler's method. With a large $h$ it drifts away from the true curve, because each step uses the slope at the *start* of the step. Halve $h$ and the error roughly halves: Euler's method is **first-order accurate**.
 
 !!! warning "Common trap"
-    When separating, dividing by $h(y)$ can lose solutions where $h(y) = 0$. For $y' = y(1-y)$, the constant solutions $y = 0$ and $y = 1$ don't appear in the separated formula, so check for them separately.
+    When separating, dividing by $h(y)$ can lose solutions where $h(y) = 0$. For $y' = y(1-y)$, dividing by $y(1-y)$ assumes $y \ne 0, 1$, so check the constant solutions separately. In the form $y = 1/(1 + Ce^{-x})$, $y = 1$ is the case $C = 0$, but $y = 0$ is missing.
 
 !!! cs "Why CS cares"
     Every physics engine, circuit simulator and epidemic model integrates differential equations numerically. Euler's method is the simplest; Runge–Kutta (RK4), which draws the blue curves here, is the workhorse. Gradient descent is Euler's method applied to the "gradient flow" $\mathbf{x}' = -\nabla L(\mathbf{x})$, and the learning rate is the step size $h$.

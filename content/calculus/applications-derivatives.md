@@ -13,7 +13,7 @@ The first and second derivatives describe the shape of a graph completely:
 |---|---|
 | $f'(x) > 0$ | increasing |
 | $f'(x) < 0$ | decreasing |
-| $f'(x) = 0$ | **stationary** (critical) point: a possible max or min |
+| $f'(x) = 0$ | **stationary** point: a possible max or min (a point where $f'$ doesn't exist is also **critical**) |
 | $f''(x) > 0$ | concave up (holds water) ∪ |
 | $f''(x) < 0$ | concave down ∩ |
 | $f''$ changes sign | **inflection point** |
@@ -28,8 +28,8 @@ In *Curve sketching* mode, the amber dashed curve is $f'$. Notice it crosses zer
 To find the largest or smallest value of a quantity:
 
 1. Write the quantity as a function of **one** variable, using any constraint to eliminate the others.
-2. Find the critical points, where $f'(x) = 0$.
-3. Check the critical points **and the endpoints** of the allowed interval. The global max or min on a closed interval is at one of these (the extreme value theorem).
+2. Find the critical points, where $f'(x) = 0$ or $f'$ does not exist.
+3. Check the critical points **and the endpoints** of the allowed interval. For $f$ continuous on a closed interval, the global max or min is at one of these (the extreme value theorem).
 
 <div class="example" markdown="1">
 #### The biggest open box
@@ -46,15 +46,15 @@ If $\lim \frac{f(x)}{g(x)}$ has the indeterminate form $\frac00$ or $\frac\infty
 
 $$\lim_{x\to a}\frac{f(x)}{g(x)} = \lim_{x\to a}\frac{f'(x)}{g'(x)}$$
 
-as long as the right-hand side exists. Differentiate the top and the bottom **separately**. This is not the quotient rule.
+provided $f$ and $g$ are differentiable near $a$ with $g'(x) \ne 0$ there, and the right-hand side exists (or is $\pm\infty$). Differentiate the top and the bottom **separately**. This is not the quotient rule.
 
 <div class="example" markdown="1">
 #### Which grows faster?
 
 1. $\lim_{x\to\infty} \frac{\ln x}{x}$ has the form $\frac\infty\infty$.
 2. L'Hôpital: $\lim \frac{1/x}{1} = 0$.
-3. So $\ln x$ grows more slowly than $x$. Applying the rule repeatedly shows $\frac{x^k}{e^x} \to 0$ for every $k$.
-4. This proves the hierarchy $\log n \ll n^k \ll 2^n$ used in algorithm analysis.
+3. So $\ln x$ grows more slowly than $x$. Applying the rule repeatedly shows $\frac{x^k}{e^{cx}} \to 0$ and $\frac{\ln x}{x^k} \to 0$ for every $k > 0$ and $c > 0$.
+4. Since $2^n = e^{n\ln 2}$, this proves the hierarchy $\log n \ll n^k \ll 2^n$ used in algorithm analysis.
 </div>
 
 ## Newton's method

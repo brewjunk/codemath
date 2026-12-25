@@ -34,7 +34,7 @@
 | Arithmetic term | $a_k = a + (k-1)d$ |
 | Arithmetic sum | $S_n = \tfrac n2(a_1 + a_n) = \tfrac n2\big(2a + (n-1)d\big)$ |
 | Geometric term | $a_k = ar^{k-1}$ |
-| Geometric sum | $S_n = a\dfrac{1 - r^n}{1 - r}$ |
+| Geometric sum | $S_n = a\dfrac{1 - r^n}{1 - r}$ for $r \ne 1$ (and $S_n = na$ if $r = 1$) |
 | Infinite geometric | $S_\infty = \dfrac{a}{1 - r}$ for $\lvert r\rvert < 1$ |
 | $\sum k$, $\sum k^2$, $\sum k^3$ | $\tfrac{n(n+1)}2,\;\; \tfrac{n(n+1)(2n+1)}6,\;\; \left(\tfrac{n(n+1)}2\right)^2$ |
 | Harmonic | $H_n = \sum_{k=1}^n \tfrac1k \approx \ln n + 0.5772$ |
@@ -47,7 +47,7 @@
 |---|---|
 | Transformation | $y = a\,f\big(b(x - h)\big) + k$: shift right $h$, up $k$ |
 | Composition | $(f\circ g)(x) = f(g(x))$ |
-| Inverse | $f^{-1}(f(x)) = x$; exists iff $f$ is one-to-one; graph reflected in $y = x$ |
+| Inverse | $f^{-1}(f(x)) = x$; exists iff $f$ is one-to-one (as a map onto its range); graph reflected in $y = x$ |
 
 ## Exponentials & logarithms
 

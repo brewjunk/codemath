@@ -25,14 +25,18 @@ def parse_number(text: str) -> float | None:
             return None
 
 
+def _vector_parts(text: str) -> list[str]:
+    return [p for p in re.split(r"[,\s;]+", text.strip().strip("()[]<>")) if p]
+
+
 def parse_vector(text: str) -> list[float] | None:
-    parts = [p for p in re.split(r"[,\s;]+", text.strip().strip("()[]<>")) if p]
+    parts = _vector_parts(text)
     nums = [parse_number(p) for p in parts]
     return None if not nums or None in nums else nums  # type: ignore[return-value]
 
 
 def _close(a: float, b: float) -> bool:
-    return math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-6)
+    return math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-12)
 
 
 def parse_expr_safe(text: str):
@@ -116,15 +120,19 @@ def antiderivative_ok(user_text: str, integrand_text: str) -> bool:
 
 
 def _rounded_ok(text: str, answer: float) -> bool:
-    """Accept a decimal rounded to at least 3 significant figures, e.g. 0.224 for 9/(2e^3).
+    """Accept a decimal rounded to at least 3 significant figures, e.g. 0.224 for 9/(2e^3) or 4.33e-2.
 
-    Integer answers must be exact: rounding only applies when the true answer isn't whole."""
-    m = re.fullmatch(r"\s*-?(\d*)\.(\d+)\s*", text.replace("\u2212", "-"))
-    if not m or float(answer).is_integer():
+    The error must be within half a unit in the last digit typed. Integer answers must be exact:
+    rounding only applies when the true answer isn't whole."""
+    t = text.strip().replace("\u2212", "-").replace(" ", "")
+    m = re.fullmatch(r"[+-]?(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?", t)
+    if not m or not (m.group(1) or m.group(2)) or (m.group(2) is None and m.group(3) is None):
         return False
-    places = len(m.group(2))
-    sig = len((m.group(1) + m.group(2)).lstrip("0"))
-    return sig >= 3 and abs(float(text.replace("\u2212", "-")) - answer) <= 0.5 * 10 ** -places + 1e-12
+    if float(answer).is_integer():
+        return False
+    whole, frac, exp = m.group(1), m.group(2) or "", int(m.group(3) or 0)
+    sig = len((whole + frac).lstrip("0"))
+    return sig >= 3 and abs(float(t) - answer) <= 0.5 * 10 ** (exp - len(frac)) * (1 + 1e-9) + 1e-15
 
 
 def check_answer(kind: str, answer, response: str) -> bool:
@@ -134,7 +142,8 @@ def check_answer(kind: str, answer, response: str) -> bool:
         return n is not None and (_close(n, float(answer)) or _rounded_ok(response, float(answer)))
     if kind == "vector":
         v = parse_vector(response)
-        return v is not None and len(v) == len(answer) and all(map(_close, v, answer))
+        return v is not None and len(v) == len(answer) and all(
+            _close(x, a) or _rounded_ok(str(t), a) for x, a, t in zip(v, answer, _vector_parts(response)))
     if kind == "choice":
         return response.strip() == str(answer)
     if kind == "expr":

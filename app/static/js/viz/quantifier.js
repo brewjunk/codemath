@@ -7,11 +7,11 @@ CM.register("quantifier", root => {
     rel: [[1, 0, 0, 0], [0, 1, 1, 0], [0, 0, 0, 1], [1, 0, 0, 0]] };
   const is = (o, p) => p === "Big" ? !!o[2] : SHAPES.includes(p.toLowerCase()) ? o[0] === p.toLowerCase() : o[1] === p.toLowerCase();
   const STMTS = [
-    { tex: "\\forall x\\; \\text{Circle}(x) \\to \\text{Red}(x)", eng: "Every circle is red.", q: "all", test: o => !is(o, "Circle") || is(o, "Red"), dom: o => is(o, "Circle") },
-    { tex: "\\exists x\\; \\text{Square}(x) \\land \\text{Big}(x)", eng: "Some square is big.", q: "some", test: o => is(o, "Square") && is(o, "Big") },
-    { tex: "\\forall x\\; \\text{Big}(x) \\lor \\text{Blue}(x)", eng: "Everything is big or blue.", q: "all", test: o => is(o, "Big") || is(o, "Blue") },
-    { tex: "\\neg\\exists x\\; \\text{Triangle}(x) \\land \\text{Red}(x)", eng: "No triangle is red.", q: "none", test: o => is(o, "Triangle") && is(o, "Red") },
-    { tex: "\\exists x\\; \\text{Circle}(x) \\land \\neg\\text{Big}(x)", eng: "Some circle is small.", q: "some", test: o => is(o, "Circle") && !is(o, "Big") },
+    { tex: "\\forall x\\; (\\text{Circle}(x) \\to \\text{Red}(x))", eng: "Every circle is red.", q: "all", test: o => !is(o, "Circle") || is(o, "Red"), dom: o => is(o, "Circle") },
+    { tex: "\\exists x\\; (\\text{Square}(x) \\land \\text{Big}(x))", eng: "Some square is big.", q: "some", test: o => is(o, "Square") && is(o, "Big") },
+    { tex: "\\forall x\\; (\\text{Big}(x) \\lor \\text{Blue}(x))", eng: "Everything is big or blue.", q: "all", test: o => is(o, "Big") || is(o, "Blue") },
+    { tex: "\\neg\\exists x\\; (\\text{Triangle}(x) \\land \\text{Red}(x))", eng: "No triangle is red.", q: "none", test: o => is(o, "Triangle") && is(o, "Red") },
+    { tex: "\\exists x\\; (\\text{Circle}(x) \\land \\neg\\text{Big}(x))", eng: "Some circle is small.", q: "some", test: o => is(o, "Circle") && !is(o, "Big") },
   ];
   const NSTMTS = [
     { tex: "\\forall x\\,\\exists y\\; L(x, y)", eng: "Everyone likes someone.", f: R => R.every(row => row.some(Boolean)) },
@@ -75,7 +75,7 @@ CM.register("quantifier", root => {
     }
   }
   function negTex(i) {
-    return ["\\exists x\\; \\text{Circle}(x) \\land \\neg\\text{Red}(x)", "\\forall x\\; \\text{Square}(x) \\to \\neg\\text{Big}(x)", "\\exists x\\; \\neg\\text{Big}(x) \\land \\neg\\text{Blue}(x)", "\\exists x\\; \\text{Triangle}(x) \\land \\text{Red}(x)", "\\forall x\\; \\text{Circle}(x) \\to \\text{Big}(x)"][i];
+    return ["\\exists x\\; (\\text{Circle}(x) \\land \\neg\\text{Red}(x))", "\\forall x\\; (\\text{Square}(x) \\to \\neg\\text{Big}(x))", "\\exists x\\; (\\neg\\text{Big}(x) \\land \\neg\\text{Blue}(x))", "\\exists x\\; (\\text{Triangle}(x) \\land \\text{Red}(x))", "\\forall x\\; (\\text{Circle}(x) \\to \\text{Big}(x))"][i];
   }
   sync();
 });

@@ -33,8 +33,8 @@
 | | |
 |---|---|
 | $n$th roots of unity | $z^n = 1 \Rightarrow z = e^{2\pi ik/n}$, $\;k = 0, \dots, n - 1$ |
-| Primitive root | $\omega = e^{2\pi i/n}$; the roots are $1, \omega, \omega^2, \dots, \omega^{n-1}$ |
+| Principal primitive root | $\omega = e^{2\pi i/n}$ (every $\omega^k$ with $\gcd(k,n)=1$ is primitive); the roots are $1, \omega, \omega^2, \dots, \omega^{n-1}$ |
 | Sum | $1 + \omega + \cdots + \omega^{n-1} = 0$ for $n \ge 2$ |
-| General roots | $z^n = re^{i\varphi} \Rightarrow z = r^{1/n}e^{i(\varphi + 2\pi k)/n}$ |
+| General roots | $z^n = re^{i\theta} \Rightarrow z = r^{1/n}e^{i(\theta + 2\pi k)/n}$ |
 | Geometry | a regular $n$-gon on the circle of radius $r^{1/n}$ |
 | Fundamental theorem of algebra | a degree-$n$ polynomial has exactly $n$ complex roots (with multiplicity) |

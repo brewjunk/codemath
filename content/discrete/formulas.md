@@ -56,9 +56,10 @@
 
 | | |
 |---|---|
-| Big-O | $f = O(g) \iff \exists c, n_0\;\forall n \ge n_0:\ f(n) \le c\,g(n)$ |
-| Big-Ω | $f = \Omega(g) \iff \exists c, n_0\;\forall n \ge n_0:\ f(n) \ge c\,g(n)$ |
+| Big-O | $f = O(g) \iff \exists c > 0,\ n_0\;\forall n \ge n_0:\ f(n) \le c\,g(n)$ |
+| Big-Ω | $f = \Omega(g) \iff \exists c > 0,\ n_0\;\forall n \ge n_0:\ f(n) \ge c\,g(n)$ |
 | Big-Θ | $O(g)$ and $\Omega(g)$ |
+| Little-o, $\ll$, $\sim$ | $f = o(g)$ (or $f \ll g$) $\iff f/g \to 0$; $\;f \sim g \iff f/g \to 1$ |
 | Limit test | $\lim f/g = 0 \Rightarrow f = o(g)$; $\;= L \in (0, \infty) \Rightarrow f = \Theta(g)$ |
 | Hierarchy | $1 \ll \log n \ll \sqrt n \ll n \ll n\log n \ll n^2 \ll 2^n \ll n!$ |
 
@@ -72,7 +73,7 @@
 | Distinct roots | $a_n = Ar_1^n + Br_2^n$ |
 | Repeated root | $a_n = (A + Bn)r^n$ |
 | Master theorem | $T(n) = aT(n/b) + n^d$: $\;d < \log_ba \Rightarrow n^{\log_ba}$; $\;d = \log_ba \Rightarrow n^d\log n$; $\;d > \log_ba \Rightarrow n^d$ |
-| Tower of Hanoi | $H_n = 2H_{n-1} + 1 = 2^n - 1$ |
+| Tower of Hanoi | $T_n = 2T_{n-1} + 1 = 2^n - 1$ |
 
 ## Graph theory
 
@@ -82,7 +83,7 @@
 |---|---|
 | Handshake lemma | $\sum_v \deg v = 2E$ (so the number of odd-degree vertices is even) |
 | Trees | connected and acyclic; $E = V - 1$ |
-| Euler circuit | connected and every degree even; an Euler path iff exactly 2 odd vertices |
+| Euler circuit | connected and every degree even; an Euler path that is not a circuit iff exactly 2 odd vertices |
 | Bipartite | 2-colourable $\iff$ no odd cycle |
 | $K_n$ | $\binom n2$ edges |
 | BFS / DFS | $O(V + E)$; BFS finds fewest-edge paths |
@@ -109,4 +110,4 @@
 | Edge bounds | planar $\Rightarrow E \le 3V - 6$; planar and triangle-free $\Rightarrow E \le 2V - 4$ |
 | Kuratowski | planar $\iff$ no subdivision of $K_5$ or $K_{3,3}$ |
 | Four colour theorem | planar $\Rightarrow \chi \le 4$ |
-| Dirac | $\deg v \ge n/2$ for all $v$ $\Rightarrow$ Hamiltonian |
+| Dirac | $n \ge 3$ and $\deg v \ge n/2$ for all $v$ $\Rightarrow$ Hamiltonian |

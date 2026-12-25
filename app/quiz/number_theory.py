@@ -301,10 +301,10 @@ def detect_correct(rng: random.Random) -> Question:
     ask = rng.choice(["detect", "correct"])
     ans = dmin - 1 if ask == "detect" else (dmin - 1) // 2
     return Question(
-        prompt=f"A code has minimum distance $d = {dmin}$. Up to how many bit errors can it always **{ask}**?",
+        prompt=f"A code has minimum distance $d_{{\\min}} = {dmin}$. Up to how many bit errors can it always **{ask}**?",
         kind="number", answer=ans, placeholder="errors",
-        solution=("Detect: any $d - 1$ flips can't turn one codeword into another, so detection is guaranteed for "
-                  f"${dmin - 1}$ errors. Correct: the received word stays closest to the original if errors $\\le \\lfloor (d-1)/2 \\rfloor = {(dmin - 1) // 2}$. "
+        solution=("Detect: any $d_{\\min} - 1$ flips can't turn one codeword into another, so detection is guaranteed for "
+                  f"${dmin - 1}$ errors. Correct: the received word stays closest to the original if errors $\\le \\lfloor (d_{{\\min}}-1)/2 \\rfloor = {(dmin - 1) // 2}$. "
                   f"So the answer is ${ans}$."),
     )
 
@@ -427,7 +427,7 @@ def miller_rabin_decompose(rng: random.Random) -> Question:
     return Question(
         prompt=f"Miller–Rabin writes $n - 1 = 2^s d$ with $d$ odd. For $n = {n}$, what is $s$?",
         kind="number", answer=s, placeholder="s",
-        solution=f"${n - 1} = 2^{{{s}}}\\times{d}$ with ${d}$ odd, so $s = {s}$ and $d = {d}$. The test then checks $a^d, a^{{2d}}, \\dots, a^{{2^{{s-1}}d}}$ for $\\pm1$.",
+        solution=f"${n - 1} = 2^{{{s}}}\\times{d}$ with ${d}$ odd, so $s = {s}$ and $d = {d}$. The test then passes if $a^d \\equiv 1$, or if $-1$ appears among $a^d, a^{{2d}}, \\dots, a^{{2^{{s-1}}d}}$.",
     )
 
 

@@ -20,7 +20,7 @@ Follow along in the lab above: it starts with the classic textbook example $p = 
 
 1. **Choose two distinct primes** $p$ and $q$.
 2. **Compute** $n = pq$ and Euler's totient $\varphi(n) = (p-1)(q-1)$. This counts the numbers in $1..n$ coprime to $n$.
-3. **Choose** $e$ with $1 < e < \varphi(n)$ and $\gcd(e, \varphi(n)) = 1$.
+3. **Choose** an exponent $e$ (just a name, not $2.718\ldots$) with $1 < e < \varphi(n)$ and $\gcd(e, \varphi(n)) = 1$.
 4. **Compute** $d = e^{-1} \bmod \varphi(n)$, i.e. the number with $ed \equiv 1 \pmod{\varphi(n)}$. The extended Euclidean algorithm finds it quickly.
 
 The **public key** is $(n, e)$. The **private key** is $d$, and $p$, $q$ and $\varphi(n)$ must be kept secret too, because anyone who knows $\varphi(n)$ can compute $d$.

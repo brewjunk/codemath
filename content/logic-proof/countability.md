@@ -17,7 +17,7 @@ Two sets have the **same cardinality**, $\lvert A\rvert = \lvert B\rvert$, if th
 A set is **countable** if it is finite or has a bijection with $\mathbb N$. In other words, you can list its elements $a_0, a_1, a_2, \dots$ so that every element eventually appears.
 
 - $\mathbb Z$: list it as $0, 1, -1, 2, -2, 3, \dots$
-- $\mathbb N\times\mathbb N$: walk the anti-diagonals. Switch the interactive to *Enumerate ℕ × ℕ* to watch it. The explicit formula is **Cantor's pairing function** $\pi(i, j) = \frac{(i + j)(i + j + 1)}{2} + j$.
+- $\mathbb N\times\mathbb N$: walk the anti-diagonals. Switch the interactive to *Enumerate ℕ × ℕ* to watch it. The explicit formula is **Cantor's pairing function** $\langle i, j\rangle = \frac{(i + j)(i + j + 1)}{2} + j$.
 - $\mathbb Q$: the same zig-zag through the fractions $p/q$, skipping repeats like $\frac24$ (see *Enumerate ℚ⁺*). So there are no more fractions than whole numbers, even though fractions are dense.
 - All finite strings over a finite alphabet: list them by length, then alphabetically. So there are only countably many programs, proofs and Python files.
 
@@ -37,8 +37,9 @@ Press *Add d to the list* in the interactive. Adding $d$ doesn't help, because t
 
 1. Suppose $f: S \to \mathcal P(S)$ were onto.
 2. Let $D = \{x \in S : x \notin f(x)\}$, the diagonal again.
-3. Since $f$ is onto, $D = f(d)$ for some $d$. Is $d \in D$? If yes, then by definition $d \notin f(d) = D$. If no, then $d \in D$. Either way, a contradiction.
-4. So there is an endless ladder of infinities: $\lvert\mathbb N\rvert < \lvert\mathcal P(\mathbb N)\rvert < \lvert\mathcal P(\mathcal P(\mathbb N))\rvert < \cdots$
+3. Since $f$ is onto, $D = f(d)$ for some $d$. Is $d \in D$? If yes, then by definition $d \notin f(d) = D$. If no, then $d \in D$. Either way, a contradiction. So no $f$ is onto, and $\lvert\mathcal P(S)\rvert \ne \lvert S\rvert$.
+4. And $x \mapsto \{x\}$ is an injection $S \to \mathcal P(S)$, so $\lvert S\rvert \le \lvert\mathcal P(S)\rvert$. Together with step 3, $\lvert S\rvert < \lvert\mathcal P(S)\rvert$.
+5. So there is an endless ladder of infinities: $\lvert\mathbb N\rvert < \lvert\mathcal P(\mathbb N)\rvert < \lvert\mathcal P(\mathcal P(\mathbb N))\rvert < \cdots$
 </div>
 
 <div class="example" markdown="1">

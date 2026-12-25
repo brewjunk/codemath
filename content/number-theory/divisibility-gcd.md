@@ -7,7 +7,7 @@ quiz: true
 
 ## Divisibility
 
-For integers $a$ and $b$, **$a$ divides $b$**, written $a \mid b$, if $b = ak$ for some integer $k$. For example, $3 \mid 12$ and $5 \nmid 12$. The **division algorithm** says any $a$ can be written uniquely as
+For integers $a$ and $b$, **$a$ divides $b$**, written $a \mid b$, if $b = ak$ for some integer $k$. For example, $3 \mid 12$ and $5 \nmid 12$. The **division algorithm** says that for any integer $a$ and any integer $b > 0$, $a$ can be written uniquely as
 
 $$a = qb + r, \qquad 0 \le r < b,$$
 
