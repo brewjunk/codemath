@@ -651,14 +651,14 @@ def trig_substitution(rng: random.Random) -> Question:
     if rng.random() < 0.5:
         return Question(
             prompt=f"Find $\\displaystyle\\int \\frac{{dx}}{{{a2} + x^2}}$.",
-            kind="antideriv", answer=f"1/({a2} + x^2)", placeholder="e.g. arctan(x/2)/2",
+            kind="antideriv", answer=f"1/({a2} + x^2)", accept=f"arctan(x/{a})/{a}", placeholder="e.g. arctan(x/2)/2",
             solution=(f"Let $x = {a}\\tan\\theta$, so $dx = {a}\\sec^2\\theta\\,d\\theta$ and ${a2} + x^2 = {a2}\\sec^2\\theta$. "
                       f"The integral becomes $\\int \\frac{{{a}\\sec^2\\theta}}{{{a2}\\sec^2\\theta}}d\\theta = \\frac{{\\theta}}{{{a}}} + C$, "
                       f"which is $\\frac1{{{a}}}\\arctan\\frac{{x}}{{{a}}} + C$."),
         )
     return Question(
         prompt=f"Find $\\displaystyle\\int \\frac{{dx}}{{\\sqrt{{{a2} - x^2}}}}$.",
-        kind="antideriv", answer=f"1/sqrt({a2} - x^2)", placeholder="e.g. arcsin(x/2)",
+        kind="antideriv", answer=f"1/sqrt({a2} - x^2)", accept=f"arcsin(x/{a})", placeholder="e.g. arcsin(x/2)",
         solution=(f"Let $x = {a}\\sin\\theta$, so $dx = {a}\\cos\\theta\\,d\\theta$ and $\\sqrt{{{a2} - x^2}} = {a}\\cos\\theta$. "
                   f"The integral becomes $\\int d\\theta = \\theta + C$, which is $\\arcsin\\frac{{x}}{{{a}}} + C$."),
     )
