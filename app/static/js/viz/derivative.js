@@ -78,17 +78,17 @@ CM.register("derivative", root => {
     ctx.setLineDash([]);
   }
   function dot(ctx, x, y, color, r = 6) {
-    ctx.beginPath(); ctx.arc(sx(x), sy(y), r, 0, 7); ctx.fillStyle = "#fff"; ctx.fill();
+    ctx.beginPath(); ctx.arc(sx(x), sy(y), r, 0, 7); ctx.fillStyle = C.paper; ctx.fill();
     ctx.lineWidth = 2.5; ctx.strokeStyle = color; ctx.stroke();
   }
 
   function grid(ctx) {
     const [x1, x2] = S.fn.xr, [y1, y2] = S.fn.yr;
-    ctx.lineWidth = 1; ctx.strokeStyle = "#f0ede6"; ctx.beginPath();
+    ctx.lineWidth = 1; ctx.strokeStyle = C.grid; ctx.beginPath();
     for (let x = Math.ceil(x1); x <= x2; x++) { ctx.moveTo(sx(x), 0); ctx.lineTo(sx(x), H); }
     for (let y = Math.ceil(y1); y <= y2; y++) { ctx.moveTo(0, sy(y)); ctx.lineTo(W, sy(y)); }
     ctx.stroke();
-    ctx.strokeStyle = "#cfc9bc"; ctx.lineWidth = 1.2; ctx.beginPath();
+    ctx.strokeStyle = C.axis; ctx.lineWidth = 1.2; ctx.beginPath();
     ctx.moveTo(0, sy(0)); ctx.lineTo(W, sy(0)); ctx.moveTo(sx(0), 0); ctx.lineTo(sx(0), H); ctx.stroke();
     ctx.fillStyle = C.ink3; ctx.font = `11px ${C.mono}`; ctx.textAlign = "center";
     const step = x2 - x1 > 9 ? 2 : 1;
@@ -107,16 +107,16 @@ CM.register("derivative", root => {
 
     const secSlope = (y1 - y0) / S.h;
     if (S.showSec && isFinite(y1)) {
-      lineThrough(ctx, x0, y0, secSlope, C.accent, 2);
+      lineThrough(ctx, x0, y0, secSlope, C.blue, 2);
       // rise / run triangle
-      ctx.strokeStyle = "rgba(47,91,234,.45)"; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = C.lineBlue; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
       ctx.beginPath(); ctx.moveTo(sx(x0), sy(y0)); ctx.lineTo(sx(x1), sy(y0)); ctx.lineTo(sx(x1), sy(y1)); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = C.accent; ctx.font = `italic 13px ${C.serif}`;
+      ctx.fillStyle = C.blue; ctx.font = `italic 13px ${C.serif}`;
       ctx.fillText("h", (sx(x0) + sx(x1)) / 2 - 3, sy(y0) + (y1 > y0 ? 16 : -8));
     }
     if (S.showTan) lineThrough(ctx, x0, y0, df(x0), C.red, 2, [7, 5]);
     if (S.showD && isFinite(df(x0))) dot(ctx, x0, df(x0), C.amber, 4.5);
-    if (S.showSec && isFinite(y1)) dot(ctx, x1, y1, C.accent, 5.5);
+    if (S.showSec && isFinite(y1)) dot(ctx, x1, y1, C.blue, 5.5);
     dot(ctx, x0, y0, C.red, 7);
   }
 
@@ -149,8 +149,8 @@ CM.register("derivative", root => {
     const sec = (y1 - y0) / S.h, d = df(S.x0);
     readout.innerHTML =
       `<div><span class="k">x₀</span> = ${fmt(S.x0)}  <span class="k">f(x₀)</span> = ${fmt(y0, 3)}</div>` +
-      `<div style="color:var(--accent-ink)"><span class="k">secant</span> ${isFinite(sec) ? fmt(sec, 4) : "—"}</div>` +
-      `<div style="color:var(--red)"><span class="k">f′(x₀)</span> ${isFinite(d) ? fmt(d, 4) : "undefined (corner!)"}</div>` +
+      `<div style="color:var(--v-blue)"><span class="k">secant</span> ${isFinite(sec) ? fmt(sec, 4) : "—"}</div>` +
+      `<div style="color:var(--v-red)"><span class="k">f′(x₀)</span> ${isFinite(d) ? fmt(d, 4) : "undefined (corner!)"}</div>` +
       (isFinite(sec) && isFinite(d) ? `<div><span class="k">gap</span> ${fmt(Math.abs(sec - d), 4)}</div>` : "");
     st.redraw();
   }

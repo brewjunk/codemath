@@ -262,6 +262,7 @@
       st.draw(ctx, st.w, st.h);
     }
     new ResizeObserver(st.redraw).observe(container);
+    stages.add(st);
     return st;
   }
 
@@ -305,13 +306,39 @@
     return (Object.is(r, -0) ? 0 : r).toString().replace("-", "−");
   };
 
-  const colors = () => {
+  /** Live palette read from CSS custom properties; updated in place when the theme changes. */
+  const readColors = () => {
     const cs = getComputedStyle(document.documentElement);
     const v = n => cs.getPropertyValue(n).trim();
-    return { ink: v("--ink"), ink2: v("--ink-2"), ink3: v("--ink-3"), rule: v("--rule"), rule2: v("--rule-2"),
-      accent: v("--accent"), red: v("--red"), green: v("--green"), amber: v("--amber"), purple: v("--purple"),
-      sans: v("--sans"), serif: v("--serif"), mono: v("--mono") };
+    return {
+      paper: v("--paper"), ink: v("--ink"), ink2: v("--ink-body"), ink3: v("--ink-muted"),
+      rule: v("--rule"), ruleLight: v("--rule-light"),
+      red: v("--v-red"), green: v("--v-green"), blue: v("--v-blue"), purple: v("--v-purple"), amber: v("--v-amber"),
+      grid: v("--v-grid"), grid2: v("--v-grid-2"), axis: v("--v-axis"),
+      fillBlue: v("--v-fill-blue"), fillAmber: v("--v-fill-amber"), fillRed: v("--v-fill-red"), lineBlue: v("--v-line-blue"),
+      serif: v("--serif"), mono: v("--mono"),
+    };
   };
+  const palette = {};
+  const stages = new Set();
+  const colors = () => { if (!palette.ink) Object.assign(palette, readColors()); return palette; };
+
+  // ---------- Theme ----------
+  function setTheme(dark) {
+    if (dark) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem("codemath_theme", dark ? "dark" : "light"); } catch (_) {}
+    $$("[data-theme-toggle]").forEach(b => b.setAttribute("aria-checked", String(dark)));
+    Object.assign(palette, readColors());
+    stages.forEach(st => st.redraw());
+  }
+  function initTheme() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    $$("[data-theme-toggle]").forEach(b => {
+      b.setAttribute("aria-checked", String(dark));
+      b.addEventListener("click", () => setTheme(document.documentElement.dataset.theme !== "dark"));
+    });
+  }
 
   const registry = {};
   window.CM = {
@@ -327,10 +354,13 @@
 
   // ---------- Boot ----------
   document.addEventListener("DOMContentLoaded", () => {
+    initTheme();
     renderMath();
     initExamples();
     initQuiz();
     initSearch();
     initToc();
+    const today = $("[data-today]");
+    if (today) today.textContent = new Date().toLocaleDateString("en-NZ", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
   });
 })();

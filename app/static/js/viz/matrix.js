@@ -102,31 +102,31 @@ CM.register("matrix", root => {
     const N = 14, m = S.m;
 
     if (S.showOrig) {
-      ctx.strokeStyle = "#eeebe4"; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.beginPath();
       for (let i = -N; i <= N; i++) { line(ctx, [i, -N], [i, N]); line(ctx, [-N, i], [N, i]); }
       ctx.stroke();
-      ctx.strokeStyle = "#d9d4c8"; ctx.beginPath(); line(ctx, [-N, 0], [N, 0]); line(ctx, [0, -N], [0, N]); ctx.stroke();
+      ctx.strokeStyle = C.axis; ctx.beginPath(); line(ctx, [-N, 0], [N, 0]); line(ctx, [0, -N], [0, N]); ctx.stroke();
     }
 
     // Transformed grid
-    ctx.strokeStyle = "rgba(47, 91, 234, 0.28)"; ctx.lineWidth = 1; ctx.beginPath();
+    ctx.strokeStyle = C.lineBlue; ctx.lineWidth = 1; ctx.beginPath();
     for (let i = -N; i <= N; i++) {
       if (i === 0) continue;
       line(ctx, apply(m, [i, -N]), apply(m, [i, N]));
       line(ctx, apply(m, [-N, i]), apply(m, [N, i]));
     }
     ctx.stroke();
-    ctx.strokeStyle = "rgba(29, 63, 174, 0.75)"; ctx.lineWidth = 1.6; ctx.beginPath();
+    ctx.strokeStyle = C.blue; ctx.lineWidth = 1.6; ctx.beginPath();
     line(ctx, apply(m, [-N, 0]), apply(m, [N, 0])); line(ctx, apply(m, [0, -N]), apply(m, [0, N])); ctx.stroke();
 
     // Unit square image (area = |det|)
     const det = m[0] * m[3] - m[1] * m[2];
     const sq = [[0, 0], [1, 0], [1, 1], [0, 1]].map(p => toScreen(...apply(m, p)));
     ctx.beginPath(); sq.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath();
-    ctx.fillStyle = det < 0 ? "rgba(228, 87, 46, 0.16)" : "rgba(217, 154, 30, 0.2)"; ctx.fill();
-    ctx.strokeStyle = det < 0 ? "rgba(228, 87, 46, 0.6)" : "rgba(217, 154, 30, 0.8)"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = det < 0 ? C.fillRed : C.fillAmber; ctx.fill();
+    ctx.strokeStyle = det < 0 ? C.red : C.amber; ctx.lineWidth = 1.5; ctx.stroke();
     const [cx, cy] = toScreen(...apply(m, [0.5, 0.5]));
-    ctx.font = `600 12px ${C.mono}`; ctx.fillStyle = "#8a5a00"; ctx.textAlign = "center";
+    ctx.font = `600 12px ${C.mono}`; ctx.fillStyle = det < 0 ? C.red : C.amber; ctx.textAlign = "center";
     ctx.fillText(`area ${fmt(Math.abs(det))}`, cx, cy + 4); ctx.textAlign = "left";
 
     // Eigenvector lines
@@ -144,13 +144,13 @@ CM.register("matrix", root => {
 
     // Test vector
     if (S.showV) {
-      ctx.setLineDash([4, 4]); arrow(ctx, [0, 0], S.v, "rgba(123, 91, 214, 0.45)", 2); ctx.setLineDash([]);
+      ctx.setLineDash([4, 4]); ctx.globalAlpha = .5; arrow(ctx, [0, 0], S.v, C.purple, 2); ctx.globalAlpha = 1; ctx.setLineDash([]);
       const av = apply(m, S.v);
       arrow(ctx, [0, 0], av, C.purple, 2.5);
-      label(ctx, S.v, "v", "rgba(123, 91, 214, 0.7)");
+      ctx.globalAlpha = .7; label(ctx, S.v, "v", C.purple); ctx.globalAlpha = 1;
       label(ctx, av, "Av", C.purple);
       const [vx, vy] = toScreen(...S.v);
-      ctx.beginPath(); ctx.arc(vx, vy, 5, 0, 7); ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = C.purple; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(vx, vy, 5, 0, 7); ctx.fillStyle = C.paper; ctx.fill(); ctx.strokeStyle = C.purple; ctx.lineWidth = 2; ctx.stroke();
     }
 
     // Basis vectors

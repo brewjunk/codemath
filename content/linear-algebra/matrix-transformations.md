@@ -17,7 +17,7 @@ $$\hat\imath = \begin{pmatrix}1\\0\end{pmatrix} \quad\text{and}\quad \hat\jmath 
 
 !!! idea "Key idea"
     **The columns of a matrix are where the basis vectors land.**
-    $$A = \begin{pmatrix} \color{#e4572e}a & \color{#1f9d72}b \\ \color{#e4572e}c & \color{#1f9d72}d \end{pmatrix} \qquad \hat\imath \mapsto \begin{pmatrix}\color{#e4572e}a\\\color{#e4572e}c\end{pmatrix},\quad \hat\jmath \mapsto \begin{pmatrix}\color{#1f9d72}b\\\color{#1f9d72}d\end{pmatrix}$$
+    $$A = \begin{pmatrix} \color{#b3261e}a & \color{#23774f}b \\ \color{#b3261e}c & \color{#23774f}d \end{pmatrix} \qquad \hat\imath \mapsto \begin{pmatrix}\color{#b3261e}a\\\color{#b3261e}c\end{pmatrix},\quad \hat\jmath \mapsto \begin{pmatrix}\color{#23774f}b\\\color{#23774f}d\end{pmatrix}$$
 
 In the interactive above, the red arrow is column 1 and the green arrow is column 2. Drag them and the blue grid (the image of the original grid) follows.
 

@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import secrets
+from datetime import date
 from pathlib import Path
 
 from flask import Flask, abort, jsonify, render_template, request
@@ -38,7 +40,13 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     @app.context_processor
     def inject():
-        return {"sections": library.sections}
+        topics = [t for s in library.sections for t in s.topics]
+        return {
+            "sections": library.sections,
+            "today": date.today().strftime("%A, %B %-d, %Y" if os.name != "nt" else "%A, %B %#d, %Y"),
+            "ready_count": sum(t.ready for t in topics),
+            "topic_count": len(topics),
+        }
 
     @app.before_request
     def reload_in_debug():
