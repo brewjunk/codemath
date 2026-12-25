@@ -439,3 +439,21 @@ details > summary { cursor: pointer; }
 .status { font-size: .95rem; font-style: italic; padding: .2rem 0; }
 .status.ok { color: var(--ok); }
 .status.bad { color: var(--crimson); }
+
+/* ---------- Truth tables ---------- */
+.truth-table { border-collapse: collapse; font-family: var(--mono); font-size: .92rem; margin: 0 auto; }
+.truth-table th, .truth-table td { border: 1px solid var(--rule-light); padding: .32rem .7rem; text-align: center; white-space: nowrap; }
+.truth-table thead th { border-bottom: 2px solid var(--ink); font-weight: 600; color: var(--ink); background: var(--paper); position: sticky; top: 0; }
+.truth-table th.tt-sub { color: var(--ink-muted); font-weight: 400; }
+.truth-table td.tt-t { color: var(--v-green); }
+.truth-table td.tt-f { color: var(--v-red); }
+.truth-table .tt-main { font-weight: 700; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.truth-table tr.tt-diff td { background: color-mix(in srgb, var(--v-red) 12%, transparent); }
+
+/* ---------- Counterexample hunter ---------- */
+.cj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.4rem, 1fr)); gap: 3px; }
+.cj-cell { font: 500 .78rem var(--mono); padding: .4rem 0; border: 1px solid var(--rule-light); background: var(--paper); color: var(--ink-muted); cursor: pointer; }
+.cj-cell:hover { border-color: var(--ink); }
+.cj-cell.cj-ok { background: color-mix(in srgb, var(--v-green) 18%, var(--paper)); color: var(--ink); }
+.cj-cell.cj-skip { background: color-mix(in srgb, var(--ink) 6%, var(--paper)); color: var(--ink-muted); }
+.cj-cell.cj-bad { background: var(--v-red); color: var(--paper); border-color: var(--v-red); font-weight: 700; }
