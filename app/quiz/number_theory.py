@@ -307,3 +307,185 @@ def detect_correct(rng: random.Random) -> Question:
                   f"${dmin - 1}$ errors. Correct: the received word stays closest to the original if errors $\\le \\lfloor (d-1)/2 \\rfloor = {(dmin - 1) // 2}$. "
                   f"So the answer is ${ans}$."),
     )
+
+
+# ---------------------------------------------------------------- Chinese remainder theorem
+
+_CRT_PAIRS = [(3, 5), (3, 7), (4, 5), (4, 7), (5, 7), (5, 8), (7, 9), (5, 9), (8, 9), (7, 11)]
+
+
+@quiz("chinese-remainder")
+def crt_two(rng: random.Random) -> Question:
+    m1, m2 = rng.choice(_CRT_PAIRS)
+    a1, a2 = rng.randrange(m1), rng.randrange(m2)
+    M = m1 * m2
+    x = next(v for v in range(M) if v % m1 == a1 and v % m2 == a2)
+    y1 = pow(m2, -1, m1)
+    return Question(
+        prompt=f"Find the smallest non-negative $x$ with $x \\equiv {a1} \\pmod{{{m1}}}$ and $x \\equiv {a2} \\pmod{{{m2}}}$.",
+        kind="number", answer=x, placeholder="x",
+        solution=(f"Since $\\gcd({m1}, {m2}) = 1$, there is a unique solution mod ${M}$. Write $x = {a2} + {m2}k$ and require "
+                  f"${a2} + {m2}k \\equiv {a1} \\pmod{{{m1}}}$, i.e. $k \\equiv {(a1 - a2) % m1}\\cdot{y1} \\equiv {((a1 - a2) * y1) % m1} \\pmod{{{m1}}}$ "
+                  f"(using ${m2}^{{-1}} \\equiv {y1} \\bmod {m1}$). So $x = {a2} + {m2}\\cdot{((a1 - a2) * y1) % m1} = {x}$. "
+                  f"Check: ${x} \\bmod {m1} = {x % m1}$ and ${x} \\bmod {m2} = {x % m2}$."),
+    )
+
+
+@quiz("chinese-remainder")
+def crt_three(rng: random.Random) -> Question:
+    ms = rng.choice([(3, 4, 5), (2, 3, 5), (3, 5, 7), (2, 5, 7), (3, 4, 7)])
+    rs = [rng.randrange(m) for m in ms]
+    M = ms[0] * ms[1] * ms[2]
+    x = next(v for v in range(M) if all(v % m == r for m, r in zip(ms, rs)))
+    parts = [(m, M // m, pow(M // m % m, -1, m), r) for m, r in zip(ms, rs)]
+    return Question(
+        prompt=("Solve the system, giving the smallest non-negative solution:\n\n$$" +
+                " \\qquad ".join(f"x \\equiv {r} \\pmod{{{m}}}" for m, r in zip(ms, rs)) + "$$"),
+        kind="number", answer=x, placeholder="x",
+        solution=(f"$M = {M}$. For each modulus take $M_i = M/m_i$ and $y_i = M_i^{{-1}} \\bmod m_i$: "
+                  + ", ".join(f"$M_{{{i + 1}}} = {Mi},\\ y_{{{i + 1}}} = {yi}$" for i, (m, Mi, yi, r) in enumerate(parts))
+                  + f". Then $x \\equiv " + " + ".join(f"{r}\\cdot{Mi}\\cdot{yi}" for m, Mi, yi, r in parts)
+                  + f" = {sum(r * Mi * yi for m, Mi, yi, r in parts)} \\equiv {x} \\pmod{{{M}}}$."),
+    )
+
+
+@quiz("chinese-remainder")
+def crt_count(rng: random.Random) -> Question:
+    m1, m2 = rng.choice([(4, 6), (6, 9), (6, 10), (8, 12), (9, 15), (10, 15), (3, 8), (5, 6), (4, 9)])
+    g = math.gcd(m1, m2)
+    if rng.random() < 0.5:
+        a1 = rng.randrange(m1); a2 = (a1 % g) + g * rng.randrange(m2 // g)
+    else:
+        a1, a2 = rng.randrange(m1), rng.randrange(m2)
+    L = m1 * m2 // g
+    n = sum(1 for v in range(L) if v % m1 == a1 and v % m2 == a2)
+    return Question(
+        prompt=(f"How many solutions does $x \\equiv {a1} \\pmod{{{m1}}}$, $x \\equiv {a2} \\pmod{{{m2}}}$ have with "
+                f"$0 \\le x < {L}$?"),
+        kind="number", answer=n, placeholder="count",
+        solution=(f"$\\gcd({m1}, {m2}) = {g}$. "
+                  + (f"The moduli are coprime, so the CRT gives exactly one solution mod ${L}$." if g == 1 else
+                     f"A solution exists iff $a_1 \\equiv a_2 \\pmod{{{g}}}$: here ${a1} \\bmod {g} = {a1 % g}$ and ${a2} \\bmod {g} = {a2 % g}$. "
+                     + (f"They agree, so there is exactly one solution mod $\\operatorname{{lcm}} = {L}$." if n else "They differ, so there are **no** solutions."))),
+    )
+
+
+# ---------------------------------------------------------------- primes & primality
+
+def _is_prime(n: int) -> bool:
+    return n > 1 and all(n % d for d in range(2, math.isqrt(n) + 1))
+
+
+@quiz("primality")
+def prime_or_not(rng: random.Random) -> Question:
+    cands = [n for n in range(101, 400) if n % 2 and n % 5 and n % 3]
+    n = rng.choice(cands)
+    p = _is_prime(n)
+    f = next((d for d in range(2, math.isqrt(n) + 1) if n % d == 0), None)
+    return Question(
+        prompt=f"Is ${n}$ prime?",
+        kind="choice", choices=["Prime", "Composite"], answer=0 if p else 1,
+        solution=(f"Trial division only needs primes up to $\\sqrt{{{n}}} \\approx {math.sqrt(n):.1f}$. "
+                  + (f"None of them divide ${n}$, so it is **prime**." if p else f"${f}$ divides it: ${n} = {f}\\times{n // f}$, so it is **composite**.")),
+    )
+
+
+@quiz("primality")
+def prime_count(rng: random.Random) -> Question:
+    lo = rng.choice([1, 10, 20, 30, 40, 50, 60, 70, 80, 90])
+    hi = lo + rng.choice([10, 20, 30])
+    ps = [n for n in range(lo, hi + 1) if _is_prime(n)]
+    return Question(
+        prompt=f"How many primes are there between ${lo}$ and ${hi}$ inclusive?",
+        kind="number", answer=len(ps), placeholder="count",
+        solution=f"Sieve the range. The primes are {', '.join(f'${p}$' for p in ps) or 'none'}: ${len(ps)}$ of them.",
+    )
+
+
+@quiz("primality")
+def fermat_witness(rng: random.Random) -> Question:
+    n = rng.choice([15, 21, 25, 33, 35, 39, 49, 51, 55, 65, 77, 85, 91, 341, 561])
+    a = rng.choice([a for a in range(2, 8) if math.gcd(a, n) == 1])
+    r = pow(a, n - 1, n)
+    return Question(
+        prompt=(f"Compute $a^{{n-1}} \\bmod n$ for $a = {a}$, $n = {n}$. (Fermat's test: if the result isn't $1$, then $n$ is certainly composite.)"),
+        kind="number", answer=r, placeholder=f"{a}^{n - 1} mod {n}",
+        solution=(f"By fast exponentiation, ${a}^{{{n - 1}}} \\equiv {r} \\pmod{{{n}}}$. "
+                  + (f"Since this isn't $1$, ${a}$ is a **Fermat witness**: ${n}$ is composite." if r != 1 else
+                     f"It equals $1$, so ${n}$ passes for base ${a}$ even though ${n}$ is composite: ${a}$ is a **Fermat liar**"
+                     + (". In fact $561 = 3\\cdot11\\cdot17$ is a Carmichael number, which fools every coprime base." if n == 561 else "."))),
+    )
+
+
+@quiz("primality")
+def miller_rabin_decompose(rng: random.Random) -> Question:
+    n = rng.choice([13, 17, 29, 41, 49, 57, 65, 73, 97, 113, 161, 193, 257, 561])
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    return Question(
+        prompt=f"Miller–Rabin writes $n - 1 = 2^s d$ with $d$ odd. For $n = {n}$, what is $s$?",
+        kind="number", answer=s, placeholder="s",
+        solution=f"${n - 1} = 2^{{{s}}}\\times{d}$ with ${d}$ odd, so $s = {s}$ and $d = {d}$. The test then checks $a^d, a^{{2d}}, \\dots, a^{{2^{{s-1}}d}}$ for $\\pm1$.",
+    )
+
+
+# ---------------------------------------------------------------- Diffie–Hellman
+
+_DH = [(23, 5), (23, 7), (29, 2), (31, 3), (37, 2), (41, 6), (43, 3), (47, 5)]
+
+
+@quiz("diffie-hellman")
+def dh_public(rng: random.Random) -> Question:
+    p, g = rng.choice(_DH)
+    a = rng.randint(3, p - 3)
+    A = pow(g, a, p)
+    return Question(
+        prompt=f"Public parameters $p = {p}$ and $g = {g}$. Alice picks secret $a = {a}$. What does she send, $A = g^a \\bmod p$?",
+        kind="number", answer=A, placeholder="A",
+        solution=f"$A = {g}^{{{a}}} \\bmod {p} = {A}$. Use square-and-multiply: ${a} = {bin(a)[2:]}_2$.",
+    )
+
+
+@quiz("diffie-hellman")
+def dh_shared(rng: random.Random) -> Question:
+    p, g = rng.choice(_DH)
+    a, b = rng.randint(3, p - 3), rng.randint(3, p - 3)
+    A, B = pow(g, a, p), pow(g, b, p)
+    K = pow(B, a, p)
+    return Question(
+        prompt=(f"$p = {p}$, $g = {g}$. Alice's secret is $a = {a}$, and Bob publicly sends $B = {B}$. "
+                "What shared secret $K$ does Alice compute?"),
+        kind="number", answer=K, placeholder="K",
+        solution=(f"$K = B^a \\bmod p = {B}^{{{a}}} \\bmod {p} = {K}$. Bob gets the same from $A^b$, with $A = {A}$ and $b = {b}$: "
+                  f"${A}^{{{b}}} \\bmod {p} = {pow(A, b, p)}$. Both equal $g^{{ab}}$."),
+    )
+
+
+@quiz("diffie-hellman")
+def discrete_log(rng: random.Random) -> Question:
+    p, g = rng.choice([(11, 2), (13, 2), (17, 3), (19, 2), (23, 5)])
+    x = rng.randint(2, p - 2)
+    y = pow(g, x, p)
+    pw = ", ".join(f"{g}^{{{k}}} \\equiv {pow(g, k, p)}" for k in range(1, x + 1))
+    return Question(
+        prompt=f"Solve the discrete logarithm: find $x$ with $1 \\le x < {p - 1}$ and ${g}^x \\equiv {y} \\pmod{{{p}}}$.",
+        kind="number", answer=x, placeholder="x",
+        solution=(f"Brute force through the powers: ${pw}$. So $x = {x}$. For real primes ($\\approx 2^{{2048}}$) this search is infeasible, "
+                  "and that's what makes Diffie–Hellman secure."),
+    )
+
+
+@quiz("diffie-hellman")
+def primitive_root(rng: random.Random) -> Question:
+    p = rng.choice([7, 11, 13, 17, 19, 23])
+    g = rng.randint(2, p - 2)
+    order = next(k for k in range(1, p) if pow(g, k, p) == 1)
+    return Question(
+        prompt=f"What is the order of ${g}$ modulo ${p}$, the smallest $k \\ge 1$ with ${g}^k \\equiv 1 \\pmod{{{p}}}$?",
+        kind="number", answer=order, placeholder="order",
+        solution=(f"Powers: " + ", ".join(f"${g}^{{{k}}} \\equiv {pow(g, k, p)}$" for k in range(1, order + 1))
+                  + f". So the order is ${order}$, which divides $p - 1 = {p - 1}$ (Lagrange). "
+                  + ("It's a **primitive root**: its powers generate every nonzero residue." if order == p - 1 else "It is not a primitive root.")),
+    )
