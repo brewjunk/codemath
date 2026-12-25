@@ -544,3 +544,88 @@ button.bit { cursor: pointer; }
 /* ---------- Weighted graphs ---------- */
 .wg-table table { width: 100%; }
 .wg-table td, .wg-table th { text-align: center; font-family: var(--mono); font-size: .85rem; }
+
+/* ---------- Learning path & progress ---------- */
+.masthead-sections .stage-n { font-style: italic; letter-spacing: 0; margin-right: .15rem; opacity: .7; }
+.path-wrap { padding-top: 2.5rem; }
+.path-title { text-align: center; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-muted); font-weight: 700; margin: 0 0 1.5rem; padding: 0; border: 0; }
+.path { list-style: none; margin: 0; padding: 0; display: flex; }
+.path-seg { flex: var(--n, 1) 1 0; min-width: 9.5rem; }
+.path-seg-label {
+  display: block; margin: 0 .6rem 1.1rem; padding-bottom: .45rem; border-bottom: 1px solid var(--rule);
+  font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-muted); text-align: center; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+a.path-seg-label:hover { color: var(--ink); }
+.path-seg-label span { font-style: italic; letter-spacing: 0; }
+.path-pts { list-style: none; margin: 0; padding: 0; display: flex; }
+.pt { flex: 1; min-width: 0; position: relative; text-align: center; }
+.pt::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; border-top: 1px solid var(--rule-light); }
+.path-seg:first-child .pt:first-child::before { left: 50%; }
+.path-seg:last-child .pt:last-child::before { right: 50%; }
+.pt.is-done::before { border-top: 2px solid var(--ink); top: 6px; }
+.pt a { display: block; position: relative; text-decoration: none; color: var(--ink); padding: 0 .2rem; }
+.pt-dot {
+  display: block; width: 15px; height: 15px; margin: 0 auto; border-radius: 50%; box-sizing: border-box;
+  border: 1.5px solid var(--ink); background: conic-gradient(var(--ink) calc(var(--p, 0) * 360deg), var(--paper) 0);
+  position: relative; transition: transform .15s ease;
+}
+.pt a:hover .pt-dot, .pt a:focus-visible .pt-dot { transform: scale(1.25); }
+.pt.soon .pt-dot { border-style: dashed; border-color: var(--ink-muted); background: var(--paper); }
+.pt-label { display: block; margin-top: .55rem; font-size: .82rem; line-height: 1.25; overflow-wrap: anywhere; }
+.pt a:hover .pt-label { text-decoration: underline; text-underline-offset: 3px; }
+.pt.soon .pt-label { color: var(--ink-muted); }
+.pt-meta { display: block; margin-top: .2rem; font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); }
+.path-key { margin: 1.6rem 0 0; text-align: center; font-size: .8rem; color: var(--ink-body); }
+.path-key .pt-dot { display: inline-block; width: 11px; height: 11px; vertical-align: -1px; margin: 0 .25rem 0 .6rem; }
+.path-key .pt-dot.part { --p: .5; }
+.path-key .pt-dot.full { --p: 1; }
+/* section page: numbered points, labels are the row numbers below */
+.path.compact { margin: 1.75rem 0 1.5rem; }
+.path.compact .path-seg { min-width: 3.2rem; }
+.path.compact .path-seg-label { margin: 0 .35rem .9rem; font-size: .6rem; letter-spacing: .12em; }
+.path.compact .path-seg:not(:has(.path-seg-label)) .path-pts { padding-top: 1.85rem; }
+.path.compact .pt-label { font-size: .74rem; font-style: italic; color: var(--ink-muted); margin-top: .35rem; }
+@media (max-width: 640px) {
+  .path:not(.compact) { flex-direction: column; gap: 1.25rem; }
+  .path:not(.compact) .path-seg { min-width: 0; }
+  .path:not(.compact) .path-seg-label { text-align: left; margin: 0 0 .6rem; }
+  .path:not(.compact) .path-pts { flex-direction: column; }
+  .path:not(.compact) .pt { text-align: left; }
+  .path:not(.compact) .pt::before { top: 0; bottom: 0; left: 7px !important; right: auto !important; border-top: 0; border-left: 1px solid var(--rule-light); }
+  .path:not(.compact) .pt:first-child::before { top: 50%; }
+  .path:not(.compact) .pt:last-child::before { bottom: 50%; }
+  .path:not(.compact) .pt.is-done::before { border-left: 2px solid var(--ink); left: 6px !important; }
+  .path:not(.compact) .pt a { display: flex; align-items: baseline; gap: .75rem; padding: .4rem 0; }
+  .path:not(.compact) .pt-dot { margin: 0; flex: none; align-self: center; }
+  .path:not(.compact) .pt-label { margin: 0; font-size: .95rem; }
+  .path:not(.compact) .pt-meta { margin: 0 0 0 auto; }
+  .path.compact .path-seg-label { font-size: 0; padding-bottom: 0; margin: 0 .2rem .8rem; }
+  .path.compact .path-seg:not(:has(.path-seg-label)) .path-pts { padding-top: .8rem; }
+}
+
+/* stage blocks on the home page */
+.stage-block { padding-top: 3.5rem; scroll-margin-top: 1rem; }
+.stage-head { border-top: 1px solid var(--rule); padding-top: 1.1rem; margin-bottom: 1.75rem; display: grid; grid-template-columns: auto 1fr; gap: .1rem 1.25rem; align-items: baseline; }
+.stage-num { margin: 0; font-style: italic; color: var(--ink-muted); font-size: .95rem; }
+.stage-head h2 { margin: 0; padding: 0; border: 0; font-size: 1.7rem; }
+.stage-head p:last-child { grid-column: 2; margin: 0; font-style: italic; color: var(--ink-body); }
+.section-card .card-meta { margin: .9rem 0 0; font-size: .82rem; letter-spacing: .06em; color: var(--ink-muted); }
+.section-card .card-meta a { color: var(--ink-muted); }
+.section-card.soon h2 a, .section-card.soon header p { color: var(--ink-muted); }
+.section-card.soon .card-meta { font-style: italic; }
+
+/* badges, prerequisites, done marks */
+.badge { display: inline-block; vertical-align: middle; margin-left: .35rem; padding: .12rem .45rem .1rem; border: 1px solid var(--ink-muted); font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; font-style: normal; font-weight: 400; color: var(--ink-muted); line-height: 1.4; }
+h1 .badge { font-size: .62rem; vertical-align: .55em; }
+.needs { margin: -.4rem 0 1.5rem; font-size: .88rem; display: flex; flex-wrap: wrap; gap: .25rem .9rem; align-items: baseline; }
+.needs span { font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-muted); }
+.needs a { color: var(--ink-body); }
+.sidebar li.is-done > a::after, .needs a.is-done::after { content: " ✓"; color: var(--ok); font-style: normal; text-decoration: none; display: inline-block; margin-left: .2em; }
+.sidebar li.is-started > a::after { content: " ·"; color: var(--ink-muted); }
+.topic-rows li.is-done .num { color: var(--ok); }
+.topic-rows li.is-done > div > a::after { content: none; }
+.topic-rows li.is-done h2::after { content: " ✓"; color: var(--ok); font-size: .9em; }
+.quiz-progress { font-size: .9rem; font-weight: 400; font-style: italic; color: var(--ink-muted); letter-spacing: 0; text-transform: none; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.linkish:hover { color: var(--ink); }
+.pt.is-started .pt-dot::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--ink); opacity: .35; }

@@ -30,10 +30,36 @@ app/
   static/js/viz/*.js   One file per visualiser, loaded only on the page that uses it
   static/vendor/katex  Self-hosted KaTeX (no CDN)
 content/
-  sections.yaml        Site map and reading order. Every topic is listed here.
+  sections.yaml        Stages, sections, topics, prerequisites. Order here is reading order.
   <section>/<topic>.md A topic goes live as soon as its file exists.
 tests/
 ```
+
+## The learning path
+
+The site is organised as four **stages** (Foundations, Core, Applied, Advanced), each holding a few sections.
+`content/sections.yaml` defines them:
+
+```yaml
+stages:
+  - {n: 2, title: Core, blurb: "..."}
+sections:
+  - slug: calculus
+    stage: 2                       # which stage the section belongs to; list sections in stage order
+    topics:
+      - {slug: limits, group: "Differential calculus", title: Limits,
+         needs: [functions, predicate-logic],   # prerequisites (topic slugs), shown and linked on the page
+         school: true,                          # optional: marks school-level maths with a badge
+         summary: "..."}
+```
+
+The home page draws a path of points, one per section, and each section page draws one point per topic.
+`core.js` fills the points in from `localStorage` (`codemath_progress`). A topic counts as done when each of its
+quick checks has been answered correctly once. Progress is keyed by topic slug, so slugs must be unique
+across the site. There are no accounts, and the footer has a reset link.
+
+The recommended path is reading order. Every page stays open, so people revising can jump straight to a topic.
+Decisions behind this are in [DECISIONS.md](DECISIONS.md).
 
 ## Writing a topic
 

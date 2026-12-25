@@ -38,11 +38,22 @@ def create_app(test_config: dict | None = None) -> Flask:
             asset_cache[path] = f"/static/{path}?v={digest}"
         return asset_cache[path]
 
+    @app.template_global()
+    def qcount(topic) -> int:
+        return quiz.count(topic.slug) if topic.ready and topic.quiz else 0
+
+    @app.template_global()
+    def topic_index() -> list[dict]:
+        """Every topic in reading order, for the progress script (path map, sidebar, continue link)."""
+        return [{"s": t.slug, "u": t.url, "t": t.title, "n": qcount(t), "r": t.ready, "sec": t.section.slug}
+                for t in library.ordered_all()]
+
     @app.context_processor
     def inject():
         topics = [t for s in library.sections for t in s.topics]
         return {
             "sections": library.sections,
+            "stages": library.stages,
             "today": date.today().strftime("%A, %B %-d, %Y" if os.name != "nt" else "%A, %B %#d, %Y"),
             "ready_count": sum(t.ready for t in topics),
             "topic_count": len(topics),

@@ -17,9 +17,12 @@
   </aside>
 
   <article class="topic">
-    <nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/{{ topic.section.slug }}">{{ topic.section.title }}</a></nav>
-    <h1>{{ topic.title }}</h1>
+    <nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/#stage-{{ topic.section.stage }}">Stage {{ topic.section.stage }}</a><span>/</span><a href="/{{ topic.section.slug }}">{{ topic.section.title }}</a></nav>
+    <h1>{{ topic.title }}{% if topic.school %} <span class="badge">School maths</span>{% endif %}</h1>
     <p class="lede">{{ topic.summary }}</p>
+    {% if topic.needs %}
+    <p class="needs" data-needs><span>Needs</span>{% for n in topic.needs %}<a href="{{ n.url }}" data-need-topic="{{ n.slug }}">{{ n.title }}</a>{% endfor %}</p>
+    {% endif %}
 
     {% if topic.visualiser %}
     <section id="explore" class="viz-shell">
@@ -32,7 +35,7 @@
     {% if quiz_count %}
     <section id="check" class="quiz" data-quiz="{{ topic.slug }}" data-count="{{ quiz_count }}">
       <header>
-        <h2>Quick check</h2>
+        <h2>Quick check <span class="quiz-progress" data-quiz-progress></span></h2>
         <p class="muted">Fresh numbers every time. Expressions accept forms like <code>3x^2 - sin(2x)</code>; fractions like <code>3/4</code> are fine.</p>
       </header>
       <ol class="quiz-list" data-quiz-list></ol>

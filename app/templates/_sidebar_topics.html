@@ -4,7 +4,7 @@
 {% if name %}<p class="sidebar-group">{{ name }}</p>{% endif %}
 <ol>
   {% for t in ts %}
-  <li class="{{ 'current' if current is defined and t is sameas current }} {{ 'soon' if not t.ready }}">
+  <li class="{{ 'current' if current is defined and t is sameas current }} {{ 'soon' if not t.ready }}" data-side-topic="{{ t.slug }}">
     {% if t.ready %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}<span>{{ t.title }}</span>{% endif %}
   </li>
   {% endfor %}

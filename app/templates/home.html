@@ -1,41 +1,54 @@
 {% extends "base.html" %}
+{% from "_path.html" import home_path with context %}
 {% block body_class %}home{% endblock %}
 {% block main %}
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow">Maths for computer science</p>
     <h1>See the maths move.</h1>
-    <p class="lede">Every topic starts with something you can drag, tweak and break. Read a short explanation,
-      work through an example, then check yourself with a few quick questions.</p>
+    <p class="lede">From school maths to the mathematics of a computer science degree, in four stages. Every topic starts
+      with something you can drag, tweak and break, then a short explanation, worked examples and quick checks.</p>
     <div class="hero-actions">
-      <a class="btn primary" href="/linear-algebra/matrix-transformations">Try matrix transformations</a>
+      <a class="btn primary" href="{{ stages[0].topics[0].url }}" data-continue>Start at the beginning</a>
       <button class="btn" type="button" data-search-open>Search topics <kbd>/</kbd></button>
     </div>
   </div>
 </section>
 
-<section class="wrap section-grid">
-  {% for s in sections %}
-  <article class="section-card">
-    <header>
-      <span class="section-icon">{{ s.icon }}</span>
-      <div>
-        <h2><a href="/{{ s.slug }}">{{ s.title }}</a></h2>
-        <p>{{ s.blurb }}</p>
-      </div>
-    </header>
-    {% for name, ts in s.groups %}
-    {% if name %}<p class="home-group">{{ name }}</p>{% endif %}
-    <ol class="topic-list">
-      {% for t in ts %}
-      <li class="{{ 'ready' if t.ready else 'soon' }}">
-        {% if t.ready %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}<span>{{ t.title }}</span><small>soon</small>{% endif %}
-      </li>
-      {% endfor %}
-    </ol>
-    {% endfor %}
-    {% if s.formulas_html %}<p class="home-sheet"><a href="{{ s.formulas_url }}">Formula sheet →</a></p>{% endif %}
-  </article>
-  {% endfor %}
+<section class="wrap path-wrap" aria-labelledby="path-title">
+  <h2 id="path-title" class="path-title">Your path</h2>
+  {{ home_path() }}
+  <p class="path-key"><span class="pt-dot"></span> not started <span class="pt-dot part"></span> in progress
+    <span class="pt-dot full"></span> done <span class="muted">· a topic is done when you've answered each quick check correctly once.
+    Progress stays in this browser.</span></p>
 </section>
+
+{% for st in stages %}
+<section class="wrap stage-block" id="stage-{{ st.n }}">
+  <header class="stage-head">
+    <p class="stage-num">Stage {{ st.n }}</p>
+    <h2>{{ st.title }}</h2>
+    <p>{{ st.blurb }}</p>
+  </header>
+  <div class="section-grid">
+    {% for s in st.sections %}
+    {% set live = s.ready_count > 0 %}
+    <article class="section-card{{ '' if live else ' soon' }}" data-card-section="{{ s.slug }}">
+      <header>
+        <span class="section-icon">{{ s.icon }}</span>
+        <div>
+          <h2><a href="/{{ s.slug }}">{{ s.title }}</a></h2>
+          <p>{{ s.blurb }}</p>
+        </div>
+      </header>
+      <p class="card-meta">
+        {% if live %}{{ s.ready_count }} topic{{ 's' if s.ready_count != 1 }}<span data-card-progress></span>
+        {% if s.formulas_html %} · <a href="{{ s.formulas_url }}">formula sheet</a>{% endif %}
+        {% else %}Coming soon{% endif %}
+      </p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
 {% endblock %}

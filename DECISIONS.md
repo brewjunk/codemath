@@ -49,8 +49,8 @@ Agreed 2026-12-26. Inputs: [MATH_AUDIT.md](MATH_AUDIT.md) and [GAPS.md](GAPS.md)
 
 | Phase | Status |
 |---|---|
-| 0. Audit fixes | done: awaiting owner review |
-| 1. Stages, path map, progress | not started |
+| 0. Audit fixes | done, approved (81ab09f) |
+| 1. Stages, path map, progress | done: awaiting owner review |
 | 2. GAPS Phase 1 (G1–G18) | not started |
 | 3. GAPS Phase 2 (G19–G38) | not started |
 | 4. GAPS Phase 3 (G39–G56) | not started |

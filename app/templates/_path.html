@@ -1,0 +1,46 @@
+{# The learning path: a line of points, grouped into segments, that core.js fills in from saved progress.
+   home_path(): one point per section, one segment per stage.
+   section_path(sec): one point per topic, one segment per sub-section group. #}
+
+{% macro home_path() %}
+<ol class="path" data-path aria-label="Learning path">
+  {% for st in stages %}
+  <li class="path-seg" style="--n: {{ st.sections | length }}">
+    <a class="path-seg-label" href="#stage-{{ st.n }}"><span>{{ st.n }}</span> {{ st.title }}</a>
+    <ol class="path-pts">
+      {% for s in st.sections %}
+      {% set live = s.ready_count > 0 %}
+      <li class="pt{{ '' if live else ' soon' }}" data-pt-section="{{ s.slug }}">
+        <a href="/{{ s.slug }}" title="{{ s.title }}{{ '' if live else ' (coming soon)' }}">
+          <span class="pt-dot" aria-hidden="true"></span>
+          <span class="pt-label">{{ s.short }}</span>
+          <span class="pt-meta" data-pt-meta>{{ '%d topics' % s.ready_count if live else 'soon' }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro section_path(sec) %}
+{% set k = namespace(i=0) %}
+<ol class="path compact" data-path aria-label="{{ sec.title }} path">
+  {% for name, ts in sec.groups %}
+  <li class="path-seg" style="--n: {{ ts | length }}">
+    {% if name %}<span class="path-seg-label">{{ name }}</span>{% endif %}
+    <ol class="path-pts">
+      {% for t in ts %}{% set k.i = k.i + 1 %}
+      <li class="pt{{ '' if t.ready else ' soon' }}" data-pt-topic="{{ t.slug }}">
+        <a href="{{ t.url }}" title="{{ t.title }}{{ '' if t.ready else ' (coming soon)' }}" aria-label="{{ k.i }}. {{ t.title }}">
+          <span class="pt-dot" aria-hidden="true"></span>
+          <span class="pt-label" aria-hidden="true">{{ k.i }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}

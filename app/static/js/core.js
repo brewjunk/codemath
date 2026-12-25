@@ -118,7 +118,7 @@
           const r = await check(String(idx));
           b.classList.add(r.correct ? "picked-right" : "picked-wrong");
           mark(li, r.correct);
-          if (r.correct) { $$("button", grid).forEach(x => x.disabled = true); showSolution(r.solution, "Correct.", true); }
+          if (r.correct) { $$("button", grid).forEach(x => x.disabled = true); showSolution(r.solution, "Correct.", true); progress.correct(slug, i); }
           else showSolution(null, "Not that one. Try again.", false);
         });
         grid.append(b);
@@ -132,7 +132,7 @@
         if (!input.value.trim()) return input.focus();
         const r = await check(input.value);
         mark(li, r.correct);
-        if (r.correct) showSolution(r.solution, "Correct.", true);
+        if (r.correct) { showSolution(r.solution, "Correct.", true); progress.correct(slug, i); }
         else showSolution(null, q.kind === "expr" ? "Not quite. Check your signs and coefficients." : "Not quite. Try again.", false);
       });
     }
@@ -145,6 +145,94 @@
     void li.offsetWidth; // restart animation
     li.classList.add(ok ? "correct" : "wrong");
     if (!ok) li.classList.add("shake");
+  }
+
+  // ---------- Progress (localStorage only: no accounts) ----------
+  // { v: 1, t: { <topic slug>: { s: 1 (seen), ok: [quick-check indices answered correctly] } } }
+  const PKEY = "codemath_progress";
+  const progress = {
+    read() {
+      try { const d = JSON.parse(localStorage.getItem(PKEY)); if (d && d.v === 1 && d.t) return d; } catch (_) { /* fall through */ }
+      return { v: 1, t: {} };
+    },
+    write(d) { try { localStorage.setItem(PKEY, JSON.stringify(d)); } catch (_) { /* storage full or blocked */ } },
+    seen(slug) { const d = this.read(); (d.t[slug] ||= { s: 1, ok: [] }).s = 1; this.write(d); },
+    correct(slug, i) {
+      const d = this.read(), e = (d.t[slug] ||= { s: 1, ok: [] });
+      if (!e.ok.includes(i)) e.ok.push(i);
+      this.write(d); paintProgress();
+    },
+    reset() { try { localStorage.removeItem(PKEY); } catch (_) { /* ignore */ } paintProgress(); },
+  };
+  let topicIndex = null;
+  function topics() {
+    if (!topicIndex) { try { topicIndex = JSON.parse($("#cm-topics").textContent); } catch (_) { topicIndex = []; } }
+    return topicIndex;
+  }
+  // state of one topic: 0 not started, 1 visited/in progress, 2 done (every quick check answered correctly once)
+  function topicState(t, d) {
+    const e = d.t[t.s];
+    if (!e) return 0;
+    return t.n > 0 && e.ok.length >= t.n ? 2 : 1;
+  }
+  function setPoint(li, frac, started) {
+    li.style.setProperty("--p", frac);
+    li.classList.toggle("is-done", frac >= 1);
+    li.classList.toggle("is-started", started && frac < 1);
+  }
+  function paintProgress() {
+    const d = progress.read(), all = topics(), live = all.filter(t => t.r);
+    const by = Object.fromEntries(all.map(t => [t.s, t]));
+    for (const li of $$("[data-pt-topic]")) {
+      const t = by[li.dataset.ptTopic]; if (!t || !t.r) continue;
+      const st = topicState(t, d), e = d.t[t.s];
+      setPoint(li, st === 2 ? 1 : t.n ? (e?.ok.length || 0) / t.n : 0, st > 0);
+    }
+    const sec = {};
+    for (const t of live) {
+      const o = (sec[t.sec] ||= { n: 0, done: 0, started: false }), st = topicState(t, d);
+      o.n++; if (st === 2) o.done++; if (st) o.started = true;
+    }
+    for (const li of $$("[data-pt-section]")) {
+      const o = sec[li.dataset.ptSection]; if (!o) continue;
+      setPoint(li, o.done / o.n, o.started);
+      const meta = $("[data-pt-meta]", li); if (meta) meta.textContent = o.started ? `${o.done}/${o.n} done` : `${o.n} topics`;
+    }
+    for (const el of $$("[data-card-section]")) {
+      const o = sec[el.dataset.cardSection], out = $("[data-card-progress]", el);
+      if (o && out) out.textContent = o.started ? ` · ${o.done} done` : "";
+    }
+    for (const el of $$("[data-side-topic], [data-row-topic], [data-need-topic]")) {
+      const t = by[el.dataset.sideTopic || el.dataset.rowTopic || el.dataset.needTopic];
+      const st = t && t.r ? topicState(t, d) : 0;
+      el.classList.toggle("is-done", st === 2); el.classList.toggle("is-started", st === 1);
+    }
+    const qp = $("[data-quiz-progress]"), box = $("[data-quiz]");
+    if (qp && box) {
+      const n = +box.dataset.count, k = Math.min(n, d.t[box.dataset.quiz]?.ok.length || 0);
+      qp.textContent = k >= n ? "· done" : k ? `· ${k} of ${n} answered` : "";
+    }
+    const cont = $("[data-continue]");
+    if (cont && live.length) {
+      const anyStarted = live.some(t => d.t[t.s]);
+      const next = live.find(t => topicState(t, d) < 2);
+      if (anyStarted && next) { cont.href = next.u; cont.textContent = `Continue: ${next.t} →`; }
+      else if (!next) { cont.href = "#path-title"; cont.textContent = "Everything done: review the path"; }
+      else { cont.href = live[0].u; cont.textContent = "Start at the beginning"; }
+    }
+  }
+  function initProgress() {
+    const box = $("[data-quiz]");
+    if (box) progress.seen(box.dataset.quiz);
+    else { const cur = $(".sidebar li.current[data-side-topic]"); if (cur) progress.seen(cur.dataset.sideTopic); }
+    const reset = $("[data-reset-progress]");
+    if (reset) reset.addEventListener("click", () => {
+      if (reset.dataset.armed) { progress.reset(); reset.textContent = "Progress cleared"; delete reset.dataset.armed; return; }
+      reset.dataset.armed = "1"; reset.textContent = "Click again to clear all progress";
+      setTimeout(() => { if (reset.dataset.armed) { delete reset.dataset.armed; reset.textContent = "Reset progress"; } }, 4000);
+    });
+    paintProgress();
+    addEventListener("storage", e => { if (e.key === PKEY) paintProgress(); });  // other tabs
   }
 
   // ---------- Search palette ----------
@@ -437,7 +525,7 @@
 
   const registry = {};
   window.CM = {
-    h, $, $$, tex, renderMath, stage, draggable, tween, fmt, colors, plot, ui,
+    h, $, $$, tex, renderMath, progress, stage, draggable, tween, fmt, colors, plot, ui,
     register(name, mount) {
       registry[name] = mount;
       for (const el of $$(`.viz[data-viz="${name}"]`)) {
@@ -455,6 +543,7 @@
     renderMath();
     initExamples();
     initQuiz();
+    initProgress();
     initSearch();
     initToc();
     const today = $("[data-today]");

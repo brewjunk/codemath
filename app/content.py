@@ -37,6 +37,8 @@ class Topic:
     html: str = ""
     toc: list[dict] = field(default_factory=list)
     text: str = ""  # plain text for the search index
+    needs: list["Topic"] = field(default_factory=list)  # prerequisites, resolved from slugs after loading
+    school: bool = False  # school-level maths: flagged so people who know it can skip it
 
     @property
     def ready(self) -> bool:
@@ -54,6 +56,7 @@ class Section:
     blurb: str
     icon: str
     short: str = ""
+    stage: int = 1
     topics: list[Topic] = field(default_factory=list)
     formulas_html: str = ""  # optional content/<section>/formulas.md
     formulas_toc: list[dict] = field(default_factory=list)
@@ -77,6 +80,18 @@ class Section:
     @property
     def ready_count(self) -> int:
         return sum(t.ready for t in self.topics)
+
+
+@dataclass(eq=False)
+class Stage:
+    n: int
+    title: str
+    blurb: str
+    sections: list[Section] = field(default_factory=list)
+
+    @property
+    def topics(self) -> list[Topic]:
+        return [t for s in self.sections for t in s.topics]
 
 
 def render_markdown(source: str) -> tuple[str, list[dict]]:
@@ -146,6 +161,7 @@ class Library:
     def __init__(self, root: Path = CONTENT_DIR):
         self.root = root
         self.sections: list[Section] = []
+        self.stages: list[Stage] = []
         self._topics: dict[tuple[str, str], Topic] = {}
         self._lock = threading.Lock()
         self._signature = self._fingerprint()
@@ -170,12 +186,17 @@ class Library:
         spec = yaml.safe_load((self.root / "sections.yaml").read_text(encoding="utf-8"))
         sections: list[Section] = []
         topics: dict[tuple[str, str], Topic] = {}
+        stages = {st["n"]: Stage(st["n"], st["title"], st.get("blurb", "")) for st in spec.get("stages", [{"n": 1, "title": ""}])}
+        wanted: dict[Topic, list[str]] = {}
         for s in spec["sections"]:
             section = Section(s["slug"], s["title"], s.get("blurb", ""), s.get("icon", ""),
-                              s.get("short", s["title"]))
+                              s.get("short", s["title"]), stage=s.get("stage", 1))
+            stages[section.stage].sections.append(section)
             for t in s["topics"]:
                 topic = Topic(slug=t["slug"], title=t["title"], section=section,
-                              summary=t.get("summary", ""), group=t.get("group", ""))
+                              summary=t.get("summary", ""), group=t.get("group", ""),
+                              school=bool(t.get("school", False)))
+                wanted[topic] = t.get("needs", [])
                 path = self.root / section.slug / f"{topic.slug}.md"
                 if path.exists():
                     meta, body = load_topic_file(path)
@@ -195,13 +216,24 @@ class Library:
                 section.formulas_html, section.formulas_toc = render_markdown(body)
                 section.formulas_text = _plain(body)
             sections.append(section)
+        by_slug = {t.slug: t for t in topics.values()}
+        for topic, slugs in wanted.items():
+            missing = [n for n in slugs if n not in by_slug]
+            if missing:
+                raise ValueError(f"{topic.url}: unknown prerequisite(s) {missing}")
+            topic.needs = [by_slug[n] for n in slugs]
         self.sections, self._topics = sections, topics
+        self.stages = [stages[n] for n in sorted(stages)]
 
     def section(self, slug: str) -> Section | None:
         return next((s for s in self.sections if s.slug == slug), None)
 
     def topic(self, section: str, slug: str) -> Topic | None:
         return self._topics.get((section, slug))
+
+    def ordered_all(self) -> list[Topic]:
+        """Every topic, ready or not, in reading order."""
+        return [t for s in self.sections for t in s.topics]
 
     def ordered(self) -> list[Topic]:
         """Every ready topic in reading order (for prev/next links)."""
