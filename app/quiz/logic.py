@@ -299,3 +299,195 @@ def recurrence_value(rng: random.Random) -> Question:
         fib.append(fib[-1] + fib[-2])
     return Question(prompt=f"$F_0 = 0$, $F_1 = 1$ and $F_n = F_{{n-1}} + F_{{n-2}}$. Find $F_{{{n}}}$.", kind="number", answer=fib[n], placeholder="value",
                     solution=f"Iterate: ${', '.join(map(str, fib[:n + 1]))}$. So $F_{{{n}}} = {fib[n]}$.")
+
+
+# ---------------------------------------------------------------------------
+# Boolean algebra & circuits
+# ---------------------------------------------------------------------------
+
+_BOOL_SIMPLIFY = [
+    ("A + AB", "A", "absorption: $A + AB = A(1 + B) = A$"),
+    ("A(A + B)", "A", "absorption: $A(A + B) = AA + AB = A + AB = A$"),
+    ("A\\overline{B} + AB", "A", "factor: $A(\\overline B + B) = A\\cdot1 = A$"),
+    ("\\overline{\\overline{A} + \\overline{B}}", "AB", "De Morgan: $\\overline{\\overline A + \\overline B} = \\overline{\\overline A}\\cdot\\overline{\\overline B} = AB$"),
+    ("A + \\overline{A}B", "A + B", "$A + \\overline AB = (A + \\overline A)(A + B) = A + B$ (distributing $+$ over $\\cdot$)"),
+    ("(A + B)(A + \\overline{B})", "A", "$= A + B\\overline B = A + 0 = A$"),
+    ("AB + A\\overline{B} + \\overline{A}B", "A + B", "$AB + A\\overline B = A$, so it becomes $A + \\overline AB = A + B$"),
+    ("\\overline{A\\overline{B}}", "\\overline{A} + B", "De Morgan: $\\overline{A\\overline B} = \\overline A + \\overline{\\overline B} = \\overline A + B$"),
+]
+_BOOL_OPTIONS = ["A", "B", "AB", "A + B", "\\overline{A} + B", "1"]
+
+
+@quiz("boolean-algebra")
+def bool_simplify(rng: random.Random) -> Question:
+    expr, ans, why = rng.choice(_BOOL_SIMPLIFY)
+    return Question(
+        prompt=f"Simplify $F = {expr}$.",
+        kind="choice", answer=_BOOL_OPTIONS.index(ans), choices=[f"${o}$" for o in _BOOL_OPTIONS],
+        solution=f"Using {why}. Check with a truth table: both sides agree on all four rows.",
+    )
+
+
+@quiz("boolean-algebra")
+def minterm_count(rng: random.Random) -> Question:
+    n = rng.choice([3, 4])
+    ms = sorted(rng.sample(range(2 ** n), rng.randint(3, 2 ** n - 3)))
+    m = rng.choice(ms)
+    names = "ABCD"[:n]
+    bits = format(m, f"0{n}b")
+    lit = "".join(v if b == "1" else f"\\overline{{{v}}}" for v, b in zip(names, bits))
+    return Question(
+        prompt=f"In a {n}-variable function with inputs ${', '.join(names)}$ ($A$ the most significant bit), which minterm number is the product ${lit}$?",
+        kind="number", answer=m, placeholder="m",
+        solution=f"Read each variable as 1 (plain) or 0 (barred): ${lit}$ is the input ${bits}_2 = {m}$, so it's $m_{{{m}}}$.",
+    )
+
+
+@quiz("boolean-algebra")
+def kmap_group_literals(rng: random.Random) -> Question:
+    n = rng.choice([3, 4])
+    size = rng.choice([1, 2, 4, 8] if n == 4 else [1, 2, 4])
+    k = size.bit_length() - 1
+    return Question(
+        prompt=f"In a {n}-variable Karnaugh map, a group of {size} cell{'s' if size > 1 else ''} gives a product term with how many literals?",
+        kind="number", answer=n - k, placeholder="literals",
+        solution=f"A group of $2^{{{k}}}$ cells eliminates ${k}$ variable{'s' if k != 1 else ''} (those that change across the group), leaving ${n} - {k} = {n - k}$.",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Predicate logic
+# ---------------------------------------------------------------------------
+
+_NEGATIONS = [
+    ("\\forall x\\, (P(x) \\to Q(x))", "\\exists x\\, (P(x) \\land \\neg Q(x))",
+     ["\\forall x\\, (P(x) \\to \\neg Q(x))", "\\exists x\\, (\\neg P(x) \\to \\neg Q(x))", "\\forall x\\, (\\neg P(x) \\land Q(x))"]),
+    ("\\exists x\\, (P(x) \\land Q(x))", "\\forall x\\, (\\neg P(x) \\lor \\neg Q(x))",
+     ["\\exists x\\, (\\neg P(x) \\land \\neg Q(x))", "\\forall x\\, (\\neg P(x) \\land \\neg Q(x))", "\\exists x\\, (P(x) \\to \\neg Q(x))"]),
+    ("\\forall x\\, \\exists y\\; x < y", "\\exists x\\, \\forall y\\; x \\ge y",
+     ["\\forall x\\, \\exists y\\; x \\ge y", "\\exists x\\, \\exists y\\; x \\ge y", "\\exists y\\, \\forall x\\; x < y"]),
+    ("\\exists x\\, \\forall y\\; P(x, y)", "\\forall x\\, \\exists y\\; \\neg P(x, y)",
+     ["\\exists x\\, \\forall y\\; \\neg P(x, y)", "\\forall y\\, \\exists x\\; \\neg P(x, y)", "\\forall x\\, \\forall y\\; \\neg P(x, y)"]),
+    ("\\forall \\varepsilon > 0\\, \\exists \\delta > 0\\; R(\\varepsilon, \\delta)", "\\exists \\varepsilon > 0\\, \\forall \\delta > 0\\; \\neg R(\\varepsilon, \\delta)",
+     ["\\forall \\varepsilon > 0\\, \\exists \\delta > 0\\; \\neg R(\\varepsilon, \\delta)", "\\exists \\varepsilon \\le 0\\, \\forall \\delta \\le 0\\; \\neg R(\\varepsilon, \\delta)", "\\exists \\delta > 0\\, \\forall \\varepsilon > 0\\; \\neg R(\\varepsilon, \\delta)"]),
+]
+
+
+@quiz("predicate-logic")
+def negate_predicate(rng: random.Random) -> Question:
+    stmt, right, wrong = rng.choice(_NEGATIONS)
+    opts = [right] + wrong
+    rng.shuffle(opts)
+    return Question(
+        prompt=f"Which is the negation of ${stmt}$?",
+        kind="choice", answer=opts.index(right), choices=[f"${o}$" for o in opts],
+        solution=(f"Push $\\neg$ inwards: each $\\forall$ becomes $\\exists$ and vice versa (keeping their order and domains), "
+                  f"then negate the body. $\\neg(P \\to Q) \\equiv P \\land \\neg Q$. The result is ${right}$."),
+    )
+
+
+_DOMAINS = [
+    ("\\forall x \\in \\mathbb Z\\; \\exists y \\in \\mathbb Z\\; x + y = 0", True, "take $y = -x$"),
+    ("\\exists y \\in \\mathbb Z\\; \\forall x \\in \\mathbb Z\\; x + y = 0", False, "no single $y$ works for every $x$: $y = -x$ depends on $x$"),
+    ("\\forall x \\in \\mathbb N\\; \\exists y \\in \\mathbb N\\; y > x", True, "take $y = x + 1$"),
+    ("\\exists y \\in \\mathbb N\\; \\forall x \\in \\mathbb N\\; y > x", False, "there is no largest natural number: $x = y$ fails"),
+    ("\\exists x \\in \\mathbb N\\; \\forall y \\in \\mathbb N\\; x \\le y", True, "$x = 0$ (or 1) is the least element"),
+    ("\\forall x \\in \\mathbb R\\; \\exists y \\in \\mathbb R\\; y^2 = x", False, "$x = -1$ has no real square root"),
+    ("\\forall x \\in \\mathbb R\\; \\exists y \\in \\mathbb R\\; y^3 = x", True, "every real number has a real cube root"),
+    ("\\exists x \\in \\mathbb R\\; \\forall y \\in \\mathbb R\\; xy = 0", True, "$x = 0$"),
+    ("\\forall x \\in \\mathbb Q\\; \\forall y \\in \\mathbb Q\\; (x < y \\to \\exists z \\in \\mathbb Q\\; x < z < y)", True, "take $z = \\frac{x+y}{2}$ (density)"),
+    ("\\forall x \\in \\mathbb Z\\; \\forall y \\in \\mathbb Z\\; (x < y \\to \\exists z \\in \\mathbb Z\\; x < z < y)", False, "$x = 0$, $y = 1$: no integer lies strictly between"),
+]
+
+
+@quiz("predicate-logic")
+def true_or_false(rng: random.Random) -> Question:
+    s, val, why = rng.choice(_DOMAINS)
+    return Question(
+        prompt=f"True or false? ${s}$",
+        kind="choice", answer=0 if val else 1, choices=["True", "False"],
+        solution=f"**{'True' if val else 'False'}**: {why}.",
+    )
+
+
+_TRANSLATE = [
+    ("Every student passed some exam.", "\\forall s\\, \\exists e\\; \\text{Passed}(s, e)",
+     ["\\exists e\\, \\forall s\\; \\text{Passed}(s, e)", "\\forall s\\, \\forall e\\; \\text{Passed}(s, e)", "\\exists s\\, \\exists e\\; \\text{Passed}(s, e)"]),
+    ("There is an exam every student passed.", "\\exists e\\, \\forall s\\; \\text{Passed}(s, e)",
+     ["\\forall s\\, \\exists e\\; \\text{Passed}(s, e)", "\\forall e\\, \\exists s\\; \\text{Passed}(s, e)", "\\exists s\\, \\forall e\\; \\text{Passed}(s, e)"]),
+    ("No student passed every exam.", "\\neg\\exists s\\, \\forall e\\; \\text{Passed}(s, e)",
+     ["\\forall s\\, \\neg\\forall e\\; \\neg\\text{Passed}(s, e)", "\\exists s\\, \\forall e\\; \\neg\\text{Passed}(s, e)", "\\neg\\forall s\\, \\exists e\\; \\text{Passed}(s, e)"]),
+    ("Some exam was failed by every student.", "\\exists e\\, \\forall s\\; \\neg\\text{Passed}(s, e)",
+     ["\\forall s\\, \\exists e\\; \\neg\\text{Passed}(s, e)", "\\neg\\exists e\\, \\forall s\\; \\text{Passed}(s, e)", "\\exists e\\, \\exists s\\; \\neg\\text{Passed}(s, e)"]),
+]
+
+
+@quiz("predicate-logic")
+def translate(rng: random.Random) -> Question:
+    eng, right, wrong = rng.choice(_TRANSLATE)
+    opts = [right] + wrong
+    rng.shuffle(opts)
+    return Question(
+        prompt=f"Which formula says: “{eng}”",
+        kind="choice", answer=opts.index(right), choices=[f"${o}$" for o in opts],
+        solution=f"${right}$. Read the quantifiers left to right: the order matters, since $\\forall s\\,\\exists e$ lets the exam depend on the student, but $\\exists e\\,\\forall s$ does not.",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Countability & infinity
+# ---------------------------------------------------------------------------
+
+_COUNTABLE = [
+    ("\\mathbb Z", True, "list them as $0, 1, -1, 2, -2, \\dots$"),
+    ("\\mathbb Q", True, "zig-zag through the grid of fractions $p/q$, skipping repeats"),
+    ("\\mathbb R", False, "Cantor's diagonal argument"),
+    ("\\mathbb N \\times \\mathbb N", True, "enumerate the anti-diagonals (Cantor's pairing function)"),
+    ("\\text{the set of all finite binary strings}", True, "list by length, then alphabetically: $\\varepsilon, 0, 1, 00, 01, \\dots$"),
+    ("\\text{the set of all infinite binary sequences}", False, "the diagonal argument directly"),
+    ("\\mathcal P(\\mathbb N)", False, "Cantor's theorem: $\\lvert\\mathcal P(S)\\rvert > \\lvert S\\rvert$, since subsets ↔ infinite binary sequences"),
+    ("\\text{the set of all Python programs}", True, "each is a finite string over a finite alphabet"),
+    ("[0, 1]", False, "it has the same size as $\\mathbb R$ (both are uncountable)"),
+    ("\\text{the set of primes}", True, "any infinite subset of $\\mathbb N$ is countable"),
+    ("\\text{the set of functions } \\mathbb N \\to \\{0, 1\\}", False, "these are the infinite binary sequences, so the diagonal argument applies"),
+    ("\\text{the algebraic numbers (roots of integer polynomials)}", True, "countably many polynomials, each with finitely many roots"),
+]
+
+
+@quiz("countability")
+def countable_or_not(rng: random.Random) -> Question:
+    s, c, why = rng.choice(_COUNTABLE)
+    return Question(
+        prompt=f"Is ${s}$ countable or uncountable?",
+        kind="choice", answer=0 if c else 1, choices=["Countable", "Uncountable"],
+        solution=f"**{'Countable' if c else 'Uncountable'}**: {why}.",
+    )
+
+
+@quiz("countability")
+def pairing_function(rng: random.Random) -> Question:
+    i, j = rng.randint(0, 6), rng.randint(0, 6)
+    v = (i + j) * (i + j + 1) // 2 + j
+    return Question(
+        prompt=f"Cantor's pairing function is $\\pi(i, j) = \\frac{{(i + j)(i + j + 1)}}{{2}} + j$ (for $i, j \\ge 0$). Compute $\\pi({i}, {j})$.",
+        kind="number", answer=v, placeholder="π(i, j)",
+        solution=f"$i + j = {i + j}$, so $\\pi = \\frac{{{i + j}\\cdot{i + j + 1}}}{{2}} + {j} = {(i + j) * (i + j + 1) // 2} + {j} = {v}$. Every pair gets a unique natural number.",
+    )
+
+
+@quiz("countability")
+def bijection_check(rng: random.Random) -> Question:
+    cases = [
+        ("f: \\mathbb N \\to 2\\mathbb N,\\; f(n) = 2n", 0, "it's one-to-one and hits every even number, so $\\lvert\\mathbb N\\rvert = \\lvert\\text{evens}\\rvert$"),
+        ("f: \\mathbb Z \\to \\mathbb Z,\\; f(n) = n^2", 3, "$f(1) = f(-1)$, and nothing maps to $2$"),
+        ("f: \\mathbb N \\to \\mathbb N,\\; f(n) = n + 1", 1, "it's injective, but nothing maps to $0$"),
+        ("f: \\mathbb Z \\to \\mathbb N,\\; f(n) = \\lvert n\\rvert", 2, "it's onto, but $f(1) = f(-1)$"),
+        ("f: \\mathbb R \\to (0, \\infty),\\; f(x) = e^x", 0, "$\\ln$ is its inverse"),
+        ("f: (0, 1) \\to \\mathbb R,\\; f(x) = \\tan\\big(\\pi(x - \\tfrac12)\\big)", 0, "$\\tan$ is a bijection from $(-\\tfrac\\pi2, \\tfrac\\pi2)$ to $\\mathbb R$, so $(0, 1)$ is as big as $\\mathbb R$"),
+    ]
+    s, a, why = rng.choice(cases)
+    return Question(
+        prompt=f"Classify ${s}$.",
+        kind="choice", answer=a, choices=["Bijection", "Injective only", "Surjective only", "Neither"],
+        solution=f"{['A bijection', 'Injective only', 'Surjective only', 'Neither'][a]}: {why}.",
+    )

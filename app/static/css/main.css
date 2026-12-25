@@ -527,3 +527,16 @@ button.bit { cursor: pointer; }
 .rank-input { display: grid; gap: .3rem; margin-top: .6rem; }
 .rank-input input { width: 100%; text-align: center; font: 500 .95rem var(--mono); padding: .35rem 0; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
 .rank-input input:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
+
+/* ---------- Predicate logic ---------- */
+.q-world { display: grid; grid-template-columns: repeat(3, minmax(7.5rem, 1fr)); gap: .7rem; }
+.q-obj { display: grid; justify-items: center; gap: .25rem; padding: .6rem .4rem; border: 1px solid var(--rule); background: var(--paper); }
+.q-obj.counter { border: 2px solid var(--v-red); }
+.q-obj.witness { border: 2px solid var(--v-green); }
+.q-ctrl { display: flex; gap: .15rem; }
+.q-ctrl .btn.small { padding: .1rem .3rem; font-size: .62rem; letter-spacing: .04em; }
+.q-rel { border-collapse: collapse; font-family: var(--serif); }
+.q-rel th { padding: .35rem .6rem; font-weight: 600; font-size: .85rem; }
+.q-rel td { padding: 2px; }
+.q-cell { width: 2.6rem; height: 2.6rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink3, #999); font-size: 1.1rem; cursor: pointer; }
+.q-cell.on { background: var(--v-red); color: #fff; border-color: var(--v-red); }
