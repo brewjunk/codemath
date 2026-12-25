@@ -93,4 +93,17 @@ CM.register("<name>", root => {
 });
 ```
 
-and set `visualiser: <name>` in the topic's front matter.
+and set `visualiser: <name>` in the topic's front matter. Several topics can share one visualiser
+with different starting states: anything under `options:` in the front matter is passed as the
+second argument, `(root, opts) => {...}`. For example, `determinants.md` and `eigenvalues.md` both use `matrix`:
+
+```yaml
+visualiser: matrix
+options:
+  m: [2, 1, 1, 2]     # initial matrix [a, b, c, d]
+  showEig: true
+```
+
+Visualisers: functions, unitcircle, explog, limit, derivative, riemann, parts, slopefield, series,
+vectors, matrix, linsys, complex (modes arith/polar/roots), truthtable, venn, conjecture, induction,
+relations, counting, graph, euclid, modclock, cipher, rsa, hamming.

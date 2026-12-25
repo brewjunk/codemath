@@ -472,3 +472,15 @@ details > summary { cursor: pointer; }
 .pascal-cell { min-width: 2.3rem; padding: .3rem .2rem; font: 500 .78rem var(--mono); border: 1px solid var(--rule-light); background: var(--paper); color: var(--ink); cursor: pointer; }
 .pascal-cell.sel { background: var(--ink) !important; color: var(--paper); border-color: var(--ink); }
 .pascal-cell.par { outline: 2px solid var(--v-amber); outline-offset: -2px; }
+
+/* ---------- Ciphers ---------- */
+.cipher-out { font: 500 .88rem/1.55 var(--mono); padding: .5rem .6rem; border: 1px solid var(--rule-light); background: color-mix(in srgb, var(--ink) 4%, var(--paper)); word-break: break-word; max-height: 9rem; overflow: auto; }
+
+/* ---------- Hamming bits ---------- */
+.bits-row { display: flex; gap: 3px; flex-wrap: wrap; }
+.bit { min-width: 1.75rem; padding: .35rem 0; text-align: center; font: 700 .95rem var(--mono); border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+button.bit { cursor: pointer; }
+.bit.on { background: var(--ink); color: var(--paper); }
+.bit.par { border-style: dashed; }
+.bit.err { background: var(--v-red); color: var(--paper); border-color: var(--v-red); }
+.bit.fix { outline: 3px solid var(--v-amber); outline-offset: -3px; }
