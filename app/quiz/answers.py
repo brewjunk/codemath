@@ -8,7 +8,8 @@ from fractions import Fraction
 
 MAX_LEN = 120
 _ALLOWED_CHARS = re.compile(r"^[0-9a-zA-Z+\-*/^().,\s]*$")
-_ALLOWED_WORDS = {"x", "e", "pi", "sin", "cos", "tan", "exp", "ln", "log", "sqrt", "arctan", "atan"}
+_VARS = ("x", "y", "t")
+_ALLOWED_WORDS = {"x", "y", "t", "e", "pi", "sin", "cos", "tan", "exp", "ln", "log", "sqrt", "arctan", "atan", "arcsin", "asin"}
 
 
 def parse_number(text: str) -> float | None:
@@ -35,10 +36,13 @@ def _close(a: float, b: float) -> bool:
 
 
 def parse_expr_safe(text: str):
-    """Parse a single-variable expression in x. Input is whitelisted before SymPy sees it."""
+    """Parse an expression in x (and y, t). Input is whitelisted before SymPy sees it."""
     text = text.strip().replace("\u2212", "-")
     if not text or len(text) > MAX_LEN or not _ALLOWED_CHARS.match(text):
         return None
+    # "2xy" means 2*x*y: split runs of variable letters that aren't a known word
+    text = re.sub(r"[a-zA-Z]+", lambda m: m.group(0) if m.group(0) in _ALLOWED_WORDS or set(m.group(0)) - set(_VARS)
+                  else "*".join(m.group(0)), text)
     if any(w not in _ALLOWED_WORDS for w in re.findall(r"[a-zA-Z]+", text)):
         return None
     if "__" in text:
@@ -48,10 +52,10 @@ def parse_expr_safe(text: str):
     from sympy.parsing.sympy_parser import (convert_xor, implicit_multiplication_application,
                                             parse_expr, standard_transformations)
 
-    x = sp.Symbol("x")
-    local = {"x": x, "e": sp.E, "pi": sp.pi, "sin": sp.sin, "cos": sp.cos, "tan": sp.tan,
+    local = {v: sp.Symbol(v) for v in _VARS}
+    local.update({"e": sp.E, "pi": sp.pi, "sin": sp.sin, "cos": sp.cos, "tan": sp.tan,
              "exp": sp.exp, "ln": sp.log, "log": sp.log, "sqrt": sp.sqrt,
-             "arctan": sp.atan, "atan": sp.atan}
+             "arctan": sp.atan, "atan": sp.atan, "arcsin": sp.asin, "asin": sp.asin})
     try:
         return parse_expr(text, local_dict=local, global_dict={"__builtins__": {}, **_sympy_globals()},
                           transformations=standard_transformations
@@ -67,11 +71,11 @@ def _sympy_globals() -> dict:
 
 
 def _same(user, ans) -> bool:
-    """Symbolic equality with a numerical fallback (both are SymPy expressions in x)."""
+    """Symbolic equality with a numerical fallback (SymPy expressions in x, y, t)."""
     import sympy as sp
 
-    x = sp.Symbol("x")
-    if user.free_symbols - {x}:
+    syms = sorted(ans.free_symbols | {sp.Symbol("x")}, key=str)
+    if user.free_symbols - set(syms):
         return False
     try:
         if sp.simplify(user - ans) == 0:
@@ -79,12 +83,12 @@ def _same(user, ans) -> bool:
     except Exception:
         pass
     rng = random.Random(0)
-    f_u, f_a = sp.lambdify(x, user, "math"), sp.lambdify(x, ans, "math")
+    f_u, f_a = sp.lambdify(syms, user, "math"), sp.lambdify(syms, ans, "math")
     hits = 0
     for _ in range(10):
-        p = rng.uniform(0.3, 2.7)
+        p = [rng.uniform(0.3, 2.7) for _ in syms]
         try:
-            if not _close(complex(f_u(p)).real, complex(f_a(p)).real):
+            if not _close(complex(f_u(*p)).real, complex(f_a(*p)).real):
                 return False
             hits += 1
         except (ValueError, ZeroDivisionError, OverflowError, TypeError):

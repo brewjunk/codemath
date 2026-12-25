@@ -40,6 +40,38 @@ In the interactive, the amber bars are the terms $a_n$ and the blue line is the 
 | **Comparison** | If $0 \le a_n \le b_n$ and $\sum b_n$ converges, so does $\sum a_n$. |
 | **Ratio** | If $\left\lvert\frac{a_{n+1}}{a_n}\right\rvert \to \rho$: converges if $\rho < 1$, diverges if $\rho > 1$, inconclusive if $\rho = 1$. |
 | **Alternating series** | If $b_n$ decreases to $0$, then $\sum (-1)^n b_n$ converges. |
+| **Root** | If $\sqrt[n]{\lvert a_n\rvert} \to \rho$: the same conclusions as the ratio test. Good for $n$-th powers. |
+| **Integral** | If $a_n = f(n)$ with $f$ positive and decreasing, then $\sum a_n$ and $\int_1^\infty f(x)\,dx$ both converge or both diverge. |
+| **Limit comparison** | If $a_n, b_n > 0$ and $\frac{a_n}{b_n} \to L$ with $0 < L < \infty$, then both converge or both diverge. |
+
+**Absolute vs conditional convergence.** If $\sum\lvert a_n\rvert$ converges, then so does $\sum a_n$ (*absolute* convergence). The alternating harmonic series $1 - \frac12 + \frac13 - \cdots = \ln 2$ converges, but $\sum\frac1n$ does not, so it converges only *conditionally*. Riemann showed that the terms of a conditionally convergent series can be rearranged to sum to **any** number you like.
+
+### Which test should I use?
+
+1. **Do the terms go to 0?** If not, the series diverges. Stop.
+2. **Is it a known type?** Geometric ($\lvert r\rvert < 1$) or a $p$-series ($p > 1$).
+3. **Factorials or $c^n$?** Use the ratio test.
+4. **Everything raised to the $n$-th power?** Use the root test.
+5. **A rational function of $n$?** Limit-compare it with $\frac1{n^p}$, where $p$ is (degree of the bottom) − (degree of the top).
+6. **Alternating signs?** Use the alternating series test, then check absolute convergence.
+7. **Easy to integrate?** Use the integral test (for example $\sum\frac1{n\ln n}$ diverges, because $\int\frac{dx}{x\ln x} = \ln\ln x$).
+
+<div class="example" markdown="1">
+#### Does $\sum \dfrac{n^2}{2^n}$ converge?
+
+1. The $2^n$ suggests the ratio test.
+2. $\frac{a_{n+1}}{a_n} = \frac{(n+1)^2}{2^{n+1}}\cdot\frac{2^n}{n^2} = \frac12\left(1 + \frac1n\right)^2$.
+3. As $n\to\infty$ this tends to $\rho = \frac12 < 1$.
+4. So the series converges. In fact it sums to $6$.
+</div>
+
+<div class="example" markdown="1">
+#### Does $\sum \dfrac{2n + 1}{n^3 + 5}$ converge?
+
+1. For large $n$ the terms behave like $\frac{2n}{n^3} = \frac2{n^2}$.
+2. Limit comparison with $b_n = \frac1{n^2}$: $\frac{a_n}{b_n} = \frac{2n^3 + n^2}{n^3 + 5} \to 2$, which is finite and positive.
+3. $\sum\frac1{n^2}$ converges (a $p$-series with $p = 2$), so the original series converges too.
+</div>
 
 !!! warning "Common trap"
     $a_n \to 0$ is **necessary but not sufficient**. The harmonic series $\sum\frac1n$ has terms that shrink to zero, yet it diverges: its partial sums grow like $\ln N$. Pick $\tfrac1n$ in the interactive and push $N$ to $60$. It creeps upwards forever.

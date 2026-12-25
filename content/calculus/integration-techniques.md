@@ -1,6 +1,6 @@
 ---
 title: Integration techniques
-summary: Substitution, integration by parts and partial fractions.
+summary: Substitution, integration by parts, partial fractions and trig substitution.
 visualiser: parts
 quiz: true
 ---
@@ -68,6 +68,47 @@ A rational function whose denominator factors can be split into simple pieces th
 3. **Cover-up**: putting $x = 1$ gives $1 = 2A$, so $A = \tfrac12$. Putting $x = -1$ gives $1 = -2B$, so $B = -\tfrac12$.
 4. Integrate each piece: $$\int\frac{dx}{x^2-1} = \tfrac12\ln|x-1| - \tfrac12\ln|x+1| + C = \tfrac12\ln\left|\frac{x-1}{x+1}\right| + C.$$
 </div>
+
+
+## Trigonometric substitution
+
+When you see $\sqrt{a^2 - x^2}$, $\sqrt{a^2 + x^2}$ or $\sqrt{x^2 - a^2}$, substitute a trig function so that a Pythagorean identity removes the square root:
+
+| Expression | Substitute | Identity used |
+|---|---|---|
+| $\sqrt{a^2 - x^2}$ | $x = a\sin\theta$ | $1 - \sin^2\theta = \cos^2\theta$ |
+| $\sqrt{a^2 + x^2}$ | $x = a\tan\theta$ | $1 + \tan^2\theta = \sec^2\theta$ |
+| $\sqrt{x^2 - a^2}$ | $x = a\sec\theta$ | $\sec^2\theta - 1 = \tan^2\theta$ |
+
+<div class="example" markdown="1">
+#### $\int \dfrac{dx}{\sqrt{4 - x^2}}$
+
+1. The form is $\sqrt{a^2 - x^2}$ with $a = 2$, so let $x = 2\sin\theta$ and $dx = 2\cos\theta\,d\theta$.
+2. $\sqrt{4 - 4\sin^2\theta} = 2\cos\theta$.
+3. The integral becomes $\int \frac{2\cos\theta}{2\cos\theta}\,d\theta = \int d\theta = \theta + C$.
+4. Convert back: $\theta = \arcsin\frac x2$, so the answer is $\arcsin\frac x2 + C$.
+</div>
+
+<div class="example" markdown="1">
+#### $\int \dfrac{dx}{1 + x^2}$
+
+1. Let $x = \tan\theta$, so $dx = \sec^2\theta\,d\theta$ and $1 + x^2 = \sec^2\theta$.
+2. The integral becomes $\int \frac{\sec^2\theta}{\sec^2\theta}\,d\theta = \theta + C = \arctan x + C$.
+3. This is where the standard result $\int\frac{dx}{1 + x^2} = \arctan x + C$ comes from.
+</div>
+
+**Trig powers.** For $\int\sin^2 x\,dx$ and $\int\cos^2 x\,dx$, use the double-angle identities $\sin^2x = \frac{1 - \cos 2x}{2}$ and $\cos^2x = \frac{1 + \cos 2x}{2}$. So $\int\sin^2x\,dx = \frac x2 - \frac{\sin 2x}{4} + C$.
+
+## Choosing a technique
+
+1. **Is it a standard integral?** Powers, $e^x$, $\frac1x$, $\sin$, $\cos$, $\frac1{1+x^2}$.
+2. **Can you simplify first?** Expand, cancel, split a fraction, or use an identity.
+3. **Is there a function and its derivative?** Use substitution.
+4. **Is it a product of unlike types?** Use integration by parts (choose $u$ with LIATE).
+5. **Is it a rational function?** Use partial fractions, after long division if needed.
+6. **Is there a square root of a quadratic?** Complete the square, then use a trig substitution.
+
+Some integrals have **no elementary antiderivative** at all: $\int e^{-x^2}dx$ (the bell curve) and $\int\frac{\sin x}{x}dx$ are the famous ones. Those are evaluated numerically or with series.
 
 !!! warning "Common trap"
     Partial fractions need the degree of the numerator to be **less than** the degree of the denominator. If it isn't, do polynomial long division first.

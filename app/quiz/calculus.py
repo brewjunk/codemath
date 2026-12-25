@@ -411,3 +411,282 @@ def which_converges(rng: random.Random) -> Question:
         solution=(f"${good}$ converges: {why}. The others diverge: the terms don't tend to $0$, or they behave "
                   "like the harmonic series $\\sum \\frac1n$ (or $\\sum\\frac{1}{\\sqrt n}$, a $p$-series with $p \\le 1$)."),
     )
+
+
+
+def _terms(*pairs) -> str:
+    """Clean TeX for a sum of coef*symbol terms: _terms((3, "x^2"), (-1, "xy"), (0, "y"), (5, "")) -> 3x^2 - xy + 5."""
+    out = ""
+    for c, sym in pairs:
+        if c == 0:
+            continue
+        mag = abs(c)
+        body = (str(mag) if mag != 1 or not sym else "") + sym
+        out += (" - " if c < 0 else " + ") if out else ("-" if c < 0 else "")
+        out += body
+    return out or "0"
+
+
+def _ex(r: int, var: str = "t") -> str:
+    """Exponent TeX for e^{r t}: 1 -> t, -1 -> -t."""
+    return var if r == 1 else f"-{var}" if r == -1 else f"{r}{var}"
+
+# ---------------------------------------------------------------------------
+# Applications of derivatives
+# ---------------------------------------------------------------------------
+
+@quiz("applications-derivatives")
+def stationary_point(rng: random.Random) -> Question:
+    # f(x) = 2x^3 + B x^2 + C x with f'(x) = 6(x - p)(x - q), integer stationary points p < q
+    p = rng.randint(-4, 2)
+    q = p + rng.randint(1, 4)
+    B, C = -3 * (p + q), 6 * p * q
+    ask = rng.choice(["max", "min"])
+    ans = p if ask == "max" else q
+    fac = lambda r: "x" if r == 0 else f"(x {'-' if r > 0 else '+'} {abs(r)})"
+    return Question(
+        prompt=f"$f(x) = {_terms((2, 'x^3'), (B, 'x^2'), (C, 'x'))}$. At which $x$ does $f$ have a local **{'maximum' if ask == 'max' else 'minimum'}**?",
+        kind="number", answer=ans, placeholder="x",
+        solution=(f"$f'(x) = {_terms((6, 'x^2'), (2 * B, 'x'), (C, ''))} = 6{fac(p)}{fac(q)}$, so the stationary points are $x = {p}$ and $x = {q}$. "
+                  f"$f''(x) = {_terms((12, 'x'), (2 * B, ''))}$, so $f''({p}) = {12 * p + 2 * B} < 0$ (a max) and $f''({q}) = {12 * q + 2 * B} > 0$ (a min). "
+                  f"The local {ask} is at $x = {ans}$."),
+    )
+
+
+@quiz("applications-derivatives")
+def optimise_fence(rng: random.Random) -> Question:
+    kind = rng.choice(["river", "product"])
+    if kind == "river":
+        L = rng.choice([40, 60, 80, 100, 120, 200])
+        # fence 3 sides of a rectangle against a river: 2x + y = L, area x y = x(L - 2x), max at x = L/4
+        area = Fraction(L, 4) * (L - 2 * Fraction(L, 4))
+        return Question(
+            prompt=f"A farmer has {L} m of fence to enclose a rectangle against a straight river (no fence needed on the river side). What is the largest possible area, in m²?",
+            kind="number", answer=area, placeholder="m²",
+            solution=(f"Let the sides perpendicular to the river be $x$, so the parallel side is ${L} - 2x$. "
+                      f"$A(x) = x({L} - 2x)$, so $A'(x) = {L} - 4x = 0$ gives $x = {_frac(Fraction(L, 4))}$. "
+                      f"Then $A = {_frac(Fraction(L, 4))}\\cdot{_frac(L - 2 * Fraction(L, 4))} = {_frac(area)}$ m². ($A'' = -4 < 0$, so it's a max.)"),
+        )
+    S = rng.choice([10, 12, 16, 20, 24, 30])
+    return Question(
+        prompt=f"Two positive numbers sum to {S}. What is the largest possible value of their product?",
+        kind="number", answer=Fraction(S * S, 4), placeholder="product",
+        solution=(f"$P(x) = x({S} - x)$, so $P'(x) = {S} - 2x = 0$ gives $x = {_frac(Fraction(S, 2))}$. "
+                  f"The maximum product is $({_frac(Fraction(S, 2))})^2 = {_frac(Fraction(S * S, 4))}$."),
+    )
+
+
+@quiz("applications-derivatives")
+def newton_step(rng: random.Random) -> Question:
+    a = rng.choice([2, 3, 5, 6, 7, 10])
+    x0 = rng.choice([1, 2, 3])
+    x1 = Fraction(x0) - Fraction(x0 * x0 - a, 2 * x0)
+    return Question(
+        prompt=f"Apply one step of Newton's method to $f(x) = x^2 - {a}$, starting from $x_0 = {x0}$. What is $x_1$? (Give an exact fraction.)",
+        kind="number", answer=x1, placeholder="x₁",
+        solution=(f"$x_1 = x_0 - \\frac{{f(x_0)}}{{f'(x_0)}} = {x0} - \\frac{{{x0 * x0 - a}}}{{{2 * x0}}} = {_frac(x1)}$ "
+                  f"$\\approx {float(x1):.5f}$. (The true root is $\\sqrt{{{a}}} \\approx {a ** .5:.5f}$.)"),
+    )
+
+
+@quiz("applications-derivatives")
+def lhopital(rng: random.Random) -> Question:
+    a, b = rng.randint(2, 7), rng.randint(2, 7)
+    kind = rng.choice(["sin", "exp", "poly"])
+    if kind == "sin":
+        ans = Fraction(a, b)
+        return Question(
+            prompt=f"Use L'Hôpital's rule to find $\\displaystyle\\lim_{{x\\to0}} \\frac{{\\sin {a}x}}{{{b}x}}$.",
+            kind="number", answer=ans, placeholder="limit",
+            solution=f"The limit has the form $\\frac00$. Differentiate the top and bottom: $\\lim \\frac{{{a}\\cos {a}x}}{{{b}}} = {_frac(ans)}$.",
+        )
+    if kind == "exp":
+        ans = Fraction(a, b)
+        return Question(
+            prompt=f"Use L'Hôpital's rule to find $\\displaystyle\\lim_{{x\\to0}} \\frac{{e^{{{a}x}} - 1}}{{{b}x}}$.",
+            kind="number", answer=ans, placeholder="limit",
+            solution=f"The limit has the form $\\frac00$. Differentiate the top and bottom: $\\lim \\frac{{{a}e^{{{a}x}}}}{{{b}}} = {_frac(ans)}$.",
+        )
+    ans = Fraction(3 * a * a, 2 * a)
+    return Question(
+        prompt=f"Find $\\displaystyle\\lim_{{x\\to{a}}} \\frac{{x^3 - {a ** 3}}}{{x^2 - {a * a}}}$.",
+        kind="number", answer=ans, placeholder="limit",
+        solution=f"The limit has the form $\\frac00$. L'Hôpital: $\\lim \\frac{{3x^2}}{{2x}} = \\frac{{3\\cdot{a * a}}}{{2\\cdot{a}}} = {_frac(ans)}$.",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Second-order ODEs
+# ---------------------------------------------------------------------------
+
+def _char_poly_tex(b: int, c: int, var: str = "y") -> str:
+    return _terms((1, var + "''"), (b, var + "'"), (c, var)) + " = 0"
+
+
+@quiz("second-order-odes")
+def ode2_classify(rng: random.Random) -> Question:
+    case = rng.choice(["real", "repeated", "complex"])
+    if case == "real":
+        r1, r2 = rng.sample([-4, -3, -2, -1, 1, 2, 3], 2)
+        b, c = -(r1 + r2), r1 * r2
+        why = f"$\\Delta = {b * b - 4 * c} > 0$: distinct real roots $r = {r1}, {r2}$, so $y = Ae^{{{_ex(r1)}}} + Be^{{{_ex(r2)}}}$."
+    elif case == "repeated":
+        r = rng.choice([-3, -2, -1, 1, 2, 3])
+        b, c = -2 * r, r * r
+        why = f"$\\Delta = 0$: a repeated root $r = {r}$, so $y = (A + Bt)e^{{{_ex(r)}}}$."
+    else:
+        al, be = rng.choice([-2, -1, 0, 1]), rng.randint(1, 3)
+        b, c = -2 * al, al * al + be * be
+        bt = "t" if be == 1 else f"{be}t"
+        env = "" if al == 0 else f"e^{{{_ex(al)}}}"
+        why = f"$\\Delta = {b * b - 4 * c} < 0$: complex roots $r = {al} \\pm {'' if be == 1 else be}i$, so $y = {env}(A\\cos {bt} + B\\sin {bt})$."
+    choices = ["Two distinct real roots: sum of two exponentials", "A repeated real root: (A + Bt)eʳᵗ", "Complex roots: oscillation (sines and cosines)"]
+    return Question(
+        prompt=f"What form does the general solution of ${_char_poly_tex(b, c)}$ take?",
+        kind="choice", answer=["real", "repeated", "complex"].index(case), choices=choices,
+        solution=f"The characteristic equation is ${_terms((1, 'r^2'), (b, 'r'), (c, ''))} = 0$. {why}",
+    )
+
+
+@quiz("second-order-odes")
+def ode2_ivp(rng: random.Random) -> Question:
+    r1, r2 = rng.sample([-3, -2, -1, 1, 2, 3], 2)
+    A, B = rng.randint(-3, 3), rng.randint(-3, 3)
+    y0, v0 = A + B, A * r1 + B * r2
+    b, c = -(r1 + r2), r1 * r2
+    return Question(
+        prompt=(f"Solve ${_char_poly_tex(b, c)}$ with $y(0) = {y0}$ and $y'(0) = {v0}$. "
+                f"The solution has the form $y = Ae^{{{_ex(r1)}}} + Be^{{{_ex(r2)}}}$. Enter $(A, B)$."),
+        kind="vector", answer=[A, B], placeholder="A, B",
+        solution=(f"$y(0) = A + B = {y0}$ and $y'(0) = {_terms((r1, 'A'), (r2, 'B'))} = {v0}$. "
+                  f"Solving this pair of equations gives $A = {A}$, $B = {B}$."),
+    )
+
+
+@quiz("second-order-odes")
+def ode2_particular(rng: random.Random) -> Question:
+    b, c = rng.choice([(0, 4), (3, 2), (2, 5), (0, 9), (1, 6), (4, 3)])
+    kind = rng.choice(["const", "exp"])
+    if kind == "const":
+        K = c * rng.randint(1, 5) * rng.choice([1, -1])
+        ans = Fraction(K, c)
+        return Question(
+            prompt=f"Find a constant particular solution $y_p$ of ${_terms((1, chr(121) + chr(39) * 2), (b, chr(121) + chr(39)), (c, 'y'))} = {K}$.",
+            kind="number", answer=ans, placeholder="y_p",
+            solution=f"Try $y_p = C$: then $y_p' = y_p'' = 0$, so ${c}C = {K}$ and $C = {_frac(ans)}$.",
+        )
+    k = rng.choice([1, 2, 3])
+    M = rng.randint(1, 4) * (k * k + b * k + c)
+    ans = Fraction(M, k * k + b * k + c)
+    return Question(
+        prompt=f"Find $C$ so that $y_p = Ce^{{{_ex(k)}}}$ solves ${_terms((1, chr(121) + chr(39) * 2), (b, chr(121) + chr(39)), (c, 'y'))} = {M}e^{{{_ex(k)}}}$.",
+        kind="number", answer=ans, placeholder="C",
+        solution=(f"Substitute: each derivative brings down a factor ${k}$, so $({k * k} + {b * k} + {c})Ce^{{{_ex(k)}}} = {k * k + b * k + c}Ce^{{{_ex(k)}}} = {M}e^{{{_ex(k)}}}$, "
+                  f"so $C = {_frac(ans)}$."),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Partial derivatives
+# ---------------------------------------------------------------------------
+
+@quiz("partial-derivatives")
+def partial_poly(rng: random.Random) -> Question:
+    a, b, c = _nz(rng, -4, 5), _nz(rng, -4, 5), rng.randint(1, 6)
+    p, q = rng.randint(2, 3), rng.randint(1, 2)
+    wrt = rng.choice(["x", "y"])
+    pw = lambda v, n: "" if n == 0 else v if n == 1 else f"{v}^{n}"
+    f_tex = _terms((a, pw("x", p) + pw("y", q)), (b, "x" + pw("y", q + 1)), (c, "x"))
+    if wrt == "x":
+        ans = f"{a * p}*x^{p - 1}*y^{q} + ({b})*y^{q + 1} + {c}"
+        sol = f"Treat $y$ as a constant: $\\frac{{\\partial f}}{{\\partial x}} = {_terms((a * p, pw('x', p - 1) + pw('y', q)), (b, pw('y', q + 1)), (c, ''))}$."
+    else:
+        ans = f"{a * q}*x^{p}*y^{q - 1} + ({b * (q + 1)})*x*y^{q}"
+        sol = f"Treat $x$ as a constant: $\\frac{{\\partial f}}{{\\partial y}} = {_terms((a * q, pw('x', p) + pw('y', q - 1)), (b * (q + 1), 'x' + pw('y', q)))}$. The ${_terms((c, 'x'))}$ term is constant, so it vanishes."
+    return Question(
+        prompt=f"Find $\\dfrac{{\\partial f}}{{\\partial {wrt}}}$ for $f(x, y) = {f_tex}$.",
+        kind="expr", answer=ans, placeholder="in x and y",
+        solution=sol,
+    )
+
+
+@quiz("partial-derivatives")
+def gradient_at_point(rng: random.Random) -> Question:
+    a, b, c = _nz(rng, -3, 4), _nz(rng, -3, 4), _nz(rng, -3, 4)
+    x0, y0 = rng.choice([(x, y) for x in range(-2, 3) for y in range(-2, 3) if (x, y) != (0, 0)])
+    # f = a x^2 + b x y + c y^2
+    g = [2 * a * x0 + b * y0, b * x0 + 2 * c * y0]
+    return Question(
+        prompt=f"Find $\\nabla f({x0}, {y0})$ for $f(x, y) = {_terms((a, 'x^2'), (b, 'xy'), (c, 'y^2'))}$.",
+        kind="vector", answer=g, placeholder="fx, fy",
+        solution=(f"$f_x = {_terms((2 * a, 'x'), (b, 'y'))}$ and $f_y = {_terms((b, 'x'), (2 * c, 'y'))}$. "
+                  f"At $({x0}, {y0})$: $\\nabla f = ({g[0]}, {g[1]})$."),
+    )
+
+
+@quiz("partial-derivatives")
+def classify_critical(rng: random.Random) -> Question:
+    a, c = rng.choice([1, 2, 3, -1, -2]), rng.choice([1, 2, 3, -1, -2])
+    b = rng.choice([0, 0, 1, -1, 2])
+    # f = a x^2 + 2b xy + c y^2 ; Hessian [[2a, 2b], [2b, 2c]]; D = 4(ac - b^2)
+    D = 4 * (a * c - b * b)
+    if D == 0:
+        c += 1 if c > 0 else -1
+        D = 4 * (a * c - b * b)
+    kind = 2 if D < 0 else (0 if a > 0 else 1)
+    names = ["Local minimum", "Local maximum", "Saddle point"]
+    return Question(
+        prompt=(f"$f(x, y) = {_terms((a, 'x^2'), (2 * b, 'xy'), (c, 'y^2'))}$ has a critical point at the origin. "
+                "Classify it."),
+        kind="choice", answer=kind, choices=names,
+        solution=(f"$f_{{xx}} = {2 * a}$, $f_{{yy}} = {2 * c}$, $f_{{xy}} = {2 * b}$, so $D = f_{{xx}}f_{{yy}} - f_{{xy}}^2 = {D}$. "
+                  + ("$D < 0$: saddle point." if D < 0 else f"$D > 0$ and $f_{{xx}} {'> 0' if a > 0 else '< 0'}$: {names[kind].lower()}.")),
+    )
+
+
+@quiz("integration-techniques")
+def trig_substitution(rng: random.Random) -> Question:
+    a = rng.choice([1, 2, 3, 4, 5])
+    a2 = a * a
+    if rng.random() < 0.5:
+        return Question(
+            prompt=f"Find $\\displaystyle\\int \\frac{{dx}}{{{a2} + x^2}}$.",
+            kind="antideriv", answer=f"1/({a2} + x^2)", placeholder="e.g. arctan(x/2)/2",
+            solution=(f"Let $x = {a}\\tan\\theta$, so $dx = {a}\\sec^2\\theta\\,d\\theta$ and ${a2} + x^2 = {a2}\\sec^2\\theta$. "
+                      f"The integral becomes $\\int \\frac{{{a}\\sec^2\\theta}}{{{a2}\\sec^2\\theta}}d\\theta = \\frac{{\\theta}}{{{a}}} + C$, "
+                      f"which is $\\frac1{{{a}}}\\arctan\\frac{{x}}{{{a}}} + C$."),
+        )
+    return Question(
+        prompt=f"Find $\\displaystyle\\int \\frac{{dx}}{{\\sqrt{{{a2} - x^2}}}}$.",
+        kind="antideriv", answer=f"1/sqrt({a2} - x^2)", placeholder="e.g. arcsin(x/2)",
+        solution=(f"Let $x = {a}\\sin\\theta$, so $dx = {a}\\cos\\theta\\,d\\theta$ and $\\sqrt{{{a2} - x^2}} = {a}\\cos\\theta$. "
+                  f"The integral becomes $\\int d\\theta = \\theta + C$, which is $\\arcsin\\frac{{x}}{{{a}}} + C$."),
+    )
+
+
+_SERIES = [
+    ("\\sum \\frac{1}{n^2}", True, "a $p$-series with $p = 2 > 1$"),
+    ("\\sum \\frac{1}{\\sqrt n}", False, "a $p$-series with $p = \\tfrac12 \\le 1$"),
+    ("\\sum \\frac{n}{n + 1}", False, "the terms tend to $1 \\ne 0$ (divergence test)"),
+    ("\\sum \\frac{2^n}{n!}", True, "ratio test: $\\frac{a_{n+1}}{a_n} = \\frac{2}{n+1} \\to 0 < 1$"),
+    ("\\sum \\frac{n!}{2^n}", False, "the terms grow without bound (ratio $\\frac{n+1}{2} \\to \\infty$)"),
+    ("\\sum \\frac{(-1)^n}{n}", True, "the alternating series test ($\\frac1n$ decreases to 0), though only conditionally"),
+    ("\\sum \\frac{1}{n \\ln n}", False, "integral test: $\\int \\frac{dx}{x\\ln x} = \\ln(\\ln x) \\to \\infty$"),
+    ("\\sum \\frac{3n + 1}{n^3 + 2}", True, "limit comparison with $\\frac1{n^2}$ (ratio $\\to 3$)"),
+    ("\\sum \\frac{n + 4}{n^2 + 1}", False, "limit comparison with $\\frac1n$ (ratio $\\to 1$), and $\\sum\\frac1n$ diverges"),
+    ("\\sum \\left(\\frac{n}{2n + 1}\\right)^n", True, "root test: $\\sqrt[n]{a_n} = \\frac{n}{2n+1} \\to \\frac12 < 1$"),
+    ("\\sum \\frac{n^2}{3^n}", True, "ratio test: $\\frac{a_{n+1}}{a_n} \\to \\frac13 < 1$"),
+    ("\\sum \\sin\\frac{1}{n}", False, "limit comparison with $\\frac1n$, since $\\frac{\\sin(1/n)}{1/n} \\to 1$"),
+    ("\\sum \\left(\\tfrac{3}{2}\\right)^n", False, "geometric with $r = \\tfrac32 \\ge 1$"),
+    ("\\sum \\frac{\\cos^2 n}{n^2}", True, "comparison: $0 \\le \\frac{\\cos^2 n}{n^2} \\le \\frac1{n^2}$"),
+]
+
+
+@quiz("series")
+def converge_or_diverge(rng: random.Random) -> Question:
+    tex, conv, why = rng.choice(_SERIES)
+    return Question(
+        prompt=f"Does ${tex}$ (summed from $n = 1$, or $n = 2$ where needed) converge or diverge?",
+        kind="choice", answer=0 if conv else 1, choices=["Converges", "Diverges"],
+        solution=f"It **{'converges' if conv else 'diverges'}**: {why}.",
+    )
