@@ -22,11 +22,49 @@
       <div class="masthead-meta">
         <span data-today>{{ today }}</span>
         <span class="masthead-tagline">Interactive mathematics for computer science</span>
-        <button type="button" class="theme-slider" data-theme-toggle role="switch" aria-checked="false" aria-label="Dark mode">
-          <span class="theme-slider-thumb" aria-hidden="true"></span>
-          <span class="theme-slider-opt opt-dark">Dark</span><span class="theme-slider-opt opt-light">Light</span>
-        </button>
+        <div class="masthead-end">
+          <div class="account" data-account{% if current_user %} data-user="{{ current_user }}"{% endif %}>
+            {%- if current_user %}
+            <span class="account-who" title="Signed in as {{ current_user }}">Current user: <b>{{ current_user }}</b></span><span class="account-sep" aria-hidden="true">|</span><button type="button" class="linkish" data-logout>Logout</button>
+            {%- else %}
+            <button type="button" class="linkish" data-account-open="join" aria-expanded="false" aria-controls="account-panel">Join the class</button><span class="account-sep" aria-hidden="true">|</span><button type="button" class="linkish" data-account-open="return" aria-expanded="false" aria-controls="account-panel">Return to class</button>
+            {%- endif %}
+          </div>
+          <button type="button" class="theme-slider" data-theme-toggle role="switch" aria-checked="false" aria-label="Dark mode">
+            <span class="theme-slider-thumb" aria-hidden="true"></span>
+            <span class="theme-slider-opt opt-dark">Dark</span><span class="theme-slider-opt opt-light">Light</span>
+          </button>
+        </div>
       </div>
+      {%- if not current_user %}
+      <div class="account-panel" id="account-panel" hidden>
+        <form class="account-form" data-account-form="join" hidden>
+          <h2 class="account-title">Join the class</h2>
+          <p class="account-note">Pick a username. We'll give you a 7-digit PIN to sign in on any device. There's no email, so write the PIN down.</p>
+          <label class="account-field"><span>Username</span>
+            <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="20" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,19}" title="3–20 letters, numbers, - or _"></label>
+          <div class="account-actions"><button class="btn primary small" type="submit">Join</button><button class="linkish" type="button" data-account-close>Cancel</button></div>
+          <p class="account-error" role="alert" data-account-error></p>
+        </form>
+        <form class="account-form" data-account-form="return" hidden>
+          <h2 class="account-title">Return to class</h2>
+          <label class="account-field"><span>Username</span>
+            <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="20"></label>
+          <label class="account-field"><span>PIN</span>
+            <input name="pin" type="password" inputmode="numeric" autocomplete="current-password" required pattern="[0-9 ]{7,9}" maxlength="9" title="7 digits"></label>
+          <div class="account-actions"><button class="btn primary small" type="submit">Sign in</button><button class="linkish" type="button" data-account-close>Cancel</button></div>
+          <p class="account-note">Forgotten your PIN? Ask the site owner to reset it.</p>
+          <p class="account-error" role="alert" data-account-error></p>
+        </form>
+        <div class="account-form" data-account-pin hidden>
+          <h2 class="account-title">Welcome, <span data-pin-user></span></h2>
+          <p class="account-note">Your PIN is</p>
+          <p class="account-pin" data-pin-value></p>
+          <p class="account-note">Write it down now: it won't be shown again. Your progress on this device is saved to your account.</p>
+          <div class="account-actions"><button class="btn primary small" type="button" data-pin-done>I've written it down</button></div>
+        </div>
+      </div>
+      {%- endif %}
       <a class="masthead-title" href="/">CodeMath</a>
       {% set cur = (sections | selectattr('slug', 'equalto', active_section) | first) if active_section is defined else none %}
       <nav class="masthead-nav" aria-label="Stages">

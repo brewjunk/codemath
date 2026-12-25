@@ -18,9 +18,45 @@ Agreed 2026-12-26. Inputs: [MATH_AUDIT.md](MATH_AUDIT.md) and [GAPS.md](GAPS.md)
 | 8 | Built **phase by phase**: audit fixes, then stages/path/progress, then Phases 1, 2, 3 and 4. After each phase: pytest, vizcheck, math-verifier on the new pages, commit and push, then **stop for your review** | Keeps maths review in batches you can manage | Speed | Yes |
 | 9 | Every new topic meets the **full standard**: visualiser, lesson, 1–2 worked examples, at least 4 quiz generators | Consistency, and decision 5 needs quizzes everywhere | Build speed (about 40 visualisers, about 160 generators) | Yes |
 
+## Accounts (Phase 1b, agreed 2026-12-26)
+
+These replace the original "no accounts" rule.
+
+| # | Decision | Reason | Given up | Reversible? |
+|---|---|---|---|---|
+| 10 | Optional accounts that sync progress | Progress should follow you across devices | A purely static, storage-free site | Hard once people have accounts |
+| 11 | Host on the same server as slowbrew (Apache + Passenger) | Reuse an existing setup | Full control of TLS | Moderate |
+| 12 | Cloudflare in front for post-quantum TLS (hybrid X25519 + ML-KEM between browser and Cloudflare) | The shared host controls Apache's TLS | Cloudflare sees the traffic; the Cloudflare-to-host leg stays classical unless the host upgrades | Yes (a DNS change) |
+| 13 | Username plus a 7-digit PIN, hardened: a secret pepper outside the database, rate limits and lockout | Simple, like slowbrew | Strength: the PIN is weak if the pepper and the database leak together | Yes |
+| 14 | The site generates the PIN and shows it once when you join | No 1234567s or birthdays | Choosing your own PIN | Yes |
+| 15 | Forgotten PIN: the owner resets it with an admin command; no email is stored | Progress must never be lost; nothing personal is stored | Self-service recovery | Yes |
+| 16 | Guests keep using the site. On Join or Return, browser and account progress are merged (a union); after that the account is the source of truth | Nothing is lost, and every page stays open | Simpler "account replaces browser" logic | Yes |
+| 17 | Progress is kept indefinitely; accounts are never deleted automatically | The owner's requirement | Storage grows slowly | Yes |
+| 18 | A device stays logged in for 30 days from its last visit, or until Logout. The session is a random 256-bit token in a Secure, HttpOnly, SameSite cookie, stored hashed on the server | Low friction, and a session can be revoked | Staying logged in forever | Yes |
+| 19 | Masthead, top right, next to DARK/LIGHT. Logged out: "Join the class / Return to class", each opening a small drop-down panel. Logged in: "Current user: xxx / Logout" | You keep your place on the page | Separate login pages | Yes |
+| 20 | Built now as Phase 1b, with its own review, before GAPS Phase 1 | Later topics' progress syncs from day one | Content arrives a bit later | Yes |
+
+**Cryptography:** only hash-based and symmetric primitives, all quantum-safe.
+- PIN hashing: HMAC-SHA256 with the pepper, then scrypt.
+- Session tokens: random 256-bit tokens, stored as SHA-256 hashes.
+- No RSA, ECDSA or JWT signatures.
+
+Grover's algorithm only halves symmetric strength, which leaves 128 bits or more. The PIN's low entropy is a separate limit; the pepper and lockouts protect it.
+
+**Defaults:**
+- Usernames: 3–20 characters (`a–z 0–9 - _`), case-insensitive and unique.
+- Lockout: 5 wrong PINs locks the account for 15 minutes; about 30 attempts per IP per hour; joins are limited per IP.
+- Storage: SQLite. The pepper lives in an environment variable or a file outside the web root.
+- POST requests: SameSite cookies plus an Origin check, with JSON bodies only.
+
+**Open:**
+- The host's Python version and Passenger support.
+- Whether the host's own TLS supports ML-KEM.
+- Whether to add a "delete my account" button.
+
 ## Out of scope
 
-- Accounts, server-side progress, syncing between devices
+- Server-side anything beyond accounts and progress (decisions 10–20)
 - Locking pages until earlier ones are done
 - Graduate-level material beyond GAPS.md
 - Mentioning any university or course code on the site
@@ -50,7 +86,8 @@ Agreed 2026-12-26. Inputs: [MATH_AUDIT.md](MATH_AUDIT.md) and [GAPS.md](GAPS.md)
 | Phase | Status |
 |---|---|
 | 0. Audit fixes | done, approved (81ab09f) |
-| 1. Stages, path map, progress | done: awaiting owner review |
+| 1. Stages, path map, progress | done, approved (cb7903a) |
+| 1b. Accounts and synced progress | done: awaiting owner review |
 | 2. GAPS Phase 1 (G1–G18) | not started |
 | 3. GAPS Phase 2 (G19–G38) | not started |
 | 4. GAPS Phase 3 (G39–G56) | not started |

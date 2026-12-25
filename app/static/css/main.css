@@ -629,3 +629,37 @@ h1 .badge { font-size: .62rem; vertical-align: .55em; }
 .linkish { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .linkish:hover { color: var(--ink); }
 .pt.is-started .pt-dot::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--ink); opacity: .35; }
+
+/* ---------- Account (Join the class / Return to class) ---------- */
+.masthead-end { justify-self: end; display: flex; align-items: center; gap: .9rem; }
+.account { display: flex; align-items: center; gap: .45rem; white-space: nowrap; }
+.account .linkish { text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; color: var(--ink); text-decoration: none; }
+.account .linkish:hover, .account .linkish[aria-expanded="true"] { text-decoration: underline; }
+.account-who { text-transform: none; letter-spacing: .02em; font-size: .86rem; }
+.account-who b { color: var(--ink); font-weight: 600; }
+.account-sep { color: var(--rule-light); }
+.account-panel { border-bottom: 1px solid var(--rule-light); display: flex; justify-content: flex-end; }
+.account-form { width: min(100%, 22rem); padding: 1rem 0 1.2rem; }
+.account-title { font-size: 1.15rem; font-weight: 400; margin: 0 0 .4rem; }
+.account-note { font-size: .86rem; font-style: italic; color: var(--ink-muted); margin: .3rem 0; line-height: 1.5; }
+.account-field { display: grid; gap: .2rem; margin: .6rem 0; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); }
+.account-field input { font: 1rem var(--serif); padding: .45rem .6rem; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); letter-spacing: normal; text-transform: none; }
+.account-actions { display: flex; align-items: center; gap: 1rem; margin-top: .8rem; }
+.account-actions .linkish { font-size: .86rem; color: var(--ink-muted); }
+.account-error { color: var(--ink); font-size: .86rem; margin: .5rem 0 0; min-height: 1em; }
+.account-error:not(:empty)::before { content: "✗ "; }
+.account-pin { font: 600 2rem var(--mono, monospace); letter-spacing: .25em; margin: .2rem 0 .4rem; color: var(--ink); }
+@media (max-width: 640px) {
+  .masthead-meta { grid-template-columns: auto 1fr; }
+  .masthead-meta [data-today] { display: none; }
+  .masthead-end { gap: .6rem; }
+  .account-who { font-size: .8rem; }
+  .account-who { max-width: 9.5rem; overflow: hidden; text-overflow: ellipsis; }
+  .account-panel { justify-content: stretch; }
+  .account-form { width: 100%; }
+}
+@media (max-width: 420px) {
+  .masthead-end { gap: .45rem; }
+  .account { gap: .3rem; }
+  .account .linkish { letter-spacing: .03em; font-size: .68rem; }
+}

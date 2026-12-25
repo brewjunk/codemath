@@ -147,7 +147,7 @@
     if (!ok) li.classList.add("shake");
   }
 
-  // ---------- Progress (localStorage only: no accounts) ----------
+  // ---------- Progress (localStorage; synced to the account when signed in) ----------
   // { v: 1, t: { <topic slug>: { s: 1 (seen), ok: [quick-check indices answered correctly] } } }
   const PKEY = "codemath_progress";
   const progress = {
@@ -159,11 +159,87 @@
     seen(slug) { const d = this.read(); (d.t[slug] ||= { s: 1, ok: [] }).s = 1; this.write(d); },
     correct(slug, i) {
       const d = this.read(), e = (d.t[slug] ||= { s: 1, ok: [] });
-      if (!e.ok.includes(i)) e.ok.push(i);
+      if (!e.ok.includes(i)) { e.ok.push(i); account.syncSoon(); }
       this.write(d); paintProgress();
     },
-    reset() { try { localStorage.removeItem(PKEY); } catch (_) { /* ignore */ } paintProgress(); },
+    reset() {
+      try { localStorage.removeItem(PKEY); } catch (_) { /* ignore */ }
+      if (account.user) account.post("/api/progress/reset").catch(() => {});
+      paintProgress();
+    },
+    // union with a progress map from the server: nothing answered on either side is lost
+    absorb(t) {
+      const d = this.read();
+      for (const [slug, e] of Object.entries(t || {})) {
+        const mine = (d.t[slug] ||= { s: 1, ok: [] });
+        for (const i of e.ok || []) if (!mine.ok.includes(i)) mine.ok.push(i);
+      }
+      this.write(d); paintProgress();
+    },
   };
+
+  // ---------- Account: Join the class / Return to class ----------
+  const account = {
+    user: null, timer: 0,
+    async post(url, body = {}) {
+      const r = await fetch(url, { method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw Object.assign(new Error(data.error || "Something went wrong. Try again."), { status: r.status });
+      return data;
+    },
+    async sync() {
+      if (!this.user) return;
+      try { progress.absorb((await this.post("/api/progress", { progress: progress.read().t })).progress); }
+      catch (e) { if (e.status === 401) this.user = null; /* signed out elsewhere or expired: carry on as a guest */ }
+    },
+    syncSoon() { if (this.user) { clearTimeout(this.timer); this.timer = setTimeout(() => this.sync(), 800); } },
+  };
+  function initAccount() {
+    const box = $("[data-account]"); if (!box) return;
+    account.user = box.dataset.user || null;
+    if (account.user) account.sync();
+    addEventListener("pagehide", () => { if (account.timer) { clearTimeout(account.timer); account.timer = 0; account.sync(); } });
+    const logout = $("[data-logout]");
+    if (logout) logout.addEventListener("click", async () => {
+      try { await account.post("/api/auth/logout"); } catch (_) { /* cookie cleared anyway on next visit */ }
+      try { localStorage.removeItem(PKEY); } catch (_) { /* ignore */ }  // it's safe in the account; don't leave it on a shared device
+      location.reload();
+    });
+    const panel = $("#account-panel"); if (!panel) return;
+    const openers = $$("[data-account-open]");
+    const close = () => { panel.hidden = true; openers.forEach(b => b.setAttribute("aria-expanded", "false")); };
+    const show = which => {
+      panel.hidden = false;
+      for (const f of $$("[data-account-form], [data-account-pin]", panel)) f.hidden = f.dataset.accountForm !== which;
+      openers.forEach(b => b.setAttribute("aria-expanded", String(b.dataset.accountOpen === which)));
+      const first = $(`[data-account-form="${which}"] input`, panel); if (first) first.focus();
+    };
+    openers.forEach(b => b.addEventListener("click", () =>
+      b.getAttribute("aria-expanded") === "true" ? close() : show(b.dataset.accountOpen)));
+    $$("[data-account-close]", panel).forEach(b => b.addEventListener("click", close));
+    panel.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    for (const form of $$("[data-account-form]", panel)) form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const err = $("[data-account-error]", form), btn = $("button[type=submit]", form);
+      err.textContent = ""; btn.disabled = true;
+      const fields = Object.fromEntries(new FormData(form));
+      try {
+        const kind = form.dataset.accountForm;
+        const data = await account.post(`/api/auth/${kind}`, { ...fields, progress: progress.read().t });
+        progress.absorb(data.progress);
+        if (kind === "join") {
+          for (const f of $$("[data-account-form]", panel)) f.hidden = true;
+          const pinBox = $("[data-account-pin]", panel); pinBox.hidden = false;
+          $("[data-pin-user]", pinBox).textContent = data.user;
+          $("[data-pin-value]", pinBox).textContent = `${data.pin.slice(0, 3)} ${data.pin.slice(3)}`;
+          $("[data-pin-done]", pinBox).focus();
+        } else location.reload();
+      } catch (ex) { err.textContent = ex.message; btn.disabled = false; }
+    });
+    const done = $("[data-pin-done]", panel);
+    if (done) done.addEventListener("click", () => location.reload());
+  }
   let topicIndex = null;
   function topics() {
     if (!topicIndex) { try { topicIndex = JSON.parse($("#cm-topics").textContent); } catch (_) { topicIndex = []; } }
@@ -544,6 +620,7 @@
     initExamples();
     initQuiz();
     initProgress();
+    initAccount();
     initSearch();
     initToc();
     const today = $("[data-today]");

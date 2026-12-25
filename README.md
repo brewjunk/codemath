@@ -22,6 +22,8 @@ In debug mode, content edits show up on the next page refresh, and Python edits 
 ```
 app/
   __init__.py          Flask app: pages, search index, quiz API
+  accounts.py          Account store: PIN hashing, lockout, sessions, progress (SQLite)
+  auth.py              Join / Return / Logout / sync routes, admin commands
   content.py           Loads content/ (Markdown + YAML front matter), protects TeX from Markdown
   quiz/                Question generators per topic + answer checking (SymPy for expressions)
   templates/           Jinja templates
@@ -56,7 +58,14 @@ sections:
 The home page draws a path of points, one per section, and each section page draws one point per topic.
 `core.js` fills the points in from `localStorage` (`codemath_progress`). A topic counts as done when each of its
 quick checks has been answered correctly once. Progress is keyed by topic slug, so slugs must be unique
-across the site. There are no accounts, and the footer has a reset link.
+across the site. The footer has a reset link.
+
+Accounts are optional. **Join the class** gives a username and a generated 7-digit PIN. **Return to class** signs in on
+another device, and progress is merged (a union) and synced from then on. The code is in `app/accounts.py` (store
+and cryptography) and `app/auth.py` (routes). It uses only quantum-safe primitives: scrypt and HMAC-SHA256 for PINs,
+random 256-bit tokens stored as SHA-256 for sessions. Hosting, the pepper and Cloudflare's post-quantum TLS are
+covered in [docs/DEPLOY.md](docs/DEPLOY.md). To reset a forgotten PIN locally, run
+`.venv\Scripts\flask --app run accounts reset-pin <username>`.
 
 The recommended path is reading order. Every page stays open, so people revising can jump straight to a topic.
 Decisions behind this are in [DECISIONS.md](DECISIONS.md).

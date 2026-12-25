@@ -9,7 +9,7 @@ from pathlib import Path
 
 from flask import Flask, abort, jsonify, render_template, request
 
-from . import quiz
+from . import auth, quiz
 from .content import Library, render_markdown
 
 STATIC = Path(__file__).parent / "static"
@@ -26,6 +26,7 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     library = Library()
     app.extensions["library"] = library
+    auth.init_app(app)
 
     # Cache-busting: /static/css/main.css?v=<hash of file contents>
     asset_cache: dict[str, str] = {}
