@@ -371,3 +371,247 @@ def trace_det(rng: random.Random) -> Question:
         solution=(f"The eigenvalues sum to the trace ($a + d = {a + d}$) and multiply to the determinant "
                   f"($ad - bc = {a * d - b * c}$). So the {ask} is ${ans}$." ),
     )
+
+
+# ---------------------------------------------------------------------------
+# Span, independence & basis
+# ---------------------------------------------------------------------------
+
+@quiz("span-independence")
+def independent_2d(rng: random.Random) -> Question:
+    u = (rng.randint(-4, 4), rng.randint(-4, 4))
+    if u == (0, 0):
+        u = (1, 2)
+    if rng.random() < 0.5:
+        k = rng.choice([-3, -2, 2, 3])
+        v = (k * u[0], k * u[1])
+    else:
+        while True:
+            v = (rng.randint(-4, 4), rng.randint(-4, 4))
+            if u[0] * v[1] - u[1] * v[0] != 0:
+                break
+    d = u[0] * v[1] - u[1] * v[0]
+    return Question(
+        prompt=f"Are $\\mathbf u = {_vec(*u)}$ and $\\mathbf v = {_vec(*v)}$ linearly independent?",
+        kind="choice", answer=0 if d else 1,
+        choices=["Yes: independent, so they span ℝ²", "No: dependent (one is a multiple of the other)"],
+        solution=(f"$\\det[\\mathbf u\\ \\mathbf v] = ({u[0]})({v[1]}) - ({u[1]})({v[0]}) = {d}$. "
+                  + ("It's non-zero, so they're independent and form a basis of $\\mathbb R^2$." if d
+                     else "It's zero, so they're dependent: they lie on one line through the origin.")),
+    )
+
+
+@quiz("span-independence")
+def coordinates_in_basis(rng: random.Random) -> Question:
+    while True:
+        u = (rng.randint(-3, 3), rng.randint(-3, 3))
+        v = (rng.randint(-3, 3), rng.randint(-3, 3))
+        if u[0] * v[1] - u[1] * v[0] != 0:
+            break
+    a, b = rng.randint(-3, 3), rng.randint(-3, 3)
+    w = (a * u[0] + b * v[0], a * u[1] + b * v[1])
+    return Question(
+        prompt=f"Write $\\mathbf w = {_vec(*w)}$ as $a\\mathbf u + b\\mathbf v$, where $\\mathbf u = {_vec(*u)}$ and $\\mathbf v = {_vec(*v)}$. Enter $(a, b)$.",
+        kind="vector", answer=(a, b), placeholder="a, b",
+        solution=(f"Solve ${u[0]}a + {v[0]}b = {w[0]}$ and ${u[1]}a + {v[1]}b = {w[1]}$ "
+                  f"(for example by Cramer's rule, with $\\det = {u[0] * v[1] - u[1] * v[0]}$). This gives $a = {a}$, $b = {b}$."),
+    )
+
+
+@quiz("span-independence")
+def dimension_of_span(rng: random.Random) -> Question:
+    # three vectors in R^3 with chosen rank
+    r = rng.choice([1, 2, 2, 3])
+    while True:
+        base = [[rng.randint(-2, 2) for _ in range(3)] for _ in range(3)]
+        if r == 3 and _det3(base) != 0:
+            vs = base
+            break
+        if r == 2:
+            p, q = base[0], base[1]
+            if any(p[i] * q[j] - p[j] * q[i] for i in range(3) for j in range(3)):
+                s, t = rng.choice([-1, 1, 2]), rng.choice([-1, 1, 2])
+                vs = [p, q, [s * p[i] + t * q[i] for i in range(3)]]
+                rng.shuffle(vs)
+                break
+        if r == 1 and any(base[0]):
+            p = base[0]
+            vs = [p, [2 * x for x in p], [-x for x in p]]
+            break
+    names = ["a single line", "a plane", "all of ℝ³"]
+    return Question(
+        prompt=f"What is the dimension of $\\text{{span}}\\left\\{{{_vec(*vs[0])}, {_vec(*vs[1])}, {_vec(*vs[2])}\\right\\}}$?",
+        kind="number", answer=r, placeholder="dimension",
+        solution=(f"Put the vectors as the rows of a matrix and row-reduce: there are {r} non-zero rows, so the rank is {r}. "
+                  f"The span is {names[r - 1]}." + (f" Its determinant is ${_det3(vs)}$." if r == 3 else " The determinant is $0$, so the vectors are dependent.")),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Rank, null space & inverses
+# ---------------------------------------------------------------------------
+
+@quiz("rank-inverses")
+def inverse_2x2(rng: random.Random) -> Question:
+    while True:
+        a, b, c, d = _entries(rng, -4, 5)
+        det = a * d - b * c
+        if det in (1, -1, 2, -2) and d % det == 0 and b % det == 0 and c % det == 0 and a % det == 0:
+            break
+    inv = (d // det, -b // det, -c // det, a // det)
+    return Question(
+        prompt=f"Find $A^{{-1}}$ for $A = {_mat(a, b, c, d)}$. Enter its entries row by row: $(p, q, r, s)$ for $\\begin{{pmatrix}} p & q \\\\ r & s \\end{{pmatrix}}$.",
+        kind="vector", answer=inv, placeholder="p, q, r, s",
+        solution=(f"$A^{{-1}} = \\frac{{1}}{{ad - bc}}{_mat('d', '-b', '-c', 'a')}$ with $\\det A = {det}$, so "
+                  f"$A^{{-1}} = {_mat(*inv)}$. Check: $AA^{{-1}} = I$."),
+    )
+
+
+@quiz("rank-inverses")
+def rank_nullity(rng: random.Random) -> Question:
+    n = rng.randint(3, 7)
+    m = rng.randint(2, 6)
+    r = rng.randint(1, min(m, n))
+    ask = rng.choice(["nullity", "rank"])
+    return Question(
+        prompt=(f"A ${m} \\times {n}$ matrix has " + (f"rank ${r}$. What is the dimension of its null space?" if ask == "nullity"
+                                                     else f"a null space of dimension ${n - r}$. What is its rank?")),
+        kind="number", answer=n - r if ask == "nullity" else r, placeholder=ask,
+        solution=(f"Rank–nullity: $\\text{{rank}} + \\text{{nullity}} = $ the number of **columns** $= {n}$. "
+                  f"So the {ask} is ${n} - {r if ask == 'nullity' else n - r} = {n - r if ask == 'nullity' else r}$."),
+    )
+
+
+@quiz("rank-inverses")
+def null_space_vector(rng: random.Random) -> Question:
+    # RREF [[1, 0, p], [0, 1, q]]: null space spanned by (-p, -q, 1)
+    p, q = rng.randint(-4, 4), rng.randint(-4, 4)
+    # disguise as a non-reduced matrix: R1 + k R2 etc.
+    k, s = rng.choice([1, 2, -1]), rng.choice([2, 3, -2])
+    rows = [[1, k, p + k * q], [0, s, s * q]]
+    return Question(
+        prompt=(f"Find the vector $(x, y, 1)$ that spans the null space of $\\begin{{pmatrix}} {rows[0][0]} & {rows[0][1]} & {rows[0][2]} \\\\ "
+                f"{rows[1][0]} & {rows[1][1]} & {rows[1][2]} \\end{{pmatrix}}$."),
+        kind="vector", answer=(-p, -q, 1), placeholder="x, y, 1",
+        solution=(f"Row-reduce: $R_2 \\div {s}$ gives $(0, 1, {q})$, then $R_1 - ({k})R_2$ gives $(1, 0, {p})$. "
+                  f"So $x = {-p}z$ and $y = {-q}z$. With the free variable $z = 1$, the null space is spanned by $({-p}, {-q}, 1)$."),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Orthogonality & least squares
+# ---------------------------------------------------------------------------
+
+@quiz("orthogonality")
+def projection(rng: random.Random) -> Question:
+    from fractions import Fraction
+    a = (rng.randint(-3, 3) or 1, rng.randint(-3, 3))
+    b = (rng.randint(-4, 4), rng.randint(-4, 4))
+    t = Fraction(a[0] * b[0] + a[1] * b[1], a[0] ** 2 + a[1] ** 2)
+    p = (t * a[0], t * a[1])
+    fr = lambda q: str(q.numerator) if q.denominator == 1 else f"\\tfrac{{{q.numerator}}}{{{q.denominator}}}"
+    return Question(
+        prompt=f"Project $\\mathbf b = {_vec(*b)}$ onto $\\mathbf a = {_vec(*a)}$. Enter $\\text{{proj}}_{{\\mathbf a}}\\mathbf b$ (fractions are fine).",
+        kind="vector", answer=p, placeholder="x, y",
+        solution=(f"$\\text{{proj}}_{{\\mathbf a}}\\mathbf b = \\frac{{\\mathbf a\\cdot\\mathbf b}}{{\\mathbf a\\cdot\\mathbf a}}\\mathbf a = "
+                  f"\\frac{{{a[0] * b[0] + a[1] * b[1]}}}{{{a[0] ** 2 + a[1] ** 2}}}{_vec(*a)} = ({fr(p[0])}, {fr(p[1])})$."),
+    )
+
+
+@quiz("orthogonality")
+def least_squares_line(rng: random.Random) -> Question:
+    from fractions import Fraction
+    xs = [-1, 0, 1] if rng.random() < 0.5 else [0, 1, 2]
+    ys = [rng.randint(-3, 5) for _ in xs]
+    n, sx, sy = 3, sum(xs), sum(ys)
+    sxx, sxy = sum(x * x for x in xs), sum(x * y for x, y in zip(xs, ys))
+    d = n * sxx - sx * sx
+    m, c = Fraction(n * sxy - sx * sy, d), Fraction(sy * sxx - sx * sxy, d)
+    pts = ", ".join(f"({x}, {y})" for x, y in zip(xs, ys))
+    fr = lambda q: str(q.numerator) if q.denominator == 1 else f"\\tfrac{{{q.numerator}}}{{{q.denominator}}}"
+    return Question(
+        prompt=f"Find the least-squares line $y = mx + c$ through the points ${pts}$. Enter $(m, c)$.",
+        kind="vector", answer=(m, c), placeholder="m, c",
+        solution=(f"Normal equations $A^{{\\mathsf T}}A\\,(m, c) = A^{{\\mathsf T}}\\mathbf y$: "
+                  f"$\\begin{{pmatrix}} {sxx} & {sx} \\\\ {sx} & {n} \\end{{pmatrix}}\\begin{{pmatrix}} m \\\\ c \\end{{pmatrix}} = \\begin{{pmatrix}} {sxy} \\\\ {sy} \\end{{pmatrix}}$, "
+                  f"which gives $m = {fr(m)}$ and $c = {fr(c)}$."),
+    )
+
+
+@quiz("orthogonality")
+def orthogonal_check(rng: random.Random) -> Question:
+    nonzero = lambda: next(v for v in iter(lambda: [rng.randint(-3, 3) for _ in range(3)], None) if any(v))
+    u = nonzero()
+    if rng.random() < 0.5:
+        # v = u × w for a random w is always orthogonal to u
+        while True:
+            w = nonzero()
+            v = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]
+            if any(v) and max(map(abs, v)) <= 9:
+                break
+    else:
+        v = nonzero()
+    d = sum(x * y for x, y in zip(u, v))
+    return Question(
+        prompt=f"Are $\\mathbf u = {_vec(*u)}$ and $\\mathbf v = {_vec(*v)}$ orthogonal?",
+        kind="choice", answer=0 if d == 0 else 1, choices=["Yes", "No"],
+        solution=f"$\\mathbf u\\cdot\\mathbf v = {' + '.join(f'({x})({y})' for x, y in zip(u, v))} = {d}$. " + ("It's zero, so they're orthogonal." if d == 0 else "It's not zero, so they're not orthogonal."),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Diagonalisation & Markov chains
+# ---------------------------------------------------------------------------
+
+@quiz("diagonalisation")
+def stationary_2state(rng: random.Random) -> Question:
+    from fractions import Fraction
+    p = Fraction(rng.randint(1, 9), 10)   # P(A -> B)
+    q = Fraction(rng.randint(1, 9), 10)   # P(B -> A)
+    pi_a = q / (p + q)
+    fr = lambda x: str(x.numerator) if x.denominator == 1 else f"\\tfrac{{{x.numerator}}}{{{x.denominator}}}"
+    return Question(
+        prompt=(f"A two-state Markov chain moves A → B with probability ${fr(p)}$ and B → A with probability ${fr(q)}$. "
+                "In the long run, what fraction of the time is it in state A?"),
+        kind="number", answer=pi_a, placeholder="probability",
+        solution=(f"At steady state, the flow out of A equals the flow into A: $\\pi_A\\cdot{fr(p)} = \\pi_B\\cdot{fr(q)}$, with $\\pi_A + \\pi_B = 1$. "
+                  f"So $\\pi_A = \\frac{{q}}{{p + q}} = {fr(pi_a)}$."),
+    )
+
+
+@quiz("diagonalisation")
+def matrix_power(rng: random.Random) -> Question:
+    (a, b, c, d), (l1, l2) = _int_eigen_matrix(rng)
+    k = rng.randint(3, 6)
+    # trace of A^k = l1^k + l2^k
+    return Question(
+        prompt=f"$A = {_mat(a, b, c, d)}$ has eigenvalues ${l1}$ and ${l2}$. What is the trace of $A^{{{k}}}$?",
+        kind="number", answer=l1 ** k + l2 ** k, placeholder="trace",
+        solution=(f"Diagonalise: $A = PDP^{{-1}}$, so $A^{{{k}}} = PD^{{{k}}}P^{{-1}}$ has eigenvalues $({l1})^{{{k}}}$ and $({l2})^{{{k}}}$. "
+                  f"The trace is the sum of the eigenvalues: ${l1 ** k} + {l2 ** k} = {l1 ** k + l2 ** k}$."),
+    )
+
+
+@quiz("diagonalisation")
+def diagonalisable(rng: random.Random) -> Question:
+    case = rng.choice(["distinct", "repeated-defective", "repeated-ok", "symmetric"])
+    if case == "distinct":
+        (a, b, c, d), _ = _int_eigen_matrix(rng)
+        ans, why = 0, "it has two distinct eigenvalues, so there are two independent eigenvectors"
+    elif case == "repeated-defective":
+        l = rng.randint(-3, 4)
+        a, b, c, d = l, rng.choice([1, 2, -1, 3]), 0, l
+        ans, why = 1, f"the only eigenvalue is ${l}$ (repeated), but $A - {l}I$ has rank 1, so there's only one independent eigenvector"
+    elif case == "repeated-ok":
+        l = rng.randint(-3, 4)
+        a, b, c, d = l, 0, 0, l
+        ans, why = 0, "it is already diagonal ($A = λI$)"
+    else:
+        a, d, b = rng.randint(-3, 3), rng.randint(-3, 3), rng.choice([1, 2, -1, -2])
+        c = b
+        ans, why = 0, "it is symmetric, and every real symmetric matrix is diagonalisable (the spectral theorem)"
+    return Question(
+        prompt=f"Is $A = {_mat(a, b, c, d)}$ diagonalisable?",
+        kind="choice", answer=ans, choices=["Yes", "No"],
+        solution=f"{'Yes' if ans == 0 else 'No'}: {why}.",
+    )

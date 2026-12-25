@@ -71,6 +71,24 @@ What's left over, $\mathbf u - \operatorname{proj}_{\mathbf v}\mathbf u$, is per
 4. Check: $(2, -1)\cdot(1, 2) = 0$. ✓ It is perpendicular.
 </div>
 
+## The cross product (3D only)
+
+For $\mathbf u, \mathbf v \in \mathbb R^3$, the **cross product** is a *vector* perpendicular to both:
+
+$$\mathbf u\times\mathbf v = \begin{vmatrix}\mathbf i & \mathbf j & \mathbf k\\ u_1 & u_2 & u_3\\ v_1 & v_2 & v_3\end{vmatrix} = (u_2v_3 - u_3v_2,\;\; u_3v_1 - u_1v_3,\;\; u_1v_2 - u_2v_1).$$
+
+- Its **length** is $\lVert\mathbf u\rVert\lVert\mathbf v\rVert\sin\theta$, the area of the parallelogram spanned by $\mathbf u$ and $\mathbf v$.
+- Its **direction** follows the right-hand rule, so $\mathbf v\times\mathbf u = -(\mathbf u\times\mathbf v)$.
+- $\mathbf u\times\mathbf v = \mathbf 0$ exactly when the vectors are parallel.
+
+<div class="example" markdown="1">
+#### A normal to a plane
+
+1. Find a vector perpendicular to $\mathbf u = (1, 0, 2)$ and $\mathbf v = (0, 1, 3)$.
+2. $\mathbf u\times\mathbf v = (0\cdot3 - 2\cdot1,\; 2\cdot0 - 1\cdot3,\; 1\cdot1 - 0\cdot0) = (-2, -3, 1)$.
+3. Check: $(-2, -3, 1)\cdot(1, 0, 2) = 0$ and $(-2, -3, 1)\cdot(0, 1, 3) = 0$. ✓
+</div>
+
 !!! warning "Common trap"
     The dot product of two vectors is a **number**, not a vector. Writing $\mathbf u\cdot\mathbf v = (u_1v_1, u_2v_2)$ is the most common slip.
 

@@ -522,3 +522,8 @@ button.bit { cursor: pointer; }
 .formula-sheet .prose h2 { display: flex; align-items: baseline; gap: 1rem; }
 .formula-sheet .prose h2 + p { margin: -.6rem 0 .6rem; font-size: .85rem; font-style: italic; }
 .formula-sheet .prose td { padding-top: .45rem; padding-bottom: .45rem; }
+
+/* ---------- Rank: matrix editor ---------- */
+.rank-input { display: grid; gap: .3rem; margin-top: .6rem; }
+.rank-input input { width: 100%; text-align: center; font: 500 .95rem var(--mono); padding: .35rem 0; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+.rank-input input:focus { outline: 2px solid var(--ink); outline-offset: -1px; }

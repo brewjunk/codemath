@@ -63,6 +63,18 @@ After elimination:
 4. Every solution is $(x, y) = (4, 0) + t(-2, 1)$: a whole line of them.
 </div>
 
+## Cramer's rule
+
+For a square system with $\det A \ne 0$, there is a formula for each unknown:
+
+$$x_i = \frac{\det A_i}{\det A},$$
+
+where $A_i$ is $A$ with column $i$ replaced by $\mathbf b$. For $ax + by = e$, $cx + dy = f$:
+
+$$x = \frac{ed - bf}{ad - bc},\qquad y = \frac{af - ec}{ad - bc}.$$
+
+It's elegant and handy for $2 \times 2$ systems by hand, but far slower than elimination for large ones.
+
 !!! warning "Common trap"
     A row of zeros $[\,0\;0\;0 \mid 0\,]$ is harmless: it says $0 = 0$. It's $[\,0\;0\;0 \mid 5\,]$ that means no solution.
 
