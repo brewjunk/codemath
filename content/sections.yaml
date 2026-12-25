@@ -122,4 +122,4 @@ sections:
     blurb: Groups, rings and fields, the abstract structures under cryptography and coding.
     topics:
       - {slug: groups, title: "Groups", summary: "Axioms, Cayley tables, symmetry, subgroups and Lagrange's theorem."}
-      - {slug: rings-fields, title: "Rings & finite fields", summary: "Rings, fields, Z_p, polynomial arithmetic and GF(2^n)."}
+      - {slug: rings-fields, title: "Rings & finite fields", summary: "Rings, fields, integers mod p, polynomial arithmetic and GF(2ⁿ)."}

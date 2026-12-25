@@ -109,11 +109,13 @@ def render_markdown(source: str) -> tuple[str, list[dict]]:
     # Headings containing maths: drop the placeholder from generated ids…
     out = re.sub(r'id="([^"]*)"', lambda m: 'id="%s"' % _clean_id(m.group(1)), out)
     out = _TOKEN_RE.sub(restore, out)
-    # …and show the raw TeX (minus backslashes) in the table of contents.
+    # …and give the table of contents a plain name and a version with rendered maths.
     toc = [{
         "id": _clean_id(t["id"]),
         # toc names arrive HTML-escaped; unescape so Jinja escapes exactly once
         "name": html.unescape(_TOKEN_RE.sub(lambda m: maths[int(m.group(1))][0].replace("\\", ""), t["name"])),
+        # t["name"] is already escaped; maths become spans that KaTeX renders client-side
+        "html": _TOKEN_RE.sub(lambda m: '<span class="math">%s</span>' % html.escape(maths[int(m.group(1))][0]), t["name"]),
     } for t in md.toc_tokens]
     return out, toc
 

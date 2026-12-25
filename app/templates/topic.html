@@ -10,7 +10,7 @@
     <p class="sidebar-title">On this page</p>
     <ul class="toc">
       {% if topic.visualiser %}<li><a href="#explore">Explore</a></li>{% endif %}
-      {% for h in topic.toc %}<li><a href="#{{ h.id }}">{{ h.name }}</a></li>{% endfor %}
+      {% for h in topic.toc %}<li><a href="#{{ h.id }}">{{ h.html|safe }}</a></li>{% endfor %}
       {% if quiz_count %}<li><a href="#check">Quick check</a></li>{% endif %}
     </ul>
     {% endif %}

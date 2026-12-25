@@ -8,7 +8,7 @@
     {% with sec = section, on_formulas = true %}{% include "_sidebar_topics.html" %}{% endwith %}
     {% if section.formulas_toc %}
     <p class="sidebar-title">On this page</p>
-    <ul class="toc">{% for h in section.formulas_toc %}<li><a href="#{{ h.id }}">{{ h.name }}</a></li>{% endfor %}</ul>
+    <ul class="toc">{% for h in section.formulas_toc %}<li><a href="#{{ h.id }}">{{ h.html|safe }}</a></li>{% endfor %}</ul>
     {% endif %}
   </aside>
   <article class="topic formula-sheet">

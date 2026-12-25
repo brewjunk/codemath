@@ -1,0 +1,31 @@
+## Groups
+
+[Lesson →](/algebra/groups)
+
+| | |
+|---|---|
+| Group axioms | closure, associativity, identity $e$, inverses $a^{-1}$ |
+| Abelian | $ab = ba$ for all $a, b$ |
+| Inverse of a product | $(ab)^{-1} = b^{-1}a^{-1}$ |
+| Order of an element | smallest $k \ge 1$ with $g^k = e$; $\;\lvert\langle g\rangle\rvert = \operatorname{ord}(g)$ |
+| Order in $\mathbb Z_n$ | $\operatorname{ord}(a) = n/\gcd(a, n)$; generators: $\varphi(n)$ of them |
+| Lagrange | $H \le G \Rightarrow \lvert H\rvert$ divides $\lvert G\rvert$; $\;\lvert G\rvert = [G:H]\,\lvert H\rvert$ |
+| Corollaries | $g^{\lvert G\rvert} = e$; prime order $\Rightarrow$ cyclic; Fermat and Euler |
+| Dihedral $D_n$ | order $2n$; $r^n = s^2 = e$, $\;srs = r^{-1}$ |
+| Symmetric group $S_n$ | all permutations; order $n!$ |
+
+## Rings & finite fields
+
+[Lesson →](/algebra/rings-fields)
+
+| | |
+|---|---|
+| Ring | abelian group under $+$, associative $\times$ with $1$, distributive |
+| Field | commutative ring where every nonzero element has an inverse |
+| $\mathbb Z_n$ | a field $\iff$ $n$ prime; otherwise $\gcd(a, n) > 1$ means $a$ is a zero divisor |
+| Units of $\mathbb Z_n$ | $\lvert\mathbb Z_n^*\rvert = \varphi(n)$ |
+| Finite fields | $\lvert F\rvert = p^n$; $\;\mathrm{GF}(p^n) = \mathbb Z_p[x]/(\text{irreducible of degree } n)$ |
+| $\mathrm{GF}(8)$ | $\mathbb Z_2[x]/(x^3 + x + 1)$, using $x^3 = x + 1$ |
+| AES field | $\mathrm{GF}(2^8)$ with $m(x) = x^8 + x^4 + x^3 + x + 1$ (`0x11b`) |
+| Characteristic 2 | $a + a = 0$, addition $=$ XOR, $(a + b)^2 = a^2 + b^2$ |
+| xtime | $x\cdot b$: shift left; if bit 8 is set, XOR `0x11b` |
