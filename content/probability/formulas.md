@@ -47,3 +47,55 @@
 | Normal $\mathcal N(\mu, \sigma^2)$ | $z = (x - \mu)/\sigma$; 68–95–99.7 within $1, 2, 3\sigma$ |
 | Central limit theorem | $\bar X_n \approx \mathcal N(\mu, \sigma^2/n)$ |
 | Standard error | $\sigma/\sqrt n$ |
+
+## Continuous random variables
+
+[Lesson →](/probability/continuous-random-variables)
+
+| | |
+|---|---|
+| Density | $P(a \le X \le b) = \int_a^b f$; $\;\int_{-\infty}^{\infty} f = 1$ |
+| CDF | $F(x) = \int_{-\infty}^x f$; $F' = f$ where $f$ is continuous |
+| Moments | $E[X] = \int x f(x)\,dx$; $\operatorname{Var}X = E[X^2] - E[X]^2$ |
+| Uniform$(a, b)$ | mean $\frac{a+b}{2}$, variance $\frac{(b-a)^2}{12}$ |
+| Exponential$(\lambda)$ | $P(X > t) = e^{-\lambda t}$; mean $\frac1\lambda$; memoryless |
+| Normal | $P(X \le x) = \Phi\left(\frac{x-\mu}{\sigma}\right)$ |
+
+## Joint distributions & covariance
+
+[Lesson →](/probability/joint-distributions)
+
+| | |
+|---|---|
+| Marginal | $P(X = x) = \sum_y P(X = x, Y = y)$ |
+| Conditional | $P(Y = y \mid X = x) = \frac{P(X = x, Y = y)}{P(X = x)}$ |
+| Independent | $P(X = x, Y = y) = P(X = x)P(Y = y)$ for all $x, y$ |
+| Covariance | $\operatorname{Cov}(X, Y) = E[XY] - E[X]E[Y]$ |
+| Correlation | $\rho = \frac{\operatorname{Cov}(X, Y)}{\sigma_X\sigma_Y} \in [-1, 1]$ |
+| Sum | $\operatorname{Var}(X + Y) = \operatorname{Var}X + \operatorname{Var}Y + 2\operatorname{Cov}(X, Y)$ |
+
+## Inequalities & the law of large numbers
+
+[Lesson →](/probability/limit-theorems)
+
+| | |
+|---|---|
+| Markov ($X \ge 0$) | $P(X \ge a) \le \frac{E[X]}{a}$ |
+| Chebyshev | $P(\lvert X - \mu\rvert \ge k\sigma) \le \frac{1}{k^2}$ |
+| Mean of $n$ | $\operatorname{Var}\bar X = \sigma^2/n$ |
+| Weak law | $P(\lvert\bar X_n - \mu\rvert \ge \varepsilon) \le \frac{\sigma^2}{n\varepsilon^2} \to 0$ |
+| Hoeffding ($X_i \in [0, 1]$) | $P(\lvert\bar X_n - \mu\rvert \ge \varepsilon) \le 2e^{-2n\varepsilon^2}$ |
+
+## Probability in algorithms
+
+[Lesson →](/probability/randomised-algorithms)
+
+| | |
+|---|---|
+| Indicator trick | $E[\text{count}] = \sum P(\text{event}_i)$ |
+| Balls into bins | load factor $\alpha = n/m$; expected empty bins $m(1 - \frac1m)^n$ |
+| Expected collisions | $\binom n2\frac1m$ |
+| Birthday bound | $P(\text{no collision}) \approx e^{-n^2/2m}$; 50% at $n \approx 1.18\sqrt m$ |
+| Coupon collector | $E = mH_m \approx m\ln m$ |
+| Randomised quicksort | $P(i, j \text{ compared}) = \frac{2}{j - i + 1}$; $E \approx 2n\ln n$ |
+| Amplification | error $\delta$ per run $\Rightarrow \delta^t$ after $t$ independent runs (one-sided) |

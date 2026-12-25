@@ -101,6 +101,20 @@
 | $K_n$ | $\binom n2$ edges |
 | BFS / DFS | $O(V + E)$; BFS finds fewest-edge paths |
 
+## Directed graphs & representations
+
+[Lesson →](/discrete/directed-graphs)
+
+| | |
+|---|---|
+| Handshake (directed) | $\sum_v \deg^+(v) = \sum_v \deg^-(v) = \lvert E\rvert$ |
+| Adjacency matrix | $V^2$ entries; edge test $O(1)$ |
+| Adjacency list | $O(V + E)$ space; neighbours in $O(\deg v)$ |
+| Walks | $(A^k)_{ij}$ = number of walks of length $k$ from $i$ to $j$ |
+| DAG | no directed cycle $\iff$ has a topological order |
+| Kahn's algorithm | repeatedly remove an in-degree-$0$ vertex; $O(V + E)$ |
+| SCCs | mutual reachability classes; condensation is a DAG |
+
 ## Shortest paths & spanning trees
 
 [Lesson →](/discrete/graph-algorithms)

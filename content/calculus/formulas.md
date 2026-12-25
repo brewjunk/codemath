@@ -61,6 +61,20 @@
 | Trig powers | $\sin^2x = \frac{1-\cos2x}2,\quad \cos^2x = \frac{1+\cos2x}2$ |
 | Inverse trig integrals | $\int\frac{dx}{a^2+x^2} = \frac1a\arctan\frac xa,\quad \int\frac{dx}{\sqrt{a^2-x^2}} = \arcsin\frac xa$ |
 
+## Improper integrals
+
+[Lesson →](/calculus/improper-integrals)
+
+| | |
+|---|---|
+| Infinite interval | $\int_a^\infty f = \lim_{b\to\infty}\int_a^b f$ |
+| Unbounded at $a$ | $\int_a^b f = \lim_{t\to a^+}\int_t^b f$ |
+| $p$-integral at $\infty$ | $\int_1^\infty x^{-p}\,dx = \frac{1}{p-1}$ if $p > 1$; diverges if $p \le 1$ |
+| $p$-integral at $0$ | $\int_0^1 x^{-p}\,dx = \frac{1}{1-p}$ if $p < 1$; diverges if $p \ge 1$ |
+| Exponential tail | $\int_a^\infty e^{-cx}\,dx = \frac{e^{-ca}}{c}$ |
+| Comparison | $0 \le f \le g$: $\int g$ converges $\Rightarrow \int f$ converges |
+| Gaussian | $\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt\pi$ |
+
 ## Sequences & series
 
 [Lesson →](/calculus/series)
