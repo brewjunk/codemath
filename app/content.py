@@ -87,14 +87,19 @@ def render_markdown(source: str) -> tuple[str, list[dict]]:
     # A display formula alone in a paragraph should not be wrapped in <p>.
     out = re.sub(r"<p>\s*(KTXPH\d+XHPK)\s*</p>", r"\1", out)
     # Headings containing maths: drop the placeholder from generated ids…
-    out = re.sub(r'id="([^"]*?)-?ktxph\d+xhpk', r'id="\1', out)
+    out = re.sub(r'id="([^"]*)"', lambda m: 'id="%s"' % _clean_id(m.group(1)), out)
     out = _TOKEN_RE.sub(restore, out)
     # …and show the raw TeX (minus backslashes) in the table of contents.
     toc = [{
-        "id": re.sub(r"-?ktxph\d+xhpk", "", t["id"]),
+        "id": _clean_id(t["id"]),
         "name": _TOKEN_RE.sub(lambda m: maths[int(m.group(1))][0].replace("\\", ""), t["name"]),
     } for t in md.toc_tokens]
     return out, toc
+
+
+def _clean_id(anchor: str) -> str:
+    """Drop maths placeholders from a heading's generated anchor id."""
+    return re.sub(r"-+", "-", re.sub(r"ktxph\d+xhpk", "", anchor)).strip("-") or "section"
 
 
 def _plain(source: str) -> str:

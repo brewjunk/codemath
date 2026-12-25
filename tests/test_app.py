@@ -70,7 +70,9 @@ def test_generators_accept_their_own_answers(slug):
         for seed in range(25):
             q = quiz.generate(slug, i, seed)
             render_markdown(q.prompt); render_markdown(q.solution)
-            if q.kind == "vector":
+            if q.accept:
+                reply = q.accept
+            elif q.kind == "vector":
                 reply = "(" + ", ".join(str(v) for v in q.answer) + ")"
             else:
                 reply = str(q.answer)
@@ -129,5 +131,6 @@ def test_headings_with_math_have_clean_ids_and_toc(library):
 def test_neighbours_survive_concurrent_reload(library):
     stale = library.topic("linear-algebra", "matrix-transformations")
     library.load()  # another request rebuilt the library meanwhile
-    prev, nxt = library.neighbours(stale)
-    assert prev.slug == "derivatives" and nxt.slug == "rsa"
+    fresh = library.topic("linear-algebra", "matrix-transformations")
+    assert stale is not fresh
+    assert [t.slug for t in library.neighbours(stale)] == [t.slug for t in library.neighbours(fresh)]

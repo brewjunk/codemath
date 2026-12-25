@@ -17,11 +17,12 @@ from .answers import check_answer
 @dataclass
 class Question:
     prompt: str                 # Markdown + TeX
-    kind: str                   # "number" | "vector" | "expr" | "choice"
+    kind: str                   # "number" | "vector" | "expr" | "antideriv" | "choice"
     answer: object              # canonical answer (number, tuple, sympy-parsable str, choice index)
     solution: str               # Markdown + TeX worked solution
     choices: list[str] = field(default_factory=list)
     placeholder: str = ""
+    accept: str = ""            # a known-correct response, when it differs from str(answer)
 
 
 Generator = Callable[[random.Random], Question]

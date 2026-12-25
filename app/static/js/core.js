@@ -306,6 +306,101 @@
     return (Object.is(r, -0) ? 0 : r).toString().replace("-", "−");
   };
 
+  /**
+   * A 2D graph frame over [x0,x1]×[y0,y1] inside a w×h canvas.
+   * Returns coordinate maps and drawing helpers that use the live palette.
+   */
+  function plot(ctx, w, hgt, { xr, yr, pad = 0 }) {
+    const C = colors();
+    const [x0, x1] = xr, [y0, y1] = yr;
+    const sx = x => pad + (x - x0) / (x1 - x0) * (w - 2 * pad);
+    const sy = y => hgt - pad - (y - y0) / (y1 - y0) * (hgt - 2 * pad);
+    const wx = px => x0 + (px - pad) / (w - 2 * pad) * (x1 - x0);
+    const wy = py => y0 + (hgt - pad - py) / (hgt - 2 * pad) * (y1 - y0);
+    const niceStep = span => { const raw = span / 8, p = 10 ** Math.floor(Math.log10(raw)), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
+    const P = {
+      sx, sy, wx, wy, C,
+      grid({ labels = true } = {}) {
+        const xs = niceStep(x1 - x0), ys = niceStep(y1 - y0);
+        ctx.lineWidth = 1; ctx.strokeStyle = C.grid; ctx.beginPath();
+        for (let x = Math.ceil(x0 / xs) * xs; x <= x1; x += xs) { ctx.moveTo(sx(x), 0); ctx.lineTo(sx(x), hgt); }
+        for (let y = Math.ceil(y0 / ys) * ys; y <= y1; y += ys) { ctx.moveTo(0, sy(y)); ctx.lineTo(w, sy(y)); }
+        ctx.stroke();
+        ctx.strokeStyle = C.axis; ctx.lineWidth = 1.2; ctx.beginPath();
+        if (y0 <= 0 && y1 >= 0) { ctx.moveTo(0, sy(0)); ctx.lineTo(w, sy(0)); }
+        if (x0 <= 0 && x1 >= 0) { ctx.moveTo(sx(0), 0); ctx.lineTo(sx(0), hgt); }
+        ctx.stroke();
+        if (!labels) return;
+        ctx.fillStyle = C.ink3; ctx.font = `11px ${C.mono}`;
+        const ax = Math.min(Math.max(sy(0), 12), hgt - 6), ay = Math.min(Math.max(sx(0), 30), w - 4);
+        ctx.textAlign = "center";
+        for (let x = Math.ceil(x0 / xs) * xs; x <= x1; x += xs) if (Math.abs(x) > xs / 2) ctx.fillText(fmt(x, 2), sx(x), ax + 14 > hgt ? ax - 6 : ax + 14);
+        ctx.textAlign = "right";
+        for (let y = Math.ceil(y0 / ys) * ys; y <= y1; y += ys) if (Math.abs(y) > ys / 2) ctx.fillText(fmt(y, 2), ay - 5, sy(y) + 4);
+        ctx.textAlign = "left";
+      },
+      /** Plot y = f(x); breaks the path at non-finite values and vertical jumps. */
+      curve(f, color, width = 2.4, dash = [], from = x0, to = x1) {
+        ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash); ctx.beginPath();
+        let pen = false, prev = null;
+        const a = Math.max(sx(from), 0), b = Math.min(sx(to), w);
+        for (let px = a; px <= b + 0.01; px += 1.25) {
+          const y = f(wx(Math.min(px, b)));
+          if (!isFinite(y) || Math.abs(y) > 1e6 || (prev !== null && Math.abs(sy(y) - sy(prev)) > hgt)) { pen = false; prev = isFinite(y) ? y : null; continue; }
+          pen ? ctx.lineTo(px, sy(y)) : ctx.moveTo(px, sy(y)); pen = true; prev = y;
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+      },
+      line(xa, ya, xb, yb, color, width = 1.5, dash = []) {
+        ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash);
+        ctx.beginPath(); ctx.moveTo(sx(xa), sy(ya)); ctx.lineTo(sx(xb), sy(yb)); ctx.stroke(); ctx.setLineDash([]);
+      },
+      dot(x, y, color, r = 5.5, hollow = false) {
+        ctx.beginPath(); ctx.arc(sx(x), sy(y), r, 0, 7);
+        ctx.fillStyle = hollow ? C.paper : color; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = color; ctx.stroke();
+      },
+      text(str, x, y, color = C.ink, { font = `italic 14px ${C.serif}`, align = "left", dx = 0, dy = 0 } = {}) {
+        ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align;
+        ctx.fillText(str, sx(x) + dx, sy(y) + dy); ctx.textAlign = "left";
+      },
+    };
+    return P;
+  }
+
+  // ---------- Panel widgets shared by visualisers ----------
+  const ui = {
+    toggle(label, checked, onChange) {
+      const input = h("input", { type: "checkbox" });
+      input.checked = checked;
+      input.addEventListener("change", () => onChange(input.checked));
+      return h("label", { class: "toggle" }, input, label);
+    },
+    /** Range slider with a label and a live value readout. Returns {el, input, set(v)}. */
+    slider({ label, min, max, step, value, onInput, format = v => fmt(v, 2) }) {
+      const input = h("input", { type: "range", min, max, step, value, "aria-label": label });
+      const out = h("output");
+      const lab = h("label", {});
+      tex(lab, label);
+      const show = () => { out.textContent = format(+input.value); };
+      input.addEventListener("input", () => { show(); onInput(+input.value); });
+      show();
+      return { el: h("div", { class: "slider" }, lab, input, out), input, set(v) { input.value = v; show(); } };
+    },
+    /** A row of single-select chips. items: [{label, tex?}], returns {el, select(i)}. */
+    chips(items, onPick, selected = 0) {
+      const buttons = items.map((it, i) => {
+        const b = h("button", { class: "chip", type: "button", onclick: () => { select(i); onPick(i, it); } });
+        if (it.tex) tex(b, it.tex); else b.textContent = it.label;
+        return b;
+      });
+      const select = i => buttons.forEach((b, k) => b.classList.toggle("on", k === i));
+      select(selected);
+      return { el: h("div", { class: "chips" }, buttons), select };
+    },
+    section(title, ...kids) { return [h("h3", {}, title), ...kids]; },
+  };
+
   /** Live palette read from CSS custom properties; updated in place when the theme changes. */
   const readColors = () => {
     const cs = getComputedStyle(document.documentElement);
@@ -342,7 +437,7 @@
 
   const registry = {};
   window.CM = {
-    h, $, $$, tex, renderMath, stage, draggable, tween, fmt, colors,
+    h, $, $$, tex, renderMath, stage, draggable, tween, fmt, colors, plot, ui,
     register(name, mount) {
       registry[name] = mount;
       for (const el of $$(`.viz[data-viz="${name}"]`)) {

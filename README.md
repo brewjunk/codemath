@@ -10,6 +10,7 @@ python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 .venv\Scripts\python run.py          # http://127.0.0.1:5000
 .venv\Scripts\python -m pytest -q    # tests
+node tools\vizcheck.mjs              # click through every visualiser in headless Chrome, report JS errors
 ```
 
 Use `127.0.0.1` rather than `localhost` on Windows. `localhost` adds about 200 ms per request while the name resolves.
@@ -74,8 +75,9 @@ def trace_question(rng):
     return Question(prompt=f"...", kind="number", answer=a + d, solution="...")
 ```
 
-Answer kinds: `number` (fractions allowed), `vector` (`(1, -2)`), `choice` (index), and
-`expr` (single-variable in `x`, checked symbolically: `2x(3x^4 - 4)` matches `6x^5 - 8x`).
+Answer kinds: `number` (fractions allowed), `vector` (`(1, -2)`), `choice` (index),
+`expr` (single-variable in `x`, checked symbolically: `2x(3x^4 - 4)` matches `6x^5 - 8x`), and
+`antideriv` (`answer` is the integrand; any antiderivative is accepted, so set `accept` to one for the tests).
 The tests automatically check that every generator accepts its own answer for 25 seeds.
 
 ## Adding a visualiser
@@ -84,8 +86,10 @@ Create `app/static/js/viz/<name>.js`:
 
 ```js
 CM.register("<name>", root => {
-  const { h, stage, draggable, tween, fmt, colors, tex } = CM;
-  // build DOM into root; stage(el, draw) gives a HiDPI canvas that redraws on resize
+  const { h, stage, draggable, tween, fmt, colors, tex, plot, ui } = CM;
+  // stage(el, draw): HiDPI canvas that redraws on resize and theme change
+  // plot(ctx, w, h, {xr, yr}): coordinate maps + grid/curve/line/dot/text helpers
+  // ui.slider / ui.chips / ui.toggle: panel widgets; colors(): live theme palette
 });
 ```
 

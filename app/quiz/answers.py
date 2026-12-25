@@ -8,7 +8,7 @@ from fractions import Fraction
 
 MAX_LEN = 120
 _ALLOWED_CHARS = re.compile(r"^[0-9a-zA-Z+\-*/^().,\s]*$")
-_ALLOWED_WORDS = {"x", "e", "pi", "sin", "cos", "tan", "exp", "ln", "log", "sqrt"}
+_ALLOWED_WORDS = {"x", "e", "pi", "sin", "cos", "tan", "exp", "ln", "log", "sqrt", "arctan", "atan"}
 
 
 def parse_number(text: str) -> float | None:
@@ -50,7 +50,8 @@ def parse_expr_safe(text: str):
 
     x = sp.Symbol("x")
     local = {"x": x, "e": sp.E, "pi": sp.pi, "sin": sp.sin, "cos": sp.cos, "tan": sp.tan,
-             "exp": sp.exp, "ln": sp.log, "log": sp.log, "sqrt": sp.sqrt}
+             "exp": sp.exp, "ln": sp.log, "log": sp.log, "sqrt": sp.sqrt,
+             "arctan": sp.atan, "atan": sp.atan}
     try:
         return parse_expr(text, local_dict=local, global_dict={"__builtins__": {}, **_sympy_globals()},
                           transformations=standard_transformations
@@ -65,12 +66,10 @@ def _sympy_globals() -> dict:
     return {"Integer": sp.Integer, "Float": sp.Float, "Rational": sp.Rational, "Symbol": sp.Symbol}
 
 
-def exprs_equal(user_text: str, answer_text: str) -> bool:
+def _same(user, ans) -> bool:
+    """Symbolic equality with a numerical fallback (both are SymPy expressions in x)."""
     import sympy as sp
 
-    user, ans = parse_expr_safe(user_text), parse_expr_safe(answer_text)
-    if user is None or ans is None:
-        return False
     x = sp.Symbol("x")
     if user.free_symbols - {x}:
         return False
@@ -79,11 +78,10 @@ def exprs_equal(user_text: str, answer_text: str) -> bool:
             return True
     except Exception:
         pass
-    # Numerical fallback at a few random points.
     rng = random.Random(0)
     f_u, f_a = sp.lambdify(x, user, "math"), sp.lambdify(x, ans, "math")
     hits = 0
-    for _ in range(8):
+    for _ in range(10):
         p = rng.uniform(0.3, 2.7)
         try:
             if not _close(complex(f_u(p)).real, complex(f_a(p)).real):
@@ -92,6 +90,25 @@ def exprs_equal(user_text: str, answer_text: str) -> bool:
         except (ValueError, ZeroDivisionError, OverflowError, TypeError):
             continue
     return hits >= 4
+
+
+def exprs_equal(user_text: str, answer_text: str) -> bool:
+    user, ans = parse_expr_safe(user_text), parse_expr_safe(answer_text)
+    return user is not None and ans is not None and _same(user, ans)
+
+
+_PLUS_C = re.compile(r"\+\s*[cC]\s*$")
+
+
+def antiderivative_ok(user_text: str, integrand_text: str) -> bool:
+    """Any antiderivative is right: differentiate the answer and compare with the integrand."""
+    import sympy as sp
+
+    user = parse_expr_safe(_PLUS_C.sub("", user_text.strip()))
+    integrand = parse_expr_safe(integrand_text)
+    if user is None or integrand is None:
+        return False
+    return _same(sp.diff(user, sp.Symbol("x")), integrand)
 
 
 def check_answer(kind: str, answer, response: str) -> bool:
@@ -106,4 +123,6 @@ def check_answer(kind: str, answer, response: str) -> bool:
         return response.strip() == str(answer)
     if kind == "expr":
         return exprs_equal(response, str(answer))
+    if kind == "antideriv":  # answer holds the integrand; any F with F' = integrand is accepted
+        return antiderivative_ok(response, str(answer))
     raise ValueError(f"unknown answer kind {kind!r}")
