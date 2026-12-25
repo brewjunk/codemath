@@ -457,3 +457,18 @@ details > summary { cursor: pointer; }
 .cj-cell.cj-ok { background: color-mix(in srgb, var(--v-green) 18%, var(--paper)); color: var(--ink); }
 .cj-cell.cj-skip { background: color-mix(in srgb, var(--ink) 6%, var(--paper)); color: var(--ink-muted); }
 .cj-cell.cj-bad { background: var(--v-red); color: var(--paper); border-color: var(--v-red); font-weight: 700; }
+
+/* ---------- Relations ---------- */
+.rel-matrix { display: grid; gap: 2px; justify-content: start; }
+.rel-h { font: 600 .8rem var(--mono); color: var(--ink-muted); display: grid; place-items: center; }
+.rel-cell { height: 2rem; font: 500 .85rem var(--mono); border: 1px solid var(--rule-light); background: var(--paper); color: var(--ink-muted); cursor: pointer; }
+.rel-cell.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* ---------- Counting ---------- */
+.cnt-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.cnt-item { font: 500 .85rem var(--mono); padding: .2rem .45rem; border: 1px solid var(--rule-light); letter-spacing: .08em; }
+.pascal { display: grid; gap: 3px; justify-items: center; }
+.pascal-row { display: flex; gap: 3px; }
+.pascal-cell { min-width: 2.3rem; padding: .3rem .2rem; font: 500 .78rem var(--mono); border: 1px solid var(--rule-light); background: var(--paper); color: var(--ink); cursor: pointer; }
+.pascal-cell.sel { background: var(--ink) !important; color: var(--paper); border-color: var(--ink); }
+.pascal-cell.par { outline: 2px solid var(--v-amber); outline-offset: -2px; }
