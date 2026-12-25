@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% set active_section = topic.section.slug %}
+{% block title %}{{ topic.title }} · CodeMath{% endblock %}
+{% block description %}{{ topic.summary }}{% endblock %}
+{% block main %}
+<div class="topic-layout">
+  <aside class="sidebar" aria-label="{{ topic.section.title }} topics">
+    <a class="sidebar-title" href="/{{ topic.section.slug }}">{{ topic.section.title }}</a>
+    <ol>
+      {% for t in topic.section.topics %}
+      <li class="{{ 'current' if t is sameas topic }} {{ 'soon' if not t.ready }}">
+        {% if t.ready %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}<span>{{ t.title }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    {% if topic.toc %}
+    <p class="sidebar-title">On this page</p>
+    <ul class="toc">
+      {% if topic.visualiser %}<li><a href="#explore">Explore</a></li>{% endif %}
+      {% for h in topic.toc %}<li><a href="#{{ h.id }}">{{ h.name }}</a></li>{% endfor %}
+      {% if quiz_count %}<li><a href="#check">Quick check</a></li>{% endif %}
+    </ul>
+    {% endif %}
+  </aside>
+
+  <article class="topic">
+    <nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/{{ topic.section.slug }}">{{ topic.section.title }}</a></nav>
+    <h1>{{ topic.title }}</h1>
+    <p class="lede">{{ topic.summary }}</p>
+
+    {% if topic.visualiser %}
+    <section id="explore" class="viz-shell">
+      <div class="viz" data-viz="{{ topic.visualiser }}"><div class="viz-loading">Loading interactive…</div></div>
+    </section>
+    {% endif %}
+
+    <div class="prose">{{ topic.html | safe }}</div>
+
+    {% if quiz_count %}
+    <section id="check" class="quiz" data-quiz="{{ topic.slug }}" data-count="{{ quiz_count }}">
+      <header>
+        <h2>Quick check</h2>
+        <p class="muted">Fresh numbers every time. Expressions accept forms like <code>3x^2 - sin(2x)</code>; fractions like <code>3/4</code> are fine.</p>
+      </header>
+      <ol class="quiz-list" data-quiz-list></ol>
+    </section>
+    {% endif %}
+
+    <nav class="pager">
+      {% if prev %}<a class="prev" href="{{ prev.url }}" data-prev><small>← Previous</small>{{ prev.title }}</a>{% else %}<span></span>{% endif %}
+      {% if next %}<a class="next" href="{{ next.url }}" data-next><small>Next →</small>{{ next.title }}</a>{% endif %}
+    </nav>
+  </article>
+</div>
+{% endblock %}
+{% block scripts %}
+{% if topic.visualiser %}<script defer src="{{ asset('js/viz/' ~ topic.visualiser ~ '.js') }}"></script>{% endif %}
+{% endblock %}

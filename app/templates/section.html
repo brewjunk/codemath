@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% set active_section = section.slug %}
+{% block title %}{{ section.title }} · CodeMath{% endblock %}
+{% block description %}{{ section.blurb }}{% endblock %}
+{% block main %}
+<div class="wrap narrow section-page">
+  <nav class="crumbs"><a href="/">Home</a><span>/</span>{{ section.title }}</nav>
+  <h1>{{ section.title }}</h1>
+  <p class="lede">{{ section.blurb }}</p>
+  <ol class="topic-rows">
+    {% for t in section.topics %}
+    <li class="{{ 'ready' if t.ready else 'soon' }}">
+      <span class="num">{{ loop.index }}</span>
+      <div>
+        {% if t.ready %}<a href="{{ t.url }}"><h2>{{ t.title }}</h2></a>{% else %}<h2>{{ t.title }} <small>coming soon</small></h2>{% endif %}
+        <p>{{ t.summary }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+{% endblock %}

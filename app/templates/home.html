@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block main %}
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Maths for computer science</p>
+    <h1>See the maths move.</h1>
+    <p class="lede">Every topic starts with something you can drag, tweak and break. Read a short explanation,
+      work through an example, then check yourself with a few quick questions.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="/linear-algebra/matrix-transformations">Try matrix transformations</a>
+      <button class="btn" type="button" data-search-open>Search topics <kbd>/</kbd></button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section-grid">
+  {% for s in sections %}
+  <article class="section-card">
+    <header>
+      <span class="section-icon">{{ s.icon }}</span>
+      <div>
+        <h2><a href="/{{ s.slug }}">{{ s.title }}</a></h2>
+        <p>{{ s.blurb }}</p>
+      </div>
+    </header>
+    <ol class="topic-list">
+      {% for t in s.topics %}
+      <li class="{{ 'ready' if t.ready else 'soon' }}">
+        {% if t.ready %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}<span>{{ t.title }}</span><small>soon</small>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

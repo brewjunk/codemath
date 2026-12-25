@@ -1,0 +1,81 @@
+# The site map. Order here is reading order.
+# A topic goes live as soon as content/<section>/<topic>.md exists.
+
+sections:
+  - slug: foundations
+    short: Foundations
+    title: Foundations
+    icon: "f(x)"
+    blurb: The algebra, functions and trigonometry everything else is built on.
+    topics:
+      - {slug: functions, title: Functions & graphs, summary: Domain, range, composition and inverses, and what a graph really shows.}
+      - {slug: trigonometry, title: Trigonometry, summary: The unit circle, radians, identities and the shape of sine and cosine.}
+      - {slug: exponentials-logs, title: Exponentials & logarithms, summary: Growth, decay and the inverse that turns multiplication into addition.}
+
+  - slug: calculus
+    short: Calculus
+    title: Calculus
+    icon: "∫"
+    blurb: Rates of change and accumulation, from limits to differential equations.
+    topics:
+      - {slug: limits, title: Limits, summary: What a function approaches, and how continuity is defined.}
+      - {slug: derivatives, title: Derivatives, summary: The slope of a curve at a single point, and the rules that make it easy to find.}
+      - {slug: integrals, title: Integrals, summary: Area under a curve as a limit of sums, and the Fundamental Theorem.}
+      - {slug: integration-techniques, title: Integration techniques, summary: Substitution, integration by parts and partial fractions.}
+      - {slug: differential-equations, title: Differential equations, summary: Separable and linear first-order equations, and slope fields.}
+      - {slug: series, title: Sequences & series, summary: Convergence tests, power series and Taylor polynomials.}
+
+  - slug: linear-algebra
+    short: Linear algebra
+    title: Linear algebra
+    icon: "[A]"
+    blurb: Vectors, matrices and the geometry of linear maps.
+    topics:
+      - {slug: vectors, title: Vectors, summary: Addition, scaling, dot products, lengths and angles.}
+      - {slug: matrix-transformations, title: Matrix transformations, summary: A matrix is a function that moves the plane. See where the basis vectors land.}
+      - {slug: linear-systems, title: Systems of equations, summary: Gaussian elimination, row-echelon form and what the solutions look like.}
+      - {slug: determinants, title: Determinants, summary: The factor by which a matrix scales area, and what zero means.}
+      - {slug: eigenvalues, title: Eigenvalues & eigenvectors, summary: The directions a matrix only stretches.}
+
+  - slug: complex-numbers
+    short: Complex
+    title: Complex numbers
+    icon: "i"
+    blurb: Numbers with a second dimension, and why rotation is just multiplication.
+    topics:
+      - {slug: complex-arithmetic, title: Complex arithmetic, summary: Adding, multiplying and dividing in the Argand plane.}
+      - {slug: polar-form, title: Polar form & De Moivre, summary: Modulus, argument, Euler's formula and powers.}
+      - {slug: roots-of-unity, title: Roots of unity, summary: Solving z^n = 1, and the regular polygons that appear.}
+
+  - slug: logic-proof
+    short: Logic
+    title: Logic & proof
+    icon: "⊢"
+    blurb: The language of mathematics, and how to argue that something is true.
+    topics:
+      - {slug: propositional-logic, title: Propositional logic, summary: Connectives, truth tables, equivalence and quantifiers.}
+      - {slug: sets, title: Sets, summary: Set operations, Venn diagrams, power sets and Cartesian products.}
+      - {slug: proof-techniques, title: Proof techniques, summary: Direct proof, contrapositive, contradiction and counterexample.}
+      - {slug: induction, title: Induction, summary: Proving infinitely many statements with one domino argument.}
+
+  - slug: discrete
+    short: Discrete
+    title: Discrete structures
+    icon: "◇"
+    blurb: Relations, counting and graphs, the maths of things you can list.
+    topics:
+      - {slug: relations-functions, title: Relations & functions, summary: Equivalence relations, partial orders, injective and surjective maps.}
+      - {slug: counting, title: Counting, summary: Permutations, combinations, the pigeonhole principle and inclusion-exclusion.}
+      - {slug: graph-theory, title: Graph theory, summary: Paths, trees, connectivity, BFS/DFS, colouring and Euler tours.}
+
+  - slug: number-theory
+    short: Crypto
+    title: Number theory & cryptography
+    icon: "mod"
+    blurb: Primes, modular arithmetic and the mathematics that keeps secrets.
+    topics:
+      - {slug: divisibility-gcd, title: Divisibility & GCD, summary: Primes, the Euclidean algorithm and Bézout's identity.}
+      - {slug: modular-arithmetic, title: Modular arithmetic, summary: Clock arithmetic, inverses, Fermat's little theorem.}
+      - {slug: classical-ciphers, title: Classical ciphers, summary: Caesar, affine and Vigenère ciphers, and how to break them.}
+      - {slug: rsa, title: RSA, summary: Public-key cryptography from two primes and a modular inverse.}
+      - {slug: error-correcting-codes, title: Error-correcting codes, summary: Parity, Hamming distance and the Hamming (7,4) code.}

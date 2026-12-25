@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% set active_section = topic.section.slug %}
+{% block title %}{{ topic.title }} · CodeMath{% endblock %}
+{% block main %}
+<div class="wrap narrow empty-state">
+  <nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/{{ topic.section.slug }}">{{ topic.section.title }}</a></nav>
+  <h1>{{ topic.title }}</h1>
+  <p class="lede">{{ topic.summary }}</p>
+  <p>This topic is being written. Meanwhile, pick another from <a href="/{{ topic.section.slug }}">{{ topic.section.title }}</a>.</p>
+</div>
+{% endblock %}

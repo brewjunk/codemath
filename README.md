@@ -1,0 +1,92 @@
+# CodeMath
+
+Interactive maths for computer science. Every topic page leads with a visualiser, followed by a
+concise explanation, worked examples that reveal step by step, and auto-checked quick questions.
+
+## Run it
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python run.py          # http://127.0.0.1:5000
+.venv\Scripts\python -m pytest -q    # tests
+```
+
+Use `127.0.0.1` rather than `localhost` on Windows. `localhost` adds about 200 ms per request while the name resolves.
+
+In debug mode, content edits show up on the next page refresh, and Python edits restart the server automatically.
+
+## Layout
+
+```
+app/
+  __init__.py          Flask app: pages, search index, quiz API
+  content.py           Loads content/ (Markdown + YAML front matter), protects TeX from Markdown
+  quiz/                Question generators per topic + answer checking (SymPy for expressions)
+  templates/           Jinja templates
+  static/css/main.css  The whole design system
+  static/js/core.js    KaTeX rendering, worked examples, quick checks, search, keyboard, viz toolkit
+  static/js/viz/*.js   One file per visualiser, loaded only on the page that uses it
+  static/vendor/katex  Self-hosted KaTeX (no CDN)
+content/
+  sections.yaml        Site map and reading order. Every topic is listed here.
+  <section>/<topic>.md A topic goes live as soon as its file exists.
+tests/
+```
+
+## Writing a topic
+
+Create `content/<section>/<topic>.md` with a slug that matches `sections.yaml`:
+
+```markdown
+---
+title: Eigenvalues & eigenvectors
+summary: The directions a matrix only stretches.
+visualiser: matrix        # optional: loads static/js/viz/matrix.js
+quiz: true                # optional: needs generators in app/quiz/
+---
+
+## A heading (appears in "On this page")
+
+Inline maths $ax + by$, display maths:
+
+$$\det(A - \lambda I) = 0$$
+
+!!! idea "Key idea"
+    Callout boxes: `idea` (blue), `warning` (amber), `cs` (purple, "Why CS cares").
+
+<div class="example" markdown="1">
+#### Title of the worked example
+
+1. Each list item is one step. Readers reveal them one at a time.
+2. Maths works inside steps: $\lambda = 2$.
+</div>
+```
+
+## Adding quick-check questions
+
+Add a generator in `app/quiz/<area>.py`. A generator takes a seeded `random.Random` and returns a `Question`, and it must be deterministic for a given seed. The server regenerates the question from its seed to check an answer, so it stores nothing.
+
+```python
+@quiz("eigenvalues")
+def trace_question(rng):
+    a, d = rng.randint(1, 5), rng.randint(1, 5)
+    return Question(prompt=f"...", kind="number", answer=a + d, solution="...")
+```
+
+Answer kinds: `number` (fractions allowed), `vector` (`(1, -2)`), `choice` (index), and
+`expr` (single-variable in `x`, checked symbolically: `2x(3x^4 - 4)` matches `6x^5 - 8x`).
+The tests automatically check that every generator accepts its own answer for 25 seeds.
+
+## Adding a visualiser
+
+Create `app/static/js/viz/<name>.js`:
+
+```js
+CM.register("<name>", root => {
+  const { h, stage, draggable, tween, fmt, colors, tex } = CM;
+  // build DOM into root; stage(el, draw) gives a HiDPI canvas that redraws on resize
+});
+```
+
+and set `visualiser: <name>` in the topic's front matter.

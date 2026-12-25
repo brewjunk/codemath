@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CodeMath{% endblock %}</title>
+  <meta name="description" content="{% block description %}Interactive maths for computer science: calculus, linear algebra, logic, discrete maths and cryptography.{% endblock %}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f3a5f'/><text x='16' y='22.5' font-family='Georgia,serif' font-size='18' fill='white' text-anchor='middle'>∂</text></svg>">
+  <link rel="preload" href="/static/vendor/katex/fonts/KaTeX_Main-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ asset('vendor/katex/katex.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/main.css') }}">
+  <script defer src="{{ asset('vendor/katex/katex.min.js') }}"></script>
+  <script defer src="{{ asset('js/core.js') }}"></script>
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><span class="brand-mark">∂</span>CodeMath</a>
+      <nav class="header-nav" aria-label="Sections">
+        {% for s in sections %}<a href="/{{ s.slug }}" class="{{ 'active' if active_section == s.slug }}">{{ s.short }}</a>{% endfor %}
+      </nav>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search topics">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Search</span><kbd>/</kbd>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">{% block main %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>CodeMath: interactive maths for computer science.</span>
+      <span class="muted">Press <kbd>/</kbd> to search · <kbd>←</kbd> <kbd>→</kbd> to move between topics</span>
+    </div>
+  </footer>
+
+  <div class="search" hidden data-search>
+    <div class="search-backdrop" data-search-close></div>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search topics">
+      <input type="search" placeholder="Search topics: try “eigen”, “RSA”, “chain rule”" autocomplete="off" spellcheck="false" data-search-input>
+      <ul class="search-results" role="listbox" data-search-results></ul>
+      <div class="search-foot"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</div>
+    </div>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
