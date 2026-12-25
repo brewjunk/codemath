@@ -491,3 +491,103 @@ def bijection_check(rng: random.Random) -> Question:
         kind="choice", answer=a, choices=["Bijection", "Injective only", "Surjective only", "Neither"],
         solution=f"{['A bijection', 'Injective only', 'Surjective only', 'Neither'][a]}: {why}.",
     )
+
+
+# ---------------------------------------------------------------- extra question types for the core topics
+
+_TAUT = [
+    ("p \\lor \\lnot p", "tautology"), ("p \\land \\lnot p", "contradiction"), ("p \\to p", "tautology"),
+    ("(p \\to q) \\lor (q \\to p)", "tautology"), ("p \\to q", "contingent"), ("(p \\land q) \\to p", "tautology"),
+    ("\\lnot(p \\to q) \\land q", "contradiction"), ("(p \\to q) \\leftrightarrow (\\lnot q \\to \\lnot p)", "tautology"),
+    ("(p \\lor q) \\to p", "contingent"), ("(p \\leftrightarrow q) \\land (p \\leftrightarrow \\lnot q)", "contradiction"),
+    ("p \\to (q \\to p)", "tautology"), ("(p \\to q) \\to (q \\to p)", "contingent"),
+]
+
+
+@quiz("propositional-logic")
+def tautology_check(rng: random.Random) -> Question:
+    f, kind = rng.choice(_TAUT)
+    opts = ["tautology", "contradiction", "contingent"]
+    why = {"tautology": "true in every row of its truth table", "contradiction": "false in every row",
+           "contingent": "true in some rows and false in others"}
+    return Question(
+        prompt=f"Is ${f}$ a tautology, a contradiction, or contingent (neither)?",
+        kind="choice", choices=opts, answer=opts.index(kind),
+        solution=f"Build the truth table over $p$ and $q$: the formula is {why[kind]}, so it is **{kind}**.",
+    )
+
+
+@quiz("sets")
+def constrained_subsets(rng: random.Random) -> Question:
+    n = rng.randint(4, 8)
+    ins, outs = rng.randint(0, 2), rng.randint(0, 2)
+    while ins + outs == 0 or ins + outs > n - 1:
+        ins, outs = rng.randint(0, 2), rng.randint(0, 2)
+    must = list(range(1, ins + 1))
+    never = list(range(ins + 1, ins + outs + 1))
+    ans = 2 ** (n - ins - outs)
+    parts = []
+    if must:
+        parts.append("contain " + " and ".join(f"${m}$" for m in must))
+    if never:
+        parts.append("contain neither " + " nor ".join(f"${m}$" for m in never) if len(never) > 1 else f"don't contain ${never[0]}$")
+    return Question(
+        prompt=f"How many subsets of $\\{{1, 2, \\dots, {n}\\}}$ " + " but ".join(parts) + "?",
+        kind="number", answer=ans, placeholder="count",
+        solution=(f"The ${ins + outs}$ constrained elements are decided. Each of the other ${n - ins - outs}$ is independently in or out, "
+                  f"so there are $2^{{{n - ins - outs}}} = {ans}$ subsets."),
+    )
+
+
+_IMPLICATIONS = [
+    ("it rains", "the ground is wet"), ("$n$ is divisible by 4", "$n$ is even"), ("a graph is a tree", "it is connected"),
+    ("$x > 3$", "$x^2 > 9$"), ("the code compiles", "the tests run"), ("a matrix is invertible", "its determinant is nonzero"),
+]
+
+
+@quiz("proof-techniques")
+def contrapositive(rng: random.Random) -> Question:
+    p, q = rng.choice(_IMPLICATIONS)
+    neg = lambda s: "not (" + s + ")"
+    forms = {
+        "contrapositive": f"If {neg(q)}, then {neg(p)}.",
+        "converse": f"If {q}, then {p}.",
+        "inverse": f"If {neg(p)}, then {neg(q)}.",
+        "negation": f"{p.capitalize() if not p.startswith('$') else p} and {neg(q)}.",
+    }
+    keys = list(forms)
+    rng.shuffle(keys)
+    return Question(
+        prompt=f"Which statement is **logically equivalent** to: *If {p}, then {q}*?",
+        kind="choice", choices=[forms[k] for k in keys], answer=keys.index("contrapositive"),
+        solution=("The **contrapositive** $\\lnot q \\to \\lnot p$ is always equivalent to $p \\to q$. That's why proof by contrapositive works. "
+                  "The converse $q \\to p$ and the inverse $\\lnot p \\to \\lnot q$ are equivalent to each other but not to the original, "
+                  "and $p \\land \\lnot q$ is its negation."),
+    )
+
+
+_INEQ = [
+    ("2^n > n^2", lambda n: 2 ** n > n * n), ("2^n > n^3", lambda n: 2 ** n > n ** 3), ("n! > 2^n", lambda n: _fact(n) > 2 ** n),
+    ("3^n > n^3", lambda n: 3 ** n > n ** 3), ("2^n > 2n + 1", lambda n: 2 ** n > 2 * n + 1), ("n! > 3^n", lambda n: _fact(n) > 3 ** n),
+    ("n^2 > 5n + 10", lambda n: n * n > 5 * n + 10),
+]
+
+
+def _fact(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
+
+
+@quiz("induction")
+def base_case(rng: random.Random) -> Question:
+    tex, f = rng.choice(_INEQ)
+    n0 = next(n for n in range(1, 60) if all(f(m) for m in range(n, 80)))
+    return Question(
+        prompt=f"What is the smallest positive integer $n_0$ such that ${tex}$ holds for **every** $n \\ge n_0$?",
+        kind="number", answer=n0, placeholder="n₀",
+        solution=(f"Check small cases: it fails at $n = {n0 - 1}$" + (f" and holds from $n = {n0}$ on." if n0 > 1 else ".")
+                  + f" An induction proof would use base case $n_0 = {n0}$ and show that if it holds for $n$, it holds for $n + 1$. "
+                  "Choosing the base case is part of the proof: the inductive step often only works for large enough $n$."),
+    )

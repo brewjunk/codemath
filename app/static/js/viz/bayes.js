@@ -36,8 +36,8 @@ CM.register("bayes", root => {
       ctx.font = `12px ${C.mono}`; ctx.fillStyle = C.red; ctx.fillText("true +", x0 + 6, y0 + H * S.sens / 2); ctx.fillText(`${fmt(tp * 100, 3)}%`, x0 + 6, y0 + H * S.sens / 2 + 16); ctx.fillStyle = C.ink3; if (H * (1 - S.sens) > 22) ctx.fillText("false −", x0 + 6, y0 + H * S.sens + 16);
       ctx.fillStyle = C.amber; ctx.fillText(`false + ${fmt(fp * 100, 3)}%`, x0 + dw + 8, y0 + Math.max(16, H * (1 - S.spec) / 2 + 4));
       ctx.fillStyle = C.ink3; ctx.fillText("true −", x0 + dw + 8, y0 + H * (1 - S.spec) + 22);
-      ctx.fillStyle = C.ink; ctx.font = `italic 13px ${C.serif}`; ctx.fillText(`Shaded = positive tests. Red share of the shaded area: ${fmt(100 * tp / (tp + fp), 3)}%`, pad, hgt - 10);
-      if (dw > W * p + 1) { ctx.fillStyle = C.ink3; ctx.font = `italic 11px ${C.serif}`; ctx.fillText("(“has it” column widened to be visible; the shares are computed exactly)", pad, hgt - 26); }
+      ctx.fillStyle = C.ink; ctx.font = `italic 13px ${C.serif}`; ctx.fillText(`Shaded = positive tests; ${fmt(100 * tp / (tp + fp), 3)}% of it is red`, pad, hgt - 10);
+      if (dw > W * p + 1) { ctx.fillStyle = C.ink3; ctx.font = `italic 11px ${C.serif}`; ctx.fillText("(“has it” column widened so it’s visible)", pad, hgt - 26); }
     } else if (S.view === 1) {
       const N = 1000, cols = 40, rows = 25, cell = Math.min((w - 40) / cols, (hgt - 50) / rows), ox = (w - cell * cols) / 2, oy = 16;
       const nD = Math.round(N * p), nTP = Math.round(nD * S.sens), nFP = Math.round((N - nD) * (1 - S.spec));

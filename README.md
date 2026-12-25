@@ -75,8 +75,8 @@ def trace_question(rng):
     return Question(prompt=f"...", kind="number", answer=a + d, solution="...")
 ```
 
-Answer kinds: `number` (fractions allowed), `vector` (`(1, -2)`), `choice` (index),
-`expr` (single-variable in `x`, checked symbolically: `2x(3x^4 - 4)` matches `6x^5 - 8x`), and
+Answer kinds: `number` (fractions allowed; for non-integer answers, decimals to 3 significant figures are accepted), `vector` (`(1, -2)`), `choice` (index),
+`expr` (in `x`, `y` and `t`, checked symbolically: `2x(3x^4 - 4)` matches `6x^5 - 8x`, and `2xy` means `2*x*y`), and
 `antideriv` (`answer` is the integrand; any antiderivative is accepted, so set `accept` to one for the tests).
 The tests automatically check that every generator accepts its own answer for 25 seeds.
 
@@ -104,6 +104,20 @@ options:
   showEig: true
 ```
 
-Visualisers: functions, unitcircle, explog, limit, derivative, riemann, parts, slopefield, series,
-vectors, matrix, linsys, complex (modes arith/polar/roots), truthtable, venn, conjecture, induction,
-relations, counting, graph, euclid, modclock, cipher, rsa, hamming.
+Visualisers, by section:
+
+- **Foundations:** bases, poly, sequences, functions, explog, unitcircle
+- **Calculus:** limit, derivative, optimise, riemann, parts, series, slopefield, oscillator, gradient
+- **Linear algebra:** vectors, matrix, linsys, span, rank, leastsq, markov
+- **Complex numbers:** complex (modes arith/polar/roots)
+- **Logic & proof:** truthtable, kmap, quantifier, venn, diagonal, conjecture, induction
+- **Discrete:** relations, hasse, counting, genfunc, growth, rectree, graph, wgraph, planar
+- **Probability:** samplespace, bayes, expectation, distributions
+- **Number theory & cryptography:** euclid, modclock, crt, sieve, cipher, dh, rsa, hamming
+- **Algebra:** cayley, fields
+
+## Formula sheets
+
+`content/<section>/formulas.md` (optional) becomes `/<section>/formulas`: a printable one-page summary,
+linked from the section's sidebar and indexed by search. Use one `## Topic name` per topic, a
+`[Lesson →](/section/topic)` link under it, and a two-column table. Front matter is optional.

@@ -615,3 +615,121 @@ def diagonalisable(rng: random.Random) -> Question:
         kind="choice", answer=ans, choices=["Yes", "No"],
         solution=f"{'Yes' if ans == 0 else 'No'}: {why}.",
     )
+
+
+# ---------------------------------------------------------------- extra question types for the core topics
+
+@quiz("vectors")
+def cross_product(rng: random.Random) -> Question:
+    u = [rng.randint(-3, 3) for _ in range(3)]
+    v = [rng.randint(-3, 3) for _ in range(3)]
+    while u == [0, 0, 0] or v == [0, 0, 0]:
+        u = [rng.randint(-3, 3) for _ in range(3)]
+        v = [rng.randint(-3, 3) for _ in range(3)]
+    c = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+    return Question(
+        prompt=f"Compute $\\mathbf u \\times \\mathbf v$ for $\\mathbf u = {_vec(*u)}$, $\\mathbf v = {_vec(*v)}$.",
+        kind="vector", answer=c, placeholder="(x, y, z)",
+        solution=(f"$\\mathbf u \\times \\mathbf v = (u_2v_3 - u_3v_2,\\ u_3v_1 - u_1v_3,\\ u_1v_2 - u_2v_1)$ "
+                  f"$= ({u[1]}\\cdot{v[2]} - ({u[2]})({v[1]}),\\ {u[2]}\\cdot{v[0]} - ({u[0]})({v[2]}),\\ {u[0]}\\cdot{v[1]} - ({u[1]})({v[0]})) = {_vec(*c)}$. "
+                  f"Check: it's perpendicular to both, since $\\mathbf u\\cdot(\\mathbf u\\times\\mathbf v) = {sum(a * b for a, b in zip(u, c))}$."),
+    )
+
+
+_TRANSFORMS = {
+    "rotate $90°$ anticlockwise": (0, -1, 1, 0),
+    "rotate $180°$": (-1, 0, 0, -1),
+    "reflect in the $x$-axis": (1, 0, 0, -1),
+    "reflect in the $y$-axis": (-1, 0, 0, 1),
+    "reflect in $y = x$": (0, 1, 1, 0),
+    "stretch $x$ by $2$": (2, 0, 0, 1),
+}
+
+
+def _mm(p, q):
+    a, b, c, d = p
+    e, f, g, h = q
+    return (a * e + b * g, a * f + b * h, c * e + d * g, c * f + d * h)
+
+
+@quiz("matrix-transformations")
+def compose_transforms(rng: random.Random) -> Question:
+    (n1, A), (n2, B) = rng.sample(list(_TRANSFORMS.items()), 2)
+    good = _mm(B, A)  # first A, then B
+    while good == _mm(A, B) and len(_TRANSFORMS) > 2:
+        (n1, A), (n2, B) = rng.sample(list(_TRANSFORMS.items()), 2)
+        good = _mm(B, A)
+    opts = [good, _mm(A, B)]
+    for M in _TRANSFORMS.values():
+        if len(opts) >= 4:
+            break
+        if M not in opts:
+            opts.append(M)
+    rng.shuffle(opts)
+    return Question(
+        prompt=f"Which matrix means: first **{n1}**, then **{n2}**?",
+        kind="choice", choices=[f"${_mat(*m)}$" for m in opts], answer=opts.index(good),
+        solution=(f"The first transformation is applied to $\\mathbf v$ first, so it sits on the right: $BA\\mathbf v$. "
+                  f"$B A = {_mat(*B)}{_mat(*A)} = {_mat(*good)}$. The other order, $AB = {_mat(*_mm(A, B))}$, is different: "
+                  "matrix multiplication doesn't commute."),
+    )
+
+
+@quiz("determinants")
+def triangle_area(rng: random.Random) -> Question:
+    from fractions import Fraction
+    while True:
+        P = [(rng.randint(-4, 5), rng.randint(-4, 5)) for _ in range(3)]
+        (x1, y1), (x2, y2), (x3, y3) = P
+        det = (x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1)
+        if det:
+            break
+    area = Fraction(abs(det), 2)
+    return Question(
+        prompt=f"Find the area of the triangle with vertices ${P[0]}$, ${P[1]}$ and ${P[2]}$.",
+        kind="number", answer=area, placeholder="area",
+        solution=(f"Edge vectors from the first vertex: $({x2 - x1}, {y2 - y1})$ and $({x3 - x1}, {y3 - y1})$. "
+                  f"The parallelogram they span has area $\\left|\\det{_mat(x2 - x1, x3 - x1, y2 - y1, y3 - y1)}\\right| = {abs(det)}$, "
+                  f"and the triangle is half of it: ${area}$."),
+    )
+
+
+@quiz("linear-systems")
+def singular_k(rng: random.Random) -> Question:
+    a, b = rng.choice([1, 2, 3]), _nz_la(rng)
+    t = rng.choice([2, 3, -2, -1])
+    c = rng.randint(-5, 5)
+    d, k = t * a, t * b               # second row is t × first row on the left…
+    e = t * c + rng.choice([1, 2, -1, 3])  # …but not on the right, so no solutions
+    return Question(
+        prompt=(f"For which value of $k$ does the system $${_lin(a, b)} = {c}, \\qquad {d}x + ky = {e}$$ "
+                "have **no** solution?"),
+        kind="number", answer=k, placeholder="k",
+        solution=(f"No unique solution needs $\\det{_mat(a, b, d, 'k')} = {a}k - ({b})({d}) = 0$, so $k = {k}$. "
+                  f"Then the second equation's left side is ${t}\\times$ the first's, but the right side is ${e} \\ne {t}\\times{c} = {t * c}$: "
+                  "the lines are parallel and distinct, so there are no solutions."),
+    )
+
+
+def _nz_la(rng: random.Random) -> int:
+    while True:
+        v = rng.randint(-3, 3)
+        if v:
+            return v
+
+
+@quiz("eigenvalues")
+def eigenvector_y(rng: random.Random) -> Question:
+    from fractions import Fraction
+    while True:
+        (a, b, c, d), (l1, l2) = _int_eigen_matrix(rng)
+        if b != 0:
+            break
+    lam = rng.choice([l1, l2])
+    y = Fraction(lam - a, b)  # (A - λI)(1, y) = 0 ⇒ (a - λ) + b y = 0
+    return Question(
+        prompt=(f"$A = {_mat(a, b, c, d)}$ has eigenvalue $\\lambda = {lam}$. Find $y$ so that $\\begin{{pmatrix}}1 \\\\ y\\end{{pmatrix}}$ is an eigenvector for it."),
+        kind="number", answer=y, placeholder="y",
+        solution=(f"Solve $(A - {lam}I)\\mathbf v = \\mathbf 0$. The first row gives $({a} - {lam})\\cdot1 + {b}y = 0$, so "
+                  f"$y = \\frac{{{lam - a}}}{{{b}}} = {y}$. Check with the second row: ${c} + ({d} - {lam})({y}) = {c + (d - lam) * y}$."),
+    )

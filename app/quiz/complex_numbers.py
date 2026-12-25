@@ -173,3 +173,49 @@ def which_is_root(rng: random.Random) -> Question:
         solution=(f"A root must have modulus $|{w}|^{{1/{n}}}$ and an argument $\\theta$ with ${n}\\theta \\equiv \\operatorname{{Arg}}({w}) \\pmod{{2\\pi}}$. "
                   f"Only ${good}$ passes both tests: raise it to the power {n} to check."),
     )
+
+
+# ---------------------------------------------------------------- extra question types
+
+@quiz("complex-arithmetic")
+def quadratic_complex_roots(rng: random.Random) -> Question:
+    p, q = rng.randint(-4, 4), rng.randint(1, 5)
+    b, c = -2 * p, p * p + q * q  # roots p ± qi
+    disc = b * b - 4 * c
+    bt = "" if b == 0 else (f" + {b}z" if b > 0 else f" - {-b}z").replace(" 1z", " z")
+    return Question(
+        prompt=f"Solve $z^2{bt} + {c} = 0$. Give the root with **positive** imaginary part as $(\\text{{re}}, \\text{{im}})$.",
+        kind="vector", answer=(p, q), placeholder="(re, im)",
+        solution=(f"Quadratic formula: $z = \\frac{{{-b} \\pm \\sqrt{{{disc}}}}}{{2}}$. The discriminant is negative, and "
+                  f"$\\sqrt{{{disc}}} = {2 * q}i$, so $z = {p} \\pm {q}i$. Complex roots of a real polynomial come in conjugate pairs. "
+                  f"The one asked for is ${_c(p, q)}$."),
+    )
+
+
+@quiz("polar-form")
+def multiply_polar(rng: random.Random) -> Question:
+    r1, r2 = rng.randint(1, 5), rng.randint(1, 5)
+    t1, t2 = rng.choice([30, 45, 60, 90, 120, 135, 150]), rng.choice([30, 45, 60, 90, 120, 150, 210])
+    ask = rng.choice(["mod", "arg"])
+    t = (t1 + t2) % 360
+    ans = r1 * r2 if ask == "mod" else t
+    return Question(
+        prompt=(f"$z = {r1}e^{{i\\,{t1}°}}$ and $w = {r2}e^{{i\\,{t2}°}}$. What is the "
+                + ("modulus $|zw|$?" if ask == "mod" else "argument of $zw$, in degrees in $[0°, 360°)$?")),
+        kind="number", answer=ans, placeholder="modulus" if ask == "mod" else "degrees",
+        solution=(f"Multiplying in polar form multiplies the moduli and adds the arguments: "
+                  f"$zw = {r1 * r2}e^{{i({t1}° + {t2}°)}} = {r1 * r2}e^{{i\\,{t}°}}$. So $|zw| = {r1 * r2}$ and $\\arg(zw) = {t}°$."),
+    )
+
+
+@quiz("roots-of-unity")
+def primitive_roots_count(rng: random.Random) -> Question:
+    import math
+    n = rng.choice([3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 18, 20])
+    ks = [k for k in range(1, n + 1) if math.gcd(k, n) == 1]
+    return Question(
+        prompt=f"How many of the ${n}$th roots of unity are **primitive**, i.e. not also an $m$th root of unity for some smaller $m$?",
+        kind="number", answer=len(ks), placeholder="count",
+        solution=(f"$e^{{2\\pi ik/{n}}}$ is primitive iff $\\gcd(k, {n}) = 1$, since otherwise it's a root of unity of order ${n}/\\gcd(k, {n})$. "
+                  f"The valid $k$ are ${', '.join(map(str, ks))}$: $\\varphi({n}) = {len(ks)}$ primitive roots."),
+    )

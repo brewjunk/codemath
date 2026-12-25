@@ -599,3 +599,53 @@ def euler_tour(rng: random.Random) -> Question:
                   f"and more gives neither. So the answer is **{['an Euler circuit', 'an Euler path only', 'neither'][ans]}**. "
                   "(Contrast Hamilton cycles, for which no such simple test is known.)"),
     )
+
+
+# ---------------------------------------------------------------- extra question types for the core topics
+
+@quiz("relations-functions")
+def count_injections(rng: random.Random) -> Question:
+    m, n = rng.randint(2, 4), rng.randint(3, 7)
+    if m > n:
+        m, n = n, m
+    ans = perm(n, m)
+    chain = " \\cdot ".join(str(n - i) for i in range(m))
+    return Question(
+        prompt=f"How many **injective** functions are there from a ${m}$-element set to a ${n}$-element set?",
+        kind="number", answer=ans, placeholder="count",
+        solution=(f"Send the first element anywhere (${n}$ choices), the second anywhere else (${n - 1}$), and so on: "
+                  f"${chain} = {ans} = P({n}, {m})$. "
+                  "If the domain were larger than the codomain there would be none (the pigeonhole principle)."),
+    )
+
+
+@quiz("counting")
+def divisible_by_either(rng: random.Random) -> Question:
+    from math import gcd
+    a, b = rng.sample([2, 3, 4, 5, 6, 7], 2)
+    N = rng.choice([50, 60, 100, 120, 200, 500, 1000])
+    l = a * b // gcd(a, b)
+    ans = N // a + N // b - N // l
+    return Question(
+        prompt=f"How many integers from $1$ to ${N}$ are divisible by ${a}$ or ${b}$ (or both)?",
+        kind="number", answer=ans, placeholder="count",
+        solution=(f"Inclusion–exclusion: $\\lfloor {N}/{a} \\rfloor + \\lfloor {N}/{b} \\rfloor - \\lfloor {N}/{l} \\rfloor = "
+                  f"{N // a} + {N // b} - {N // l} = {ans}$. Subtract the multiples of $\\operatorname{{lcm}}({a}, {b}) = {l}$, which were counted twice."),
+    )
+
+
+@quiz("graph-theory")
+def tree_leaves(rng: random.Random) -> Question:
+    d3, d4 = rng.randint(0, 4), rng.randint(0, 3)
+    if d3 + d4 == 0:
+        d3 = 2
+    leaves = 2 + d3 + 2 * d4
+    parts = [f"${d3}$ vertices of degree $3$"] * bool(d3) + [f"${d4}$ of degree $4$"] * bool(d4)
+    n = leaves + d3 + d4
+    return Question(
+        prompt=f"A tree has {' and '.join(parts)}; every other vertex is a leaf (degree $1$). How many leaves does it have?",
+        kind="number", answer=leaves, placeholder="leaves",
+        solution=(f"Let $\\ell$ be the number of leaves. Then $V = \\ell + {d3 + d4}$ and $E = V - 1$. The handshake lemma gives "
+                  f"$\\ell + {3 * d3 + 4 * d4} = 2(\\ell + {d3 + d4} - 1)$, so $\\ell = {leaves}$. "
+                  f"The tree has ${n}$ vertices and ${n - 1}$ edges."),
+    )

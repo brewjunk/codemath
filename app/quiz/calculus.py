@@ -690,3 +690,71 @@ def converge_or_diverge(rng: random.Random) -> Question:
         kind="choice", answer=0 if conv else 1, choices=["Converges", "Diverges"],
         solution=f"It **{'converges' if conv else 'diverges'}**: {why}.",
     )
+
+
+# ---------------------------------------------------------------- extra question types for the core topics
+
+@quiz("limits")
+def continuity_k(rng: random.Random) -> Question:
+    a = _nz(rng, -3, 3)
+    m, c = _nz(rng, -3, 3), rng.randint(-4, 4)
+    # f(x) = kx + c for x < a, and m x^2 for x >= a; continuous iff k a + c = m a^2
+    k = Fraction(m * a * a - c, a)
+    return Question(
+        prompt=(f"For which $k$ is $f(x) = \\begin{{cases}} kx {_signed(c)} & x < {a} \\\\ {_term(m, 2, True)} & x \\ge {a} \\end{{cases}}$ "
+                "continuous everywhere?"),
+        kind="number", answer=k, placeholder="k",
+        solution=(f"Each piece is continuous, so only $x = {a}$ matters. We need the left limit to equal $f({a})$: "
+                  f"$k({a}) {_signed(c)} = {m}\\cdot({a})^2 = {m * a * a}$. So $k = \\frac{{{m * a * a} {_signed(-c)}}}{{{a}}} = {_frac(k)}$."),
+    )
+
+
+@quiz("derivatives")
+def quotient_rule(rng: random.Random) -> Question:
+    a, b, c = _nz(rng, -4, 4), rng.randint(-5, 5), _nz(rng, -4, 4)
+    while a * c - b == 0:
+        b = rng.randint(-5, 5)
+    x0 = rng.choice([v for v in range(-3, 4) if v + c != 0])
+    d = Fraction(a * c - b, (x0 + c) ** 2)
+    num = _terms((a, "x"), (b, ""))
+    den = _terms((1, "x"), (c, ""))
+    return Question(
+        prompt=f"Let $f(x) = \\dfrac{{{num}}}{{{den}}}$. Find $f'({x0})$.",
+        kind="number", answer=d, placeholder=f"f'({x0})",
+        solution=(f"Quotient rule: $f' = \\dfrac{{u'v - uv'}}{{v^2}} = \\dfrac{{{a}({den}) - ({num})\\cdot1}}{{({den})^2}} = \\dfrac{{{a * c - b}}}{{({den})^2}}$. "
+                  f"At $x = {x0}$: $\\dfrac{{{a * c - b}}}{{{(x0 + c) ** 2}}} = {_frac(d)}$."),
+    )
+
+
+@quiz("integrals")
+def area_between(rng: random.Random) -> Question:
+    k = rng.randint(1, 6)
+    kind = rng.choice(["line", "parabola"])
+    if kind == "line":
+        area = Fraction(k ** 3, 6)
+        return Question(
+            prompt=f"Find the area enclosed between $y = x^2$ and $y = {k if k > 1 else ''}x$.",
+            kind="number", answer=area, placeholder="area",
+            solution=(f"They meet where $x^2 = {k}x$: at $x = 0$ and $x = {k}$. On $[0, {k}]$ the line is on top, so "
+                      f"$A = \\int_0^{{{k}}} ({k}x - x^2)\\,dx = \\left[\\tfrac{{{k}}}{{2}}x^2 - \\tfrac13x^3\\right]_0^{{{k}}} = {_frac(Fraction(k ** 3, 2))} - {_frac(Fraction(k ** 3, 3))} = {_frac(area)}$."),
+        )
+    area = Fraction(4 * k ** 3, 3)
+    return Question(
+        prompt=f"Find the area enclosed by the parabola $y = {k * k} - x^2$ and the $x$-axis.",
+        kind="number", answer=area, placeholder="area",
+        solution=(f"It crosses the axis at $x = \\pm{k}$. $A = \\int_{{-{k}}}^{{{k}}} ({k * k} - x^2)\\,dx = \\left[{k * k}x - \\tfrac13x^3\\right]_{{-{k}}}^{{{k}}} "
+                  f"= 2\\left({k ** 3} - {_frac(Fraction(k ** 3, 3))}\\right) = {_frac(area)}$."),
+    )
+
+
+@quiz("differential-equations")
+def linear_steady_state(rng: random.Random) -> Question:
+    a, b = rng.randint(1, 6), _nz(rng, -12, 12)
+    y0 = rng.randint(-5, 5)
+    ss = Fraction(b, a)
+    return Question(
+        prompt=f"Solve $y' + {a if a > 1 else ''}y = {b}$ with $y(0) = {y0}$. What value does $y(t)$ approach as $t \\to \\infty$?",
+        kind="number", answer=ss, placeholder="limit",
+        solution=(f"Integrating factor $e^{{{a}t}}$: $(e^{{{a}t}}y)' = {b}e^{{{a}t}}$, so $y = {_frac(ss)} + Ce^{{-{a}t}}$ with "
+                  f"$C = {y0} - {_frac(ss)} = {_frac(y0 - ss)}$. The exponential term decays, so $y \\to {_frac(ss)}$: the steady state, where $y' = 0$."),
+    )

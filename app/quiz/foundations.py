@@ -333,3 +333,95 @@ def sigma_eval(rng: random.Random) -> Question:
         solution=(f"Split the sum: ${p}\\sum k {'+' if q >= 0 else '-'} \\sum {abs(q)} = {p}\\cdot\\frac{{{n}\\cdot{n + 1}}}{{2}} "
                   f"{'+' if q >= 0 else '-'} {abs(q)}\\cdot{n} = {s}$."),
     )
+
+
+# ---------------------------------------------------------------- extra question types
+
+_PARITY_FNS = [
+    ("x^{4} - 3x^{2} + 1", "even", "only even powers appear, so $f(-x) = f(x)$"),
+    ("x^{3} + 2x", "odd", "only odd powers appear, so $f(-x) = -f(x)$"),
+    ("x^{3} + x^{2}", "neither", "$f(-1) = 0$ but $f(1) = 2$, so it's neither $f(1)$ nor $-f(1)$"),
+    ("\\cos x + x^{2}", "even", "$\\cos$ and $x^2$ are both even"),
+    ("\\sin x", "odd", "$\\sin(-x) = -\\sin x$"),
+    ("x\\sin x", "even", "odd × odd is even: $(-x)\\sin(-x) = x\\sin x$"),
+    ("e^{x}", "neither", "$e^{-x} \\ne e^{x}$ and $e^{-x} \\ne -e^{x}$"),
+    ("\\lvert x\\rvert", "even", "$\\lvert -x\\rvert = \\lvert x\\rvert$"),
+    ("x^{5} - x", "odd", "only odd powers appear"),
+    ("\\dfrac{x}{x^{2} + 1}", "odd", "odd ÷ even is odd"),
+    ("x + 1", "neither", "the constant term spoils oddness, and the $x$ term spoils evenness"),
+    ("\\tan x", "odd", "$\\tan = \\sin/\\cos$, which is odd ÷ even"),
+]
+
+
+@quiz("functions")
+def even_odd(rng: random.Random) -> Question:
+    f, kind, why = rng.choice(_PARITY_FNS)
+    opts = ["even", "odd", "neither"]
+    return Question(
+        prompt=f"Is $f(x) = {f}$ even, odd, or neither?",
+        kind="choice", choices=opts, answer=opts.index(kind),
+        solution=(f"**{kind.capitalize()}**: {why}. Even means $f(-x) = f(x)$ (symmetric in the $y$-axis); "
+                  "odd means $f(-x) = -f(x)$ (symmetric under a half-turn about the origin)."),
+    )
+
+
+_TRIG_EQ = [  # (function, value tex, value, number of solutions in [0, 360))
+    ("\\sin", "0", 0.0), ("\\sin", "\\tfrac12", 0.5), ("\\sin", "-\\tfrac12", -0.5), ("\\sin", "1", 1.0), ("\\sin", "-1", -1.0),
+    ("\\sin", "2", 2.0), ("\\cos", "0", 0.0), ("\\cos", "\\tfrac{\\sqrt3}{2}", 3 ** .5 / 2), ("\\cos", "-1", -1.0), ("\\cos", "1", 1.0),
+    ("\\cos", "-\\tfrac{\\sqrt2}{2}", -(2 ** .5) / 2), ("\\tan", "1", 1.0), ("\\tan", "0", 0.0), ("\\sin", "\\tfrac{3}{2}", 1.5),
+]
+
+
+@quiz("trigonometry")
+def count_solutions(rng: random.Random) -> Question:
+    import math
+    fn, vt, v = rng.choice(_TRIG_EQ)
+    k = rng.choice([1, 1, 2, 3])
+    f = {"\\sin": math.sin, "\\cos": math.cos, "\\tan": math.tan}[fn]
+    # count solutions of f(kx) = v for x in [0, 360) degrees, numerically on a fine grid of exact candidates
+    if fn != "\\tan" and abs(v) > 1:
+        n = 0
+    else:
+        base = {"\\sin": math.asin, "\\cos": math.acos, "\\tan": math.atan}[fn](v)
+        cands = set()
+        period = math.pi if fn == "\\tan" else 2 * math.pi
+        others = [base] if fn == "\\tan" else ([base, math.pi - base] if fn == "\\sin" else [base, -base])
+        for b in others:
+            for m in range(-10, 20):
+                t = (b + m * period) / k  # x in radians
+                if -1e-9 <= t < 2 * math.pi - 1e-9:
+                    cands.add(round(t, 9))
+        n = len({c for c in cands if abs(f(k * c) - v) < 1e-7})
+    arg = "x" if k == 1 else f"{k}x"
+    return Question(
+        prompt=f"How many solutions does ${fn}({arg}) = {vt}$ have with $0° \\le x < 360°$?",
+        kind="number", answer=n, placeholder="count",
+        solution=(("A sine or cosine can never exceed $1$ in size, so there are **no** solutions." if n == 0 else
+                   f"Over one full period, ${fn}\\theta = {vt}$ has "
+                   + ("one solution" if fn == "\\tan" or abs(abs(v) - 1) < 1e-12 else "two solutions")
+                   + (" per period ($\\tan$ has period $180°$)" if fn == "\\tan" else "")
+                   + (f". With $\\theta = {k}x$ and $0 \\le x < 360°$, $\\theta$ runs over ${k}$ full turns" if k > 1 else "")
+                   + f", giving ${n}$ solutions in total. Sketch the graph and the horizontal line $y = {vt}$ to check.")),
+    )
+
+
+@quiz("exponentials-logs")
+def half_life(rng: random.Random) -> Question:
+    h = rng.choice([2, 3, 5, 6, 8, 10, 12, 30])
+    k = rng.randint(2, 6)
+    m0 = rng.choice([64, 80, 160, 320, 640, 1000])
+    ask = rng.choice(["amount", "time"])
+    if ask == "amount":
+        ans = Fraction(m0, 2 ** k)
+        return Question(
+            prompt=f"A substance has a half-life of ${h}$ hours. Starting with ${m0}$ g, how much remains after ${h * k}$ hours?",
+            kind="number", answer=ans, placeholder="grams",
+            solution=(f"$m(t) = m_0\\left(\\tfrac12\\right)^{{t/h}}$. Here $t/h = {h * k}/{h} = {k}$ half-lives, so "
+                      f"$m = {m0}\\cdot 2^{{-{k}}} = {_frac(ans)}$ g."),
+        )
+    return Question(
+        prompt=f"A substance has a half-life of ${h}$ years. How long until only $\\tfrac{{1}}{{{2 ** k}}}$ of it remains?",
+        kind="number", answer=h * k, placeholder="years",
+        solution=(f"$\\left(\\tfrac12\\right)^{{t/{h}}} = 2^{{-{k}}}$, so $t/{h} = {k}$ and $t = {h * k}$ years. "
+                  f"In general $t = h\\log_2(m_0/m)$."),
+    )

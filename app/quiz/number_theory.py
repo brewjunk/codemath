@@ -489,3 +489,88 @@ def primitive_root(rng: random.Random) -> Question:
                   + f". So the order is ${order}$, which divides $p - 1 = {p - 1}$ (Lagrange). "
                   + ("It's a **primitive root**: its powers generate every nonzero residue." if order == p - 1 else "It is not a primitive root.")),
     )
+
+
+# ---------------------------------------------------------------- extra question types for the core topics
+
+@quiz("divisibility-gcd")
+def bezout_x(rng: random.Random) -> Question:
+    while True:
+        a, b = rng.randint(10, 80), rng.randint(10, 80)
+        g = math.gcd(a, b)
+        if a != b and g < min(a, b):
+            break
+    m = b // g
+    x = next(x for x in range(1, m + 1) if (a * x - g) % b == 0) if m > 1 else 1
+    y = (g - a * x) // b
+    return Question(
+        prompt=f"Find the smallest **positive** integer $x$ for which some integer $y$ gives ${a}x + {b}y = \\gcd({a}, {b})$.",
+        kind="number", answer=x, placeholder="x",
+        solution=(f"$\\gcd({a}, {b}) = {g}$. Extended Euclid gives one solution, and the others are $x + {m}t$, $y - {a // g}t$, "
+                  f"so $x$ is unique mod ${m}$. The smallest positive one is $x = {x}$, with $y = {y}$: ${a}\\cdot{x} + {b}\\cdot({y}) = {g}$."),
+    )
+
+
+@quiz("modular-arithmetic")
+def euler_phi(rng: random.Random) -> Question:
+    n = rng.choice([12, 15, 16, 18, 20, 24, 27, 30, 36, 45, 49, 60, 72, 100])
+    ph = sum(1 for k in range(1, n + 1) if math.gcd(k, n) == 1)
+    fac, m, p = [], n, 2
+    while m > 1:
+        if m % p == 0:
+            e = 0
+            while m % p == 0:
+                m //= p
+                e += 1
+            fac.append((p, e))
+        p += 1
+    ftex = " \\cdot ".join(f"{p}^{{{e}}}" if e > 1 else str(p) for p, e in fac)
+    prod = " \\cdot ".join(f"\\left(1 - \\tfrac1{{{p}}}\\right)" for p, _ in fac)
+    return Question(
+        prompt=f"Compute Euler's totient $\\varphi({n})$: how many of $1, \\dots, {n}$ are coprime to ${n}$?",
+        kind="number", answer=ph, placeholder="φ(n)",
+        solution=f"${n} = {ftex}$, so $\\varphi({n}) = {n}{prod} = {ph}$.",
+    )
+
+
+@quiz("classical-ciphers")
+def frequency_key(rng: random.Random) -> Question:
+    k = rng.randint(1, 25)
+    top = _ALPHA[(4 + k) % 26]
+    return Question(
+        prompt=(f"In a long Caesar-encrypted English text, the most frequent ciphertext letter is **{top}**. "
+                "Assuming it stands for **E**, what is the shift $k$ (with $0 \\le k < 26$)?"),
+        kind="number", answer=k, placeholder="k",
+        solution=(f"E is position $4$ and {top} is position ${_ALPHA.index(top)}$, so $k \\equiv {_ALPHA.index(top)} - 4 \\equiv {k} \\pmod{{26}}$. "
+                  "Frequency analysis breaks any monoalphabetic cipher, because it preserves letter frequencies."),
+    )
+
+
+@quiz("rsa")
+def decrypt(rng: random.Random) -> Question:
+    p, q = _pq(rng)
+    n, phi = p * q, (p - 1) * (q - 1)
+    e = _pick_e(rng, phi)
+    d = pow(e, -1, phi)
+    m = rng.randint(2, min(n - 1, 30))
+    c = pow(m, e, n)
+    return Question(
+        prompt=(f"RSA with $p = {p}$, $q = {q}$, $e = {e}$. The ciphertext is $c = {c}$. "
+                "Decrypt it to find $m$. (Compute $d$ first.)"),
+        kind="number", answer=m, placeholder="m",
+        solution=(f"$n = {n}$ and $\\varphi(n) = {phi}$, so $d = {e}^{{-1}} \\bmod {phi} = {d}$. "
+                  f"Then $m = c^d \\bmod n = {c}^{{{d}}} \\bmod {n} = {m}$. Check: ${m}^{{{e}}} \\bmod {n} = {c}$."),
+    )
+
+
+@quiz("error-correcting-codes")
+def hamming_parity_bits(rng: random.Random) -> Question:
+    k = rng.choice([4, 8, 11, 16, 26, 32, 57, 64, 100])
+    r = next(r for r in range(1, 12) if 2 ** r >= k + r + 1)
+    return Question(
+        prompt=f"A Hamming code protects ${k}$ data bits against any single-bit error. What is the fewest parity bits $r$ it needs?",
+        kind="number", answer=r, placeholder="r",
+        solution=(f"The $r$-bit syndrome must name each of the $k + r$ positions or say \"no error\": $2^r \\ge k + r + 1$. "
+                  f"$r = {r}$ works ($2^{{{r}}} = {2 ** r} \\ge {k + r + 1}$), but $r = {r - 1}$ doesn't ($2^{{{r - 1}}} = {2 ** (r - 1)} < {k + r}$). "
+                  f"So the code is $({k + r}, {k})$."),
+    )
