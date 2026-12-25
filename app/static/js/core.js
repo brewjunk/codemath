@@ -442,7 +442,9 @@
       registry[name] = mount;
       for (const el of $$(`.viz[data-viz="${name}"]`)) {
         el.innerHTML = "";
-        try { mount(el); } catch (err) { console.error(err); el.innerHTML = '<div class="viz-loading">This interactive failed to load.</div>'; }
+        let opts = {};
+        try { opts = JSON.parse(el.dataset.options || "{}"); } catch (_) { /* ignore bad options */ }
+        try { mount(el, opts); } catch (err) { console.error(err); el.innerHTML = '<div class="viz-loading">This interactive failed to load.</div>'; }
       }
     },
   };

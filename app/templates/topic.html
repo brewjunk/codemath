@@ -30,7 +30,7 @@
 
     {% if topic.visualiser %}
     <section id="explore" class="viz-shell">
-      <div class="viz" data-viz="{{ topic.visualiser }}"><div class="viz-loading">Loading interactive…</div></div>
+      <div class="viz" data-viz="{{ topic.visualiser }}" data-options="{{ topic.options | tojson | forceescape }}"><div class="viz-loading">Loading interactive…</div></div>
     </section>
     {% endif %}
 

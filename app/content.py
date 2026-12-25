@@ -31,6 +31,7 @@ class Topic:
     section: "Section"
     summary: str = ""
     visualiser: str | None = None
+    options: dict = field(default_factory=dict)  # passed to the visualiser as JSON
     quiz: bool = False
     html: str = ""
     toc: list[dict] = field(default_factory=list)
@@ -159,6 +160,7 @@ class Library:
                     topic.title = meta.get("title", topic.title)
                     topic.summary = meta.get("summary", topic.summary)
                     topic.visualiser = meta.get("visualiser")
+                    topic.options = meta.get("options") or {}
                     topic.quiz = bool(meta.get("quiz", False))
                     topic.html, topic.toc = render_markdown(body)
                     topic.text = _plain(body)
