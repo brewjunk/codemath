@@ -30,6 +30,7 @@ class Topic:
     title: str
     section: "Section"
     summary: str = ""
+    group: str = ""  # sub-section heading within the section (consecutive topics share one)
     visualiser: str | None = None
     options: dict = field(default_factory=dict)  # passed to the visualiser as JSON
     quiz: bool = False
@@ -54,6 +55,24 @@ class Section:
     icon: str
     short: str = ""
     topics: list[Topic] = field(default_factory=list)
+    formulas_html: str = ""  # optional content/<section>/formulas.md
+    formulas_toc: list[dict] = field(default_factory=list)
+    formulas_text: str = ""
+
+    @property
+    def groups(self) -> list[tuple[str, list[Topic]]]:
+        """Consecutive topics sharing a group heading, in reading order."""
+        out: list[tuple[str, list[Topic]]] = []
+        for t in self.topics:
+            if out and out[-1][0] == t.group:
+                out[-1][1].append(t)
+            else:
+                out.append((t.group, [t]))
+        return out
+
+    @property
+    def formulas_url(self) -> str:
+        return f"/{self.slug}/formulas"
 
     @property
     def ready_count(self) -> int:
@@ -93,7 +112,8 @@ def render_markdown(source: str) -> tuple[str, list[dict]]:
     # …and show the raw TeX (minus backslashes) in the table of contents.
     toc = [{
         "id": _clean_id(t["id"]),
-        "name": _TOKEN_RE.sub(lambda m: maths[int(m.group(1))][0].replace("\\", ""), t["name"]),
+        # toc names arrive HTML-escaped; unescape so Jinja escapes exactly once
+        "name": html.unescape(_TOKEN_RE.sub(lambda m: maths[int(m.group(1))][0].replace("\\", ""), t["name"])),
     } for t in md.toc_tokens]
     return out, toc
 
@@ -153,7 +173,7 @@ class Library:
                               s.get("short", s["title"]))
             for t in s["topics"]:
                 topic = Topic(slug=t["slug"], title=t["title"], section=section,
-                              summary=t.get("summary", ""))
+                              summary=t.get("summary", ""), group=t.get("group", ""))
                 path = self.root / section.slug / f"{topic.slug}.md"
                 if path.exists():
                     meta, body = load_topic_file(path)
@@ -166,6 +186,12 @@ class Library:
                     topic.text = _plain(body)
                 section.topics.append(topic)
                 topics[(section.slug, topic.slug)] = topic
+            sheet = self.root / section.slug / "formulas.md"
+            if sheet.exists():
+                raw = sheet.read_text(encoding="utf-8")
+                body = load_topic_file(sheet)[1] if raw.startswith("---") else raw  # front matter optional
+                section.formulas_html, section.formulas_toc = render_markdown(body)
+                section.formulas_text = _plain(body)
             sections.append(section)
         self.sections, self._topics = sections, topics
 
@@ -186,8 +212,14 @@ class Library:
         return (seq[i - 1] if i else None, seq[i + 1] if i + 1 < len(seq) else None)
 
     def search_index(self) -> list[dict]:
-        return [
+        items = [
             {"t": t.title, "s": t.section.title, "u": t.url, "d": t.summary,
              "r": t.ready, "x": t.text[:2000]}
             for s in self.sections for t in s.topics
         ]
+        items += [
+            {"t": f"{s.short or s.title} formula sheet", "s": s.title, "u": s.formulas_url,
+             "d": "Every key formula and rule in this section, on one page.", "r": True, "x": s.formulas_text[:2000]}
+            for s in self.sections if s.formulas_html
+        ]
+        return items

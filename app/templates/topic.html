@@ -5,14 +5,7 @@
 {% block main %}
 <div class="topic-layout">
   <aside class="sidebar" aria-label="{{ topic.section.title }} topics">
-    <a class="sidebar-title" href="/{{ topic.section.slug }}">{{ topic.section.title }}</a>
-    <ol>
-      {% for t in topic.section.topics %}
-      <li class="{{ 'current' if t is sameas topic }} {{ 'soon' if not t.ready }}">
-        {% if t.ready %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}<span>{{ t.title }}</span>{% endif %}
-      </li>
-      {% endfor %}
-    </ol>
+    {% with sec = topic.section, current = topic %}{% include "_sidebar_topics.html" %}{% endwith %}
     {% if topic.toc %}
     <p class="sidebar-title">On this page</p>
     <ul class="toc">

@@ -31,6 +31,8 @@ def test_every_ready_topic_has_a_visualiser_file_and_quiz(library):
 def test_no_orphan_content_files(library):
     known = {(s.slug, t.slug) for s in library.sections for t in s.topics}
     for path in library.root.glob("*/*.md"):
+        if path.stem == "formulas":  # section formula sheet, not a topic
+            continue
         assert (path.parent.name, path.stem) in known, f"{path} is not listed in sections.yaml"
 
 
@@ -59,7 +61,22 @@ def test_pages(client, library):
             assert r.status_code == 200, t.url
     assert client.get("/nope").status_code == 404
     assert client.get("/calculus/nope").status_code == 404
-    assert len(client.get("/search.json").get_json()) == sum(len(s.topics) for s in library.sections)
+    sheets = [s for s in library.sections if s.formulas_html]
+    assert len(client.get("/search.json").get_json()) == sum(len(s.topics) for s in library.sections) + len(sheets)
+
+
+def test_formula_sheets(client, library):
+    import re
+    for s in library.sections:
+        r = client.get(f"/{s.slug}/formulas")
+        if not s.formulas_html:
+            assert r.status_code == 404
+            continue
+        assert r.status_code == 200, s.slug
+        text = re.sub(r'<(span|div) class="math[^"]*">.*?</\1>', "", s.formulas_html, flags=re.S)
+        assert "$" not in text, f"unbalanced $ in {s.slug} formula sheet"
+        for link in re.findall(r'href="(/[^"]+)"', s.formulas_html):  # lesson links must resolve
+            assert client.get(link).status_code == 200, link
 
 
 # ---------- Quiz generators ----------

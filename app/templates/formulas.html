@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% set active_section = section.slug %}
+{% block title %}{{ section.title }} formula sheet · CodeMath{% endblock %}
+{% block description %}Every key formula and rule in {{ section.title }}, on one page.{% endblock %}
+{% block main %}
+<div class="topic-layout">
+  <aside class="sidebar" aria-label="{{ section.title }} topics">
+    {% with sec = section, on_formulas = true %}{% include "_sidebar_topics.html" %}{% endwith %}
+    {% if section.formulas_toc %}
+    <p class="sidebar-title">On this page</p>
+    <ul class="toc">{% for h in section.formulas_toc %}<li><a href="#{{ h.id }}">{{ h.name }}</a></li>{% endfor %}</ul>
+    {% endif %}
+  </aside>
+  <article class="topic formula-sheet">
+    <nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/{{ section.slug }}">{{ section.title }}</a></nav>
+    <h1>{{ section.title }}: formula sheet</h1>
+    <p class="lede">The key results from every topic in this section. Each heading links back to its lesson. <button class="btn small ghost" type="button" onclick="window.print()">Print</button></p>
+    <div class="prose">{{ section.formulas_html | safe }}</div>
+  </article>
+</div>
+{% endblock %}

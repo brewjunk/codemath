@@ -1,5 +1,7 @@
 # The site map. Order here is reading order.
 # A topic goes live as soon as content/<section>/<topic>.md exists.
+# `group` puts consecutive topics under a sub-section heading in the navigation.
+# content/<section>/formulas.md, if present, becomes the section's formula sheet.
 
 sections:
   - slug: foundations
@@ -8,9 +10,12 @@ sections:
     icon: "f(x)"
     blurb: The algebra, functions and trigonometry everything else is built on.
     topics:
-      - {slug: functions, title: Functions & graphs, summary: Domain, range, composition and inverses, and what a graph really shows.}
-      - {slug: trigonometry, title: Trigonometry, summary: The unit circle, radians, identities and the shape of sine and cosine.}
-      - {slug: exponentials-logs, title: Exponentials & logarithms, summary: Growth, decay and the inverse that turns multiplication into addition.}
+      - {slug: number-systems, group: "Numbers & algebra", title: "Number systems", summary: "Binary, hexadecimal, two's complement and floating point."}
+      - {slug: polynomials, group: "Numbers & algebra", title: "Polynomials", summary: "Roots, factors, division and the shape of a polynomial graph."}
+      - {slug: sequences-sums, group: "Numbers & algebra", title: "Sequences & sums", summary: "Sigma notation, arithmetic and geometric sequences, and their sums."}
+      - {slug: functions, group: "Functions", title: "Functions & graphs", summary: "Domain, range, composition and inverses, and what a graph really shows."}
+      - {slug: exponentials-logs, group: "Functions", title: "Exponentials & logarithms", summary: "Growth, decay and the inverse that turns multiplication into addition."}
+      - {slug: trigonometry, group: "Functions", title: "Trigonometry", summary: "The unit circle, radians, identities and the shape of sine and cosine."}
 
   - slug: calculus
     short: Calculus
@@ -18,12 +23,15 @@ sections:
     icon: "∫"
     blurb: Rates of change and accumulation, from limits to differential equations.
     topics:
-      - {slug: limits, title: Limits, summary: What a function approaches, and how continuity is defined.}
-      - {slug: derivatives, title: Derivatives, summary: The slope of a curve at a single point, and the rules that make it easy to find.}
-      - {slug: integrals, title: Integrals, summary: Area under a curve as a limit of sums, and the Fundamental Theorem.}
-      - {slug: integration-techniques, title: Integration techniques, summary: Substitution, integration by parts and partial fractions.}
-      - {slug: differential-equations, title: Differential equations, summary: Separable and linear first-order equations, and slope fields.}
-      - {slug: series, title: Sequences & series, summary: Convergence tests, power series and Taylor polynomials.}
+      - {slug: limits, group: "Differential calculus", title: "Limits", summary: "What a function approaches, and how continuity is defined."}
+      - {slug: derivatives, group: "Differential calculus", title: "Derivatives", summary: "The slope of a curve at a single point, and the rules that make it easy to find."}
+      - {slug: applications-derivatives, group: "Differential calculus", title: "Applications of derivatives", summary: "Optimisation, curve sketching, L'Hôpital's rule and Newton's method."}
+      - {slug: integrals, group: "Integral calculus", title: "Integrals", summary: "Area under a curve as a limit of sums, and the Fundamental Theorem."}
+      - {slug: integration-techniques, group: "Integral calculus", title: "Integration techniques", summary: "Substitution, integration by parts, partial fractions and trig substitution."}
+      - {slug: series, group: "Series", title: "Sequences & series", summary: "Convergence tests, power series and Taylor polynomials."}
+      - {slug: differential-equations, group: "Differential equations", title: "First-order ODEs", summary: "Separable and linear first-order equations, and slope fields."}
+      - {slug: second-order-odes, group: "Differential equations", title: "Second-order ODEs", summary: "Constant-coefficient equations, the characteristic equation and oscillation."}
+      - {slug: partial-derivatives, group: "Several variables", title: "Partial derivatives & gradients", summary: "Functions of two variables, the gradient, and gradient descent."}
 
   - slug: linear-algebra
     short: Linear algebra
@@ -31,11 +39,15 @@ sections:
     icon: "[A]"
     blurb: Vectors, matrices and the geometry of linear maps.
     topics:
-      - {slug: vectors, title: Vectors, summary: Addition, scaling, dot products, lengths and angles.}
-      - {slug: matrix-transformations, title: Matrix transformations, summary: A matrix is a function that moves the plane. See where the basis vectors land.}
-      - {slug: linear-systems, title: Systems of equations, summary: Gaussian elimination, row-echelon form and what the solutions look like.}
-      - {slug: determinants, title: Determinants, summary: The factor by which a matrix scales area, and what zero means.}
-      - {slug: eigenvalues, title: Eigenvalues & eigenvectors, summary: The directions a matrix only stretches.}
+      - {slug: vectors, group: "Vectors & matrices", title: "Vectors", summary: "Addition, scaling, dot products, lengths and angles."}
+      - {slug: matrix-transformations, group: "Vectors & matrices", title: "Matrix transformations", summary: "A matrix is a function that moves the plane. See where the basis vectors land."}
+      - {slug: determinants, group: "Vectors & matrices", title: "Determinants", summary: "The factor by which a matrix scales area, and what zero means."}
+      - {slug: linear-systems, group: "Systems & spaces", title: "Systems of equations", summary: "Gaussian elimination, row-echelon form and what the solutions look like."}
+      - {slug: span-independence, group: "Systems & spaces", title: "Span, independence & basis", summary: "Which vectors you can reach, when vectors are redundant, and dimension."}
+      - {slug: rank-inverses, group: "Systems & spaces", title: "Rank, null space & inverses", summary: "Column space, null space, the rank–nullity theorem and inverting a matrix."}
+      - {slug: orthogonality, group: "Systems & spaces", title: "Orthogonality & least squares", summary: "Projections, Gram–Schmidt and fitting the best line to data."}
+      - {slug: eigenvalues, group: "Eigenvalues", title: "Eigenvalues & eigenvectors", summary: "The directions a matrix only stretches."}
+      - {slug: diagonalisation, group: "Eigenvalues", title: "Diagonalisation & Markov chains", summary: "Changing to the eigenbasis, matrix powers and long-run behaviour."}
 
   - slug: complex-numbers
     short: Complex
@@ -43,9 +55,9 @@ sections:
     icon: "i"
     blurb: Numbers with a second dimension, and why rotation is just multiplication.
     topics:
-      - {slug: complex-arithmetic, title: Complex arithmetic, summary: Adding, multiplying and dividing in the Argand plane.}
-      - {slug: polar-form, title: Polar form & De Moivre, summary: Modulus, argument, Euler's formula and powers.}
-      - {slug: roots-of-unity, title: Roots of unity, summary: Solving z^n = 1, and the regular polygons that appear.}
+      - {slug: complex-arithmetic, title: "Complex arithmetic", summary: "Adding, multiplying and dividing in the Argand plane."}
+      - {slug: polar-form, title: "Polar form & De Moivre", summary: "Modulus, argument, Euler's formula and powers."}
+      - {slug: roots-of-unity, title: "Roots of unity", summary: "Solving z^n = 1, and the regular polygons that appear."}
 
   - slug: logic-proof
     short: Logic
@@ -53,20 +65,40 @@ sections:
     icon: "⊢"
     blurb: The language of mathematics, and how to argue that something is true.
     topics:
-      - {slug: propositional-logic, title: Propositional logic, summary: Connectives, truth tables, equivalence and quantifiers.}
-      - {slug: sets, title: Sets, summary: Set operations, Venn diagrams, power sets and Cartesian products.}
-      - {slug: proof-techniques, title: Proof techniques, summary: Direct proof, contrapositive, contradiction and counterexample.}
-      - {slug: induction, title: Induction, summary: Proving infinitely many statements with one domino argument.}
+      - {slug: propositional-logic, group: "Logic", title: "Propositional logic", summary: "Connectives, truth tables and logical equivalence."}
+      - {slug: boolean-algebra, group: "Logic", title: "Boolean algebra & circuits", summary: "Laws of Boolean algebra, logic gates and Karnaugh-map simplification."}
+      - {slug: predicate-logic, group: "Logic", title: "Predicate logic", summary: "Quantifiers, nested quantifiers, negation and translating English."}
+      - {slug: sets, group: "Sets", title: "Sets", summary: "Set operations, Venn diagrams, power sets and Cartesian products."}
+      - {slug: countability, group: "Sets", title: "Countability & infinity", summary: "Bijections, countable sets and Cantor's diagonal argument."}
+      - {slug: proof-techniques, group: "Proof", title: "Proof techniques", summary: "Direct proof, contrapositive, contradiction and counterexample."}
+      - {slug: induction, group: "Proof", title: "Induction", summary: "Proving infinitely many statements with one domino argument."}
 
   - slug: discrete
     short: Discrete
     title: Discrete structures
     icon: "◇"
-    blurb: Relations, counting and graphs, the maths of things you can list.
+    blurb: Relations, counting, graphs and the analysis of algorithms.
     topics:
-      - {slug: relations-functions, title: Relations & functions, summary: Equivalence relations, partial orders, injective and surjective maps.}
-      - {slug: counting, title: Counting, summary: Permutations, combinations, the pigeonhole principle and inclusion-exclusion.}
-      - {slug: graph-theory, title: Graph theory, summary: Paths, trees, connectivity, BFS/DFS, colouring and Euler tours.}
+      - {slug: relations-functions, group: "Relations", title: "Relations & functions", summary: "Equivalence relations, injective and surjective maps."}
+      - {slug: partial-orders, group: "Relations", title: "Partial orders", summary: "Hasse diagrams, lattices and topological sorting."}
+      - {slug: counting, group: "Counting", title: "Counting", summary: "Permutations, combinations, the pigeonhole principle and inclusion-exclusion."}
+      - {slug: generating-functions, group: "Counting", title: "Generating functions", summary: "Encoding a sequence as a power series to count and solve."}
+      - {slug: asymptotics, group: "Analysis of algorithms", title: "Asymptotic notation", summary: "Big-O, Θ and Ω, and how running times compare."}
+      - {slug: recurrences, group: "Analysis of algorithms", title: "Recurrence relations", summary: "Linear recurrences, recursion trees and the master theorem."}
+      - {slug: graph-theory, group: "Graphs", title: "Graph theory", summary: "Paths, trees, connectivity, BFS/DFS, colouring and Euler tours."}
+      - {slug: graph-algorithms, group: "Graphs", title: "Shortest paths & spanning trees", summary: "Dijkstra's algorithm, Prim's and Kruskal's algorithms."}
+      - {slug: planar-graphs, group: "Graphs", title: "Planarity & Hamilton cycles", summary: "Euler's formula V − E + F = 2, Kuratowski, and Hamilton cycles."}
+
+  - slug: probability
+    short: Probability
+    title: Probability
+    icon: "P"
+    blurb: Chance, uncertainty and expectation, the maths behind randomised algorithms and machine learning.
+    topics:
+      - {slug: probability-basics, group: "Events", title: "Probability basics", summary: "Sample spaces, events, the axioms and counting outcomes."}
+      - {slug: conditional-bayes, group: "Events", title: "Conditional probability & Bayes", summary: "Conditioning, independence and Bayes' theorem."}
+      - {slug: random-variables, group: "Random variables", title: "Random variables & expectation", summary: "Expected value, variance and linearity of expectation."}
+      - {slug: distributions, group: "Random variables", title: "Common distributions", summary: "Binomial, geometric, Poisson and normal, and the central limit theorem."}
 
   - slug: number-theory
     short: Crypto
@@ -74,8 +106,20 @@ sections:
     icon: "mod"
     blurb: Primes, modular arithmetic and the mathematics that keeps secrets.
     topics:
-      - {slug: divisibility-gcd, title: Divisibility & GCD, summary: Primes, the Euclidean algorithm and Bézout's identity.}
-      - {slug: modular-arithmetic, title: Modular arithmetic, summary: Clock arithmetic, inverses, Fermat's little theorem.}
-      - {slug: classical-ciphers, title: Classical ciphers, summary: Caesar, affine and Vigenère ciphers, and how to break them.}
-      - {slug: rsa, title: RSA, summary: Public-key cryptography from two primes and a modular inverse.}
-      - {slug: error-correcting-codes, title: Error-correcting codes, summary: Parity, Hamming distance and the Hamming (7,4) code.}
+      - {slug: divisibility-gcd, group: "Integers", title: "Divisibility & GCD", summary: "Primes, the Euclidean algorithm and Bézout's identity."}
+      - {slug: modular-arithmetic, group: "Integers", title: "Modular arithmetic", summary: "Clock arithmetic, inverses, Fermat's little theorem."}
+      - {slug: chinese-remainder, group: "Integers", title: "Chinese remainder theorem", summary: "Solving simultaneous congruences, and why it speeds up RSA."}
+      - {slug: primality, group: "Integers", title: "Primes & primality testing", summary: "The sieve, the prime number theorem, and Fermat and Miller–Rabin tests."}
+      - {slug: classical-ciphers, group: "Cryptography", title: "Classical ciphers", summary: "Caesar, affine and Vigenère ciphers, and how to break them."}
+      - {slug: diffie-hellman, group: "Cryptography", title: "Diffie–Hellman & discrete logs", summary: "Agreeing on a secret in public, and the problem that keeps it safe."}
+      - {slug: rsa, group: "Cryptography", title: "RSA", summary: "Public-key cryptography from two primes and a modular inverse."}
+      - {slug: error-correcting-codes, group: "Coding theory", title: "Error-correcting codes", summary: "Parity, Hamming distance and the Hamming (7,4) code."}
+
+  - slug: algebra
+    short: Algebra
+    title: Algebraic structures
+    icon: "G"
+    blurb: Groups, rings and fields, the abstract structures under cryptography and coding.
+    topics:
+      - {slug: groups, title: "Groups", summary: "Axioms, Cayley tables, symmetry, subgroups and Lagrange's theorem."}
+      - {slug: rings-fields, title: "Rings & finite fields", summary: "Rings, fields, Z_p, polynomial arithmetic and GF(2^n)."}

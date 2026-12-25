@@ -1,0 +1,15 @@
+{# Grouped topic list for a section. Expects `sec` and optional `current` (a Topic) / `on_formulas`. #}
+<a class="sidebar-title" href="/{{ sec.slug }}">{{ sec.title }}</a>
+{% for name, ts in sec.groups %}
+{% if name %}<p class="sidebar-group">{{ name }}</p>{% endif %}
+<ol>
+  {% for t in ts %}
+  <li class="{{ 'current' if current is defined and t is sameas current }} {{ 'soon' if not t.ready }}">
+    {% if t.ready %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}<span>{{ t.title }}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% endfor %}
+{% if sec.formulas_html %}
+<ol><li class="sheet{{ ' current' if on_formulas is defined }}"><a href="{{ sec.formulas_url }}">Formula sheet</a></li></ol>
+{% endif %}

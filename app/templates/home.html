@@ -24,13 +24,17 @@
         <p>{{ s.blurb }}</p>
       </div>
     </header>
+    {% for name, ts in s.groups %}
+    {% if name %}<p class="home-group">{{ name }}</p>{% endif %}
     <ol class="topic-list">
-      {% for t in s.topics %}
+      {% for t in ts %}
       <li class="{{ 'ready' if t.ready else 'soon' }}">
         {% if t.ready %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}<span>{{ t.title }}</span><small>soon</small>{% endif %}
       </li>
       {% endfor %}
     </ol>
+    {% endfor %}
+    {% if s.formulas_html %}<p class="home-sheet"><a href="{{ s.formulas_url }}">Formula sheet →</a></p>{% endif %}
   </article>
   {% endfor %}
 </section>

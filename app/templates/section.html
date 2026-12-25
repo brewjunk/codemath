@@ -7,10 +7,14 @@
   <nav class="crumbs"><a href="/">Home</a><span>/</span>{{ section.title }}</nav>
   <h1>{{ section.title }}</h1>
   <p class="lede">{{ section.blurb }}</p>
+  {% if section.formulas_html %}<p><a class="btn" href="{{ section.formulas_url }}">Formula sheet</a></p>{% endif %}
+  {% set n = namespace(i=0) %}
+  {% for name, ts in section.groups %}
+  {% if name %}<h2 class="group-head">{{ name }}</h2>{% endif %}
   <ol class="topic-rows">
-    {% for t in section.topics %}
+    {% for t in ts %}{% set n.i = n.i + 1 %}
     <li class="{{ 'ready' if t.ready else 'soon' }}">
-      <span class="num">{{ loop.index }}</span>
+      <span class="num">{{ n.i }}</span>
       <div>
         {% if t.ready %}<a href="{{ t.url }}"><h2>{{ t.title }}</h2></a>{% else %}<h2>{{ t.title }} <small>coming soon</small></h2>{% endif %}
         <p>{{ t.summary }}</p>
@@ -18,5 +22,6 @@
     </li>
     {% endfor %}
   </ol>
+  {% endfor %}
 </div>
 {% endblock %}

@@ -65,6 +65,13 @@ def create_app(test_config: dict | None = None) -> Flask:
             abort(404)
         return render_template("section.html", section=s)
 
+    @app.get("/<section_slug>/formulas")
+    def formulas(section_slug: str):
+        s = library.section(section_slug)
+        if not s or not s.formulas_html:
+            abort(404)
+        return render_template("formulas.html", section=s)
+
     @app.get("/<section_slug>/<topic_slug>")
     def topic(section_slug: str, topic_slug: str):
         t = library.topic(section_slug, topic_slug)

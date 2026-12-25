@@ -1,5 +1,5 @@
 ---
-title: Differential equations
+title: First-order ODEs
 summary: Separable and linear first-order equations, slope fields and Euler's method.
 visualiser: slopefield
 quiz: true

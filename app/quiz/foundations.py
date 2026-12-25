@@ -178,3 +178,158 @@ def log_laws(rng: random.Random) -> Question:
         solution=(f"Quotient and power laws: $\\log_b\\frac{{{xs}}}{{{ys}}} = {m if m > 1 else ''}\\log_b x - "
                   f"{n if n > 1 else ''}\\log_b y = {m}({p}) - {n}({q}) = {val}$."),
     )
+
+
+# ---------------------------------------------------------------------------
+# Number systems
+# ---------------------------------------------------------------------------
+
+@quiz("number-systems")
+def binary_to_decimal(rng: random.Random) -> Question:
+    n = rng.randint(17, 255)
+    b = format(n, "b")
+    parts = [f"2^{{{len(b) - 1 - i}}}" for i, c in enumerate(b) if c == "1"]
+    return Question(
+        prompt=f"Convert the binary number $({b})_2$ to decimal.",
+        kind="number", answer=n, placeholder="decimal",
+        solution=f"Add the place values of the 1 bits: ${' + '.join(parts)} = {n}$.",
+    )
+
+
+@quiz("number-systems")
+def twos_complement(rng: random.Random) -> Question:
+    v = rng.choice([rng.randint(-128, -1), rng.randint(-128, -1), rng.randint(0, 127)])
+    bits = format(v & 0xFF, "08b")
+    u = v & 0xFF
+    return Question(
+        prompt=f"What value does the 8-bit two's complement pattern `{bits}` represent?",
+        kind="number", answer=v, placeholder="signed value",
+        solution=(f"As unsigned it is ${u}$. " + (f"The top bit is 1, so subtract $2^8 = 256$: ${u} - 256 = {v}$."
+                                                   if v < 0 else "The top bit is 0, so it is just the unsigned value.")),
+    )
+
+
+@quiz("number-systems")
+def hex_to_decimal(rng: random.Random) -> Question:
+    n = rng.randint(256, 65535)
+    hx = format(n, "X")
+    digits = [int(c, 16) for c in hx]
+    terms = " + ".join(f"{d}\\cdot 16^{{{len(hx) - 1 - i}}}" for i, d in enumerate(digits))
+    return Question(
+        prompt=f"Convert `0x{hx}` to decimal.",
+        kind="number", answer=n, placeholder="decimal",
+        solution=f"Each hex digit is worth a power of 16 (A=10, …, F=15): ${terms} = {n}$.",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Polynomials
+# ---------------------------------------------------------------------------
+
+def _poly_tex(c: list[int]) -> str:
+    d = len(c) - 1
+    out = ""
+    for i, v in enumerate(c):
+        if v == 0:
+            continue
+        p = d - i
+        mag = abs(v)
+        coef = "" if mag == 1 and p > 0 else str(mag)
+        term = "" if p == 0 else "x" if p == 1 else f"x^{{{p}}}"
+        out += (" - " if v < 0 else " + ") if out else ("-" if v < 0 else "")
+        out += coef + term
+    return out or "0"
+
+
+@quiz("polynomials")
+def remainder_theorem(rng: random.Random) -> Question:
+    c = [rng.choice([1, 2, -1, 3])] + [rng.randint(-5, 5) for _ in range(3)]
+    a = rng.choice([-3, -2, -1, 1, 2, 3])
+    r = sum(v * a ** (3 - i) for i, v in enumerate(c))
+    return Question(
+        prompt=f"Find the remainder when $p(x) = {_poly_tex(c)}$ is divided by $x {'-' if a > 0 else '+'} {abs(a)}$.",
+        kind="number", answer=r, placeholder="remainder",
+        solution=f"Remainder theorem: the remainder on dividing by $x - a$ is $p(a)$. Here $p({a}) = {r}$. No long division needed.",
+    )
+
+
+@quiz("polynomials")
+def factor_k(rng: random.Random) -> Question:
+    a = rng.choice([-3, -2, -1, 1, 2, 3])
+    p, q = rng.randint(-4, 4), rng.randint(-6, 6)
+    # p(x) = x^3 + p x^2 + q x + k has x = a as a root  =>  k = -(a^3 + p a^2 + q a)
+    k = -(a ** 3 + p * a * a + q * a)
+    c = [1, p, q]
+    shown = _poly_tex(c + [0]).replace("x^{3}", "x^3")
+    return Question(
+        prompt=f"For which $k$ is $x {'-' if a > 0 else '+'} {abs(a)}$ a factor of ${shown} + k$?",
+        kind="number", answer=k, placeholder="k",
+        solution=(f"Factor theorem: $x - ({a})$ is a factor exactly when $p({a}) = 0$. "
+                  f"$({a})^3 + ({p})({a})^2 + ({q})({a}) + k = {a ** 3 + p * a * a + q * a} + k = 0$, so $k = {k}$."),
+    )
+
+
+@quiz("polynomials")
+def vieta(rng: random.Random) -> Question:
+    r1, r2 = rng.randint(-6, 6), rng.randint(-6, 6)
+    lead = rng.choice([1, 2, 3])
+    b, c = -lead * (r1 + r2), lead * r1 * r2
+    ask = rng.choice(["sum", "product"])
+    ans = Fraction(-b, lead) if ask == "sum" else Fraction(c, lead)
+    return Question(
+        prompt=f"Without solving, find the {ask} of the roots of ${_poly_tex([lead, b, c])} = 0$.",
+        kind="number", answer=ans, placeholder="value",
+        solution=(f"For $ax^2 + bx + c$, the roots sum to $-b/a$ and multiply to $c/a$ (Vieta). "
+                  f"Here $a = {lead}$, $b = {b}$, $c = {c}$, so the {ask} is ${_frac(ans)}$. (The roots are ${r1}$ and ${r2}$.)"),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Sequences & sums
+# ---------------------------------------------------------------------------
+
+@quiz("sequences-sums")
+def arithmetic_sum(rng: random.Random) -> Question:
+    a, d, n = rng.randint(-5, 12), rng.choice([2, 3, 4, 5, 7, -2, -3]), rng.randint(10, 40)
+    s = n * (2 * a + (n - 1) * d) // 2
+    last = a + (n - 1) * d
+    return Question(
+        prompt=f"Find the sum of the first {n} terms of the arithmetic sequence ${a}, {a + d}, {a + 2 * d}, \\dots$",
+        kind="number", answer=s, placeholder="sum",
+        solution=(f"$a = {a}$, $d = {d}$, and the last term is $a + (n-1)d = {last}$. "
+                  f"$S_n = \\frac{{n}}{{2}}(\\text{{first}} + \\text{{last}}) = \\frac{{{n}}}{{2}}({a} + {last}) = {s}$."),
+    )
+
+
+@quiz("sequences-sums")
+def geometric_sum(rng: random.Random) -> Question:
+    kind = rng.choice(["finite", "infinite"])
+    if kind == "finite":
+        a, r, n = rng.randint(1, 5), rng.choice([2, 3, -2]), rng.randint(5, 9)
+        s = a * (r ** n - 1) // (r - 1)
+        return Question(
+            prompt=f"Find ${a} + {a * r} + {a * r * r} + \\cdots$ up to {n} terms (a geometric sequence).",
+            kind="number", answer=s, placeholder="sum",
+            solution=f"$S_n = a\\frac{{r^n - 1}}{{r - 1}} = {a}\\cdot\\frac{{({r})^{{{n}}} - 1}}{{{r} - 1}} = {s}$.",
+        )
+    a = rng.randint(1, 9)
+    r = rng.choice([Fraction(1, 2), Fraction(1, 3), Fraction(2, 3), Fraction(-1, 2), Fraction(1, 4), Fraction(3, 4)])
+    s = Fraction(a) / (1 - r)
+    return Question(
+        prompt=f"Find the infinite sum ${a} + {_frac(a * r)} + {_frac(a * r * r)} + \\cdots$",
+        kind="number", answer=s, placeholder="sum",
+        solution=f"Geometric with $a = {a}$, $r = {_frac(r)}$, and $|r| < 1$, so $S_\\infty = \\frac{{a}}{{1 - r}} = \\frac{{{a}}}{{{_frac(1 - r)}}} = {_frac(s)}$.",
+    )
+
+
+@quiz("sequences-sums")
+def sigma_eval(rng: random.Random) -> Question:
+    p, q = rng.randint(1, 5), rng.randint(-6, 6)
+    n = rng.randint(5, 20)
+    s = p * n * (n + 1) // 2 + q * n
+    return Question(
+        prompt=f"Evaluate $\\displaystyle\\sum_{{k=1}}^{{{n}}} ({p}k {'+' if q >= 0 else '-'} {abs(q)})$.",
+        kind="number", answer=s, placeholder="value",
+        solution=(f"Split the sum: ${p}\\sum k {'+' if q >= 0 else '-'} \\sum {abs(q)} = {p}\\cdot\\frac{{{n}\\cdot{n + 1}}}{{2}} "
+                  f"{'+' if q >= 0 else '-'} {abs(q)}\\cdot{n} = {s}$."),
+    )
