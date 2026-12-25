@@ -115,11 +115,23 @@ def antiderivative_ok(user_text: str, integrand_text: str) -> bool:
     return _same(sp.diff(user, sp.Symbol("x")), integrand)
 
 
+def _rounded_ok(text: str, answer: float) -> bool:
+    """Accept a decimal rounded to at least 3 significant figures, e.g. 0.224 for 9/(2e^3).
+
+    Integer answers must be exact: rounding only applies when the true answer isn't whole."""
+    m = re.fullmatch(r"\s*-?(\d*)\.(\d+)\s*", text.replace("\u2212", "-"))
+    if not m or float(answer).is_integer():
+        return False
+    places = len(m.group(2))
+    sig = len((m.group(1) + m.group(2)).lstrip("0"))
+    return sig >= 3 and abs(float(text.replace("\u2212", "-")) - answer) <= 0.5 * 10 ** -places + 1e-12
+
+
 def check_answer(kind: str, answer, response: str) -> bool:
     response = (response or "")[:MAX_LEN]
     if kind == "number":
         n = parse_number(response)
-        return n is not None and _close(n, float(answer))
+        return n is not None and (_close(n, float(answer)) or _rounded_ok(response, float(answer)))
     if kind == "vector":
         v = parse_vector(response)
         return v is not None and len(v) == len(answer) and all(map(_close, v, answer))

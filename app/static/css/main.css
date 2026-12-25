@@ -326,7 +326,7 @@ body:not(.home) .masthead-title { font-size: clamp(1.6rem, 3.5vw, 1.9rem); paddi
 .viz-readout .k { color: var(--ink-muted); }
 .toggle { display: flex; align-items: center; gap: .5rem; cursor: pointer; user-select: none; color: var(--ink-body); }
 .toggle input { accent-color: var(--ink); width: .95rem; height: .95rem; margin: 0; }
-.slider { display: grid; grid-template-columns: 1.6rem 1fr 3.4rem; align-items: center; gap: .5rem; }
+.slider { display: grid; grid-template-columns: minmax(1.6rem, max-content) 1fr 3.4rem; align-items: center; gap: .5rem; }
 .slider label { font-style: italic; font-size: 1.1rem; }
 .slider output { font-family: var(--mono); font-size: .78rem; text-align: right; color: var(--ink-body); }
 input[type=range] { width: 100%; accent-color: var(--ink); }
