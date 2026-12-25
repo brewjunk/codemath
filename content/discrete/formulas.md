@@ -1,0 +1,112 @@
+## Relations & functions
+
+[Lesson →](/discrete/relations-functions)
+
+| | |
+|---|---|
+| Reflexive / symmetric / transitive | $aRa$; $\;aRb \Rightarrow bRa$; $\;aRb \land bRc \Rightarrow aRc$ |
+| Equivalence relation | reflexive + symmetric + transitive; its classes partition the set |
+| Injective | $f(a) = f(b) \Rightarrow a = b$ |
+| Surjective | every $y$ in the codomain is $f(x)$ for some $x$ |
+| Number of functions $A \to B$ | $\lvert B\rvert^{\lvert A\rvert}$ |
+| Relations on an $n$-set | $2^{n^2}$ |
+
+## Partial orders
+
+[Lesson →](/discrete/partial-orders)
+
+| | |
+|---|---|
+| Partial order | reflexive + **antisymmetric** + transitive |
+| Hasse diagram | draw only covering pairs, with larger elements higher |
+| Divisor lattice | join $= \operatorname{lcm}$, meet $= \gcd$; $b$ covers $a$ iff $b/a$ is prime |
+| Subset lattice | join $= \cup$, meet $= \cap$ |
+| Topological sort | exists iff the dependency graph has no cycle (Kahn's algorithm) |
+
+## Counting
+
+[Lesson →](/discrete/counting)
+
+| | |
+|---|---|
+| Permutations | $P(n, k) = \frac{n!}{(n-k)!}$ (order matters) |
+| Combinations | $\binom nk = \frac{n!}{k!(n-k)!}$ (order doesn't matter) |
+| Multiset permutations | $\frac{n!}{n_1!\,n_2!\cdots n_k!}$ |
+| Stars and bars | choose $k$ from $n$ types with repetition: $\binom{n+k-1}{k}$ |
+| Pascal | $\binom nk = \binom{n-1}{k-1} + \binom{n-1}{k}$ |
+| Binomial theorem | $(x+y)^n = \sum_k\binom nk x^ky^{n-k}$ |
+| Pigeonhole | $n$ items in $m$ boxes: some box has $\ge\lceil n/m\rceil$ |
+
+## Generating functions
+
+[Lesson →](/discrete/generating-functions)
+
+| | |
+|---|---|
+| Definition | $A(x) = \sum_{n\ge0} a_nx^n$ |
+| Geometric | $\frac{1}{1 - cx} = \sum c^nx^n$ |
+| Derivative trick | $\frac{1}{(1-x)^2} = \sum (n+1)x^n$ |
+| Multisets | $\frac{1}{(1-x)^k} = \sum\binom{n+k-1}{k-1}x^n$ |
+| Product | $[x^n]A(x)B(x) = \sum_{k=0}^n a_kb_{n-k}$ (convolution) |
+| Fibonacci | $\sum F_nx^n = \frac{x}{1 - x - x^2}$ |
+
+## Asymptotic notation
+
+[Lesson →](/discrete/asymptotics)
+
+| | |
+|---|---|
+| Big-O | $f = O(g) \iff \exists c, n_0\;\forall n \ge n_0:\ f(n) \le c\,g(n)$ |
+| Big-Ω | $f = \Omega(g) \iff \exists c, n_0\;\forall n \ge n_0:\ f(n) \ge c\,g(n)$ |
+| Big-Θ | $O(g)$ and $\Omega(g)$ |
+| Limit test | $\lim f/g = 0 \Rightarrow f = o(g)$; $\;= L \in (0, \infty) \Rightarrow f = \Theta(g)$ |
+| Hierarchy | $1 \ll \log n \ll \sqrt n \ll n \ll n\log n \ll n^2 \ll 2^n \ll n!$ |
+
+## Recurrence relations
+
+[Lesson →](/discrete/recurrences)
+
+| | |
+|---|---|
+| Characteristic equation | $a_n = c_1a_{n-1} + c_2a_{n-2} \Rightarrow r^2 = c_1r + c_2$ |
+| Distinct roots | $a_n = Ar_1^n + Br_2^n$ |
+| Repeated root | $a_n = (A + Bn)r^n$ |
+| Master theorem | $T(n) = aT(n/b) + n^d$: $\;d < \log_ba \Rightarrow n^{\log_ba}$; $\;d = \log_ba \Rightarrow n^d\log n$; $\;d > \log_ba \Rightarrow n^d$ |
+| Tower of Hanoi | $H_n = 2H_{n-1} + 1 = 2^n - 1$ |
+
+## Graph theory
+
+[Lesson →](/discrete/graph-theory)
+
+| | |
+|---|---|
+| Handshake lemma | $\sum_v \deg v = 2E$ (so the number of odd-degree vertices is even) |
+| Trees | connected and acyclic; $E = V - 1$ |
+| Euler circuit | connected and every degree even; an Euler path iff exactly 2 odd vertices |
+| Bipartite | 2-colourable $\iff$ no odd cycle |
+| $K_n$ | $\binom n2$ edges |
+| BFS / DFS | $O(V + E)$; BFS finds fewest-edge paths |
+
+## Shortest paths & spanning trees
+
+[Lesson →](/discrete/graph-algorithms)
+
+| | |
+|---|---|
+| Relaxation | if $d(u) + w(u,v) < d(v)$, set $d(v) \leftarrow d(u) + w(u,v)$ |
+| Dijkstra | needs weights $\ge 0$; $O((V+E)\log V)$ with a heap |
+| Prim | grow one tree by the cheapest leaving edge; $O(E\log V)$ |
+| Kruskal | cheapest edges first, skipping cycles (union–find); $O(E\log E)$ |
+| Cut property | the lightest edge across any cut is in some MST |
+
+## Planarity & Hamilton cycles
+
+[Lesson →](/discrete/planar-graphs)
+
+| | |
+|---|---|
+| Euler's formula | $V - E + F = 2$ (connected plane graph) |
+| Edge bounds | planar $\Rightarrow E \le 3V - 6$; planar and triangle-free $\Rightarrow E \le 2V - 4$ |
+| Kuratowski | planar $\iff$ no subdivision of $K_5$ or $K_{3,3}$ |
+| Four colour theorem | planar $\Rightarrow \chi \le 4$ |
+| Dirac | $\deg v \ge n/2$ for all $v$ $\Rightarrow$ Hamiltonian |

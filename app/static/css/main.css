@@ -540,3 +540,7 @@ button.bit { cursor: pointer; }
 .q-rel td { padding: 2px; }
 .q-cell { width: 2.6rem; height: 2.6rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink3, #999); font-size: 1.1rem; cursor: pointer; }
 .q-cell.on { background: var(--v-red); color: #fff; border-color: var(--v-red); }
+
+/* ---------- Weighted graphs ---------- */
+.wg-table table { width: 100%; }
+.wg-table td, .wg-table th { text-align: center; font-family: var(--mono); font-size: .85rem; }

@@ -193,3 +193,409 @@ def special_graphs(rng: random.Random) -> Question:
     n = rng.randint(3, 9)
     return Question(prompt=f"What is the chromatic number $\\chi(K_{{{n}}})$?", kind="number", answer=n, placeholder="colours",
                     solution=f"Every vertex is adjacent to every other, so all {n} need different colours: $\\chi(K_{{{n}}}) = {n}$.")
+
+
+# ---------------------------------------------------------------------------
+# Partial orders
+# ---------------------------------------------------------------------------
+
+def _divisors(n: int) -> list[int]:
+    return [d for d in range(1, n + 1) if n % d == 0]
+
+
+@quiz("partial-orders")
+def hasse_edges(rng: random.Random) -> Question:
+    n = rng.choice([12, 18, 20, 24, 30, 36, 60])
+    ds = _divisors(n)
+    covers = [(a, b) for a in ds for b in ds if b % a == 0 and b != a and _is_prime_small(b // a)]
+    arrow = "\\!\\to\\!"
+    pairs = ", ".join(f"{a}{arrow}{b}" for a, b in covers)
+    return Question(
+        prompt=f"How many edges does the Hasse diagram of the divisors of ${n}$ (ordered by divisibility) have?",
+        kind="number", answer=len(covers), placeholder="edges",
+        solution=(f"There is an edge $a \\to b$ exactly when $b/a$ is prime (nothing fits in between). "
+                  f"The divisors are ${', '.join(map(str, ds))}$, and the covering pairs are "
+                  f"${pairs}$: ${len(covers)}$ edges."),
+    )
+
+
+def _is_prime_small(n: int) -> bool:
+    return n > 1 and all(n % p for p in range(2, int(n ** .5) + 1))
+
+
+@quiz("partial-orders")
+def join_meet(rng: random.Random) -> Question:
+    from math import gcd
+    n = rng.choice([36, 60, 72, 90, 120])
+    ds = _divisors(n)[1:-1]
+    while True:
+        a, b = rng.sample(ds, 2)
+        if a % b and b % a:
+            break
+    ask = rng.choice(["join", "meet"])
+    ans = a * b // gcd(a, b) if ask == "join" else gcd(a, b)
+    return Question(
+        prompt=f"In the lattice of divisors of ${n}$, find the **{ask}** of ${a}$ and ${b}$.",
+        kind="number", answer=ans, placeholder=ask,
+        solution=(f"In the divisibility order, the {ask} ({'least upper bound' if ask == 'join' else 'greatest lower bound'}) is the "
+                  f"{'lcm' if ask == 'join' else 'gcd'}: $\\{'operatorname{{lcm}}' if ask == 'join' else 'gcd'}({a}, {b}) = {ans}$."),
+    )
+
+
+@quiz("partial-orders")
+def is_partial_order(rng: random.Random) -> Question:
+    cases = [
+        ("$\\le$ on $\\mathbb Z$", 0, "it's reflexive, antisymmetric and transitive (a total order, in fact)"),
+        ("$<$ on $\\mathbb Z$", 1, "it's not reflexive, since $1 < 1$ is false (it is a *strict* order)"),
+        ("$\\subseteq$ on $\\mathcal P(S)$", 0, "it's reflexive, antisymmetric and transitive"),
+        ("divides ($a \\mid b$) on $\\mathbb Z^+$", 0, "it's reflexive, antisymmetric (since $a \\mid b$ and $b \\mid a$ imply $a = b$ for positive integers) and transitive"),
+        ("divides on $\\mathbb Z$ (including negatives)", 1, "it's not antisymmetric: $2 \\mid -2$ and $-2 \\mid 2$, but $2 \\ne -2$"),
+        ("“is a friend of” on people", 1, "it's not transitive, and it's symmetric rather than antisymmetric"),
+        ("$a R b \\iff \\lvert a\\rvert \\le \\lvert b\\rvert$ on $\\mathbb Z$", 1, "it's not antisymmetric: $1 R (-1)$ and $(-1) R 1$, but $1 \\ne -1$"),
+    ]
+    s, a, why = rng.choice(cases)
+    return Question(
+        prompt=f"Is {s} a partial order?",
+        kind="choice", answer=a, choices=["Yes", "No"],
+        solution=f"{'Yes' if a == 0 else 'No'}: {why}.",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Generating functions
+# ---------------------------------------------------------------------------
+
+def _change_ways(coins: list[int], n: int) -> int:
+    ways = [1] + [0] * n
+    for c in coins:
+        for v in range(c, n + 1):
+            ways[v] += ways[v - c]
+    return ways[n]
+
+
+@quiz("generating-functions")
+def coin_change(rng: random.Random) -> Question:
+    coins = rng.choice([[1, 2], [1, 5], [1, 2, 5], [2, 3], [1, 3, 5]])
+    n = rng.randint(6, 14)
+    w = _change_ways(coins, n)
+    gf = " \\cdot ".join(f"\\frac{{1}}{{1 - x^{{{c}}}}}" for c in coins)
+    return Question(
+        prompt=f"In how many ways can you make ${n}$ using coins worth ${', '.join(map(str, coins))}$ (order doesn't matter, unlimited supply)?",
+        kind="number", answer=w, placeholder="ways",
+        solution=f"It's the coefficient of $x^{{{n}}}$ in ${gf}$. Multiply the series out (or use the dynamic-programming table) to get ${w}$.",
+    )
+
+
+@quiz("generating-functions")
+def coefficient_binomial(rng: random.Random) -> Question:
+    n = rng.randint(4, 9)
+    k = rng.randint(1, n - 1)
+    a = rng.choice([1, 2, 3, -1, -2])
+    ans = comb(n, k) * a ** k
+    return Question(
+        prompt=f"Find the coefficient of $x^{{{k}}}$ in $(1 {'+' if a > 0 else '-'} {'' if abs(a) == 1 else abs(a)}x)^{{{n}}}$.",
+        kind="number", answer=ans, placeholder="coefficient",
+        solution=f"Binomial theorem: $\\binom{{{n}}}{{{k}}}({a})^{{{k}}} = {comb(n, k)}\\cdot{a ** k} = {ans}$.",
+    )
+
+
+@quiz("generating-functions")
+def identify_sequence(rng: random.Random) -> Question:
+    cases = [
+        ("\\frac{1}{1 - 3x}", "3^n", "geometric with ratio $3$"),
+        ("\\frac{1}{(1 - x)^2}", "n + 1", "differentiate $\\frac{1}{1-x} = \\sum x^n$ to get $\\sum nx^{n-1}$"),
+        ("\\frac{x}{(1 - x)^2}", "n", "it's $x\\cdot\\frac{1}{(1-x)^2} = \\sum (n+1)x^{n+1} = \\sum nx^n$"),
+        ("\\frac{1}{1 + x}", "(-1)^n", "substitute $-x$ into the geometric series"),
+        ("\\frac{1}{1 - x^2}", "1 \\text{ if } n \\text{ even, else } 0", "substitute $x^2$: $1 + x^2 + x^4 + \\cdots$"),
+        ("e^x", "\\frac{1}{n!}", "the Taylor series of $e^x$"),
+    ]
+    gf, ans, why = rng.choice(cases)
+    opts = [c[1] for c in cases]
+    return Question(
+        prompt=f"The generating function $\\displaystyle {gf} = \\sum_{{n \\ge 0}} a_nx^n$. What is $a_n$?",
+        kind="choice", answer=opts.index(ans), choices=[f"${o}$" for o in opts],
+        solution=f"$a_n = {ans}$: {why}.",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Asymptotic notation
+# ---------------------------------------------------------------------------
+
+_BIGO = [
+    ("3n^2 + 100n + 7", 2, "the $n^2$ term dominates; constants don't matter"),
+    ("n\\log n + 50n", 3, "$n \\log n$ grows faster than $n$"),
+    ("2^n + n^{100}", 5, "every exponential beats every polynomial eventually"),
+    ("\\log(n^3)", 0, "$\\log n^3 = 3\\log n$"),
+    ("\\sqrt n + \\log n", 4, "$\\sqrt n = n^{1/2}$ beats $\\log n$"),
+    ("\\frac{n^2 + 1}{n}", 1, "it's $n + \\frac1n$"),
+    ("\\sum_{i=1}^{n} i", 2, "$\\frac{n(n+1)}{2} \\sim \\frac{n^2}{2}$"),
+    ("\\log_2 n + \\log_{10} n", 0, "the base only changes a constant factor"),
+]
+_BIGO_OPTS = ["\\Theta(\\log n)", "\\Theta(n)", "\\Theta(n^2)", "\\Theta(n\\log n)", "\\Theta(\\sqrt n)", "\\Theta(2^n)"]
+
+
+@quiz("asymptotics")
+def tight_bound(rng: random.Random) -> Question:
+    f, a, why = rng.choice(_BIGO)
+    return Question(
+        prompt=f"Give the tightest bound for $f(n) = {f}$.",
+        kind="choice", answer=a, choices=[f"${o}$" for o in _BIGO_OPTS],
+        solution=f"${_BIGO_OPTS[a]}$: {why}.",
+    )
+
+
+@quiz("asymptotics")
+def witness_c(rng: random.Random) -> Question:
+    a, b, n0 = rng.randint(2, 6), rng.randint(1, 9), rng.choice([1, 2, 5, 10])
+    # f = a n + b <= c n for n >= n0  =>  c >= a + b / n0
+    from fractions import Fraction
+    c = Fraction(a) + Fraction(b, n0)
+    return Question(
+        prompt=f"To show $f(n) = {a}n + {b}$ is $O(n)$, what is the smallest $c$ with $f(n) \\le cn$ for all $n \\ge {n0}$?",
+        kind="number", answer=c, placeholder="c",
+        solution=(f"${a}n + {b} \\le cn \\iff c \\ge {a} + \\frac{{{b}}}{{n}}$. The right side is largest at $n = {n0}$, "
+                  f"so $c = {a} + \\frac{{{b}}}{{{n0}}} = {c}$."),
+    )
+
+
+@quiz("asymptotics")
+def loop_complexity(rng: random.Random) -> Question:
+    cases = [
+        ("for i in range(n):\n    for j in range(n):\n        work()", 2, "$n \\cdot n = n^2$ calls"),
+        ("for i in range(n):\n    for j in range(i):\n        work()", 2, "$\\sum_i i = \\frac{n(n-1)}2 = \\Theta(n^2)$"),
+        ("i = n\nwhile i > 1:\n    i //= 2\n    work()", 0, "$i$ halves each time, so there are $\\log_2 n$ iterations"),
+        ("for i in range(n):\n    j = 1\n    while j < n:\n        j *= 2\n        work()", 3, "$n$ outer iterations $\\times$ $\\log n$ inner ones"),
+        ("for i in range(n):\n    work()\nfor j in range(n):\n    work()", 1, "$n + n = 2n = \\Theta(n)$: sequential loops add"),
+        ("i = 1\nwhile i * i <= n:\n    i += 1\n    work()", 4, "the loop stops when $i > \\sqrt n$"),
+    ]
+    code, a, why = rng.choice(cases)
+    return Question(
+        prompt=f"How many times is `work()` called?\n\n```python\n{code}\n```",
+        kind="choice", answer=a, choices=[f"${o}$" for o in _BIGO_OPTS],
+        solution=f"${_BIGO_OPTS[a]}$: {why}.",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Recurrence relations
+# ---------------------------------------------------------------------------
+
+_MASTER_OPTS = ["\\Theta(n\\log n)", "\\Theta(n)", "\\Theta(n^2)", "\\Theta(n^3)", "\\Theta(\\sqrt n)", "\\Theta(\\log n)", "\\Theta(n^2\\log n)"]
+
+
+@quiz("recurrences")
+def master_theorem(rng: random.Random) -> Question:
+    # (a, b, f(n), index into _MASTER_OPTS, reason)
+    cases = [
+        (2, 2, "n", 0, "$\\log_2 2 = 1 = d$: every level costs the same (case 2)"),
+        (1, 2, "1", 5, "$\\log_2 1 = 0 = d$: case 2"),
+        (4, 2, "n", 2, "$\\log_2 4 = 2 > d = 1$: the leaves dominate"),
+        (2, 2, "n^2", 2, "$\\log_2 2 = 1 < d = 2$: the root dominates"),
+        (8, 2, "n^2", 3, "$\\log_2 8 = 3 > d = 2$: the leaves dominate"),
+        (9, 3, "n^2", 6, "$\\log_3 9 = 2 = d$: case 2"),
+        (2, 4, "1", 4, "$\\log_4 2 = \\tfrac12 > d = 0$: the leaves dominate, giving $n^{1/2}$"),
+        (3, 3, "n", 0, "$\\log_3 3 = 1 = d$: case 2"),
+        (1, 2, "n", 1, "$\\log_2 1 = 0 < d = 1$: the root dominates"),
+    ]
+    a, b, f, ans, why = rng.choice(cases)
+    return Question(
+        prompt=f"Solve $T(n) = {'' if a == 1 else a}T(n/{b}) + {f}$.",
+        kind="choice", answer=ans, choices=[f"${o}$" for o in _MASTER_OPTS],
+        solution=f"Master theorem with $a = {a}$, $b = {b}$: {why}. So $T(n) = {_MASTER_OPTS[ans]}$.",
+    )
+
+
+@quiz("recurrences")
+def unroll(rng: random.Random) -> Question:
+    c, a0 = rng.randint(1, 5), rng.randint(0, 5)
+    n = rng.randint(5, 12)
+    kind = rng.choice(["add", "double"])
+    if kind == "add":
+        ans = a0 + c * n
+        return Question(
+            prompt=f"$a_n = a_{{n-1}} + {c}$ with $a_0 = {a0}$. Find $a_{{{n}}}$.",
+            kind="number", answer=ans, placeholder=f"a_{n}",
+            solution=f"Unrolling adds ${c}$ each step: $a_n = a_0 + {c}n = {a0} + {c}\\cdot{n} = {ans}$.",
+        )
+    ans = 2 ** n * (a0 + c) - c
+    return Question(
+        prompt=f"$a_n = 2a_{{n-1}} + {c}$ with $a_0 = {a0}$. Find $a_{{{n}}}$.",
+        kind="number", answer=ans, placeholder=f"a_{n}",
+        solution=(f"The fixed point is $a = -{c}$. Let $b_n = a_n + {c}$; then $b_n = 2b_{{n-1}}$, so $b_n = 2^n({a0} + {c})$. "
+                  f"Hence $a_{{{n}}} = 2^{{{n}}}\\cdot{a0 + c} - {c} = {ans}$."),
+    )
+
+
+@quiz("recurrences")
+def characteristic_roots(rng: random.Random) -> Question:
+    r1, r2 = rng.sample([-3, -2, -1, 2, 3, 4, 5], 2)
+    c1, c2 = r1 + r2, -r1 * r2
+    A, B = rng.randint(-2, 3), rng.randint(-2, 3)
+    if A == 0 and B == 0:
+        A = 1
+    a0, a1 = A + B, A * r1 + B * r2
+    n = rng.randint(3, 5)
+    ans = A * r1 ** n + B * r2 ** n
+    return Question(
+        prompt=(f"$a_n = {c1}a_{{n-1}} {'+' if c2 >= 0 else '-'} {abs(c2)}a_{{n-2}}$ with $a_0 = {a0}$, $a_1 = {a1}$. "
+                f"Find $a_{{{n}}}$ (using the closed form or by iterating)."),
+        kind="number", answer=ans, placeholder=f"a_{n}",
+        solution=(f"The characteristic equation $r^2 = {c1}r {'+' if c2 >= 0 else '-'} {abs(c2)}$ has roots $r = {r1}, {r2}$. "
+                  f"So $a_n = A({r1})^n + B({r2})^n$, and the initial values give $A = {A}$, $B = {B}$. "
+                  f"Then $a_{{{n}}} = {ans}$."),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Shortest paths & spanning trees
+# ---------------------------------------------------------------------------
+
+def _rand_graph(rng: random.Random, n: int = 5):
+    edges = {}
+    order = list(range(n))
+    rng.shuffle(order)
+    for i in range(1, n):  # random spanning tree for connectivity
+        u, v = order[i], order[rng.randrange(i)]
+        edges[tuple(sorted((u, v)))] = rng.randint(1, 9)
+    for _ in range(rng.randint(2, 4)):
+        u, v = rng.sample(range(n), 2)
+        edges.setdefault(tuple(sorted((u, v))), rng.randint(1, 9))
+    return edges
+
+
+def _edge_list_tex(edges) -> str:
+    return ",\\ ".join(f"{'ABCDEF'[u]}{'ABCDEF'[v]}\\!:\\!{w}" for (u, v), w in sorted(edges.items()))
+
+
+@quiz("graph-algorithms")
+def shortest_path(rng: random.Random) -> Question:
+    import heapq
+    E = _rand_graph(rng)
+    adj = {i: [] for i in range(5)}
+    for (u, v), w in E.items():
+        adj[u].append((v, w))
+        adj[v].append((u, w))
+    dist = {0: 0}
+    pq = [(0, 0)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d > dist.get(u, 1e9):
+            continue
+        for v, w in adj[u]:
+            if d + w < dist.get(v, 1e9):
+                dist[v] = d + w
+                heapq.heappush(pq, (d + w, v))
+    t = rng.randint(1, 4)
+    return Question(
+        prompt=f"A weighted graph has edges ${_edge_list_tex(E)}$. What is the shortest-path distance from A to {'ABCDE'[t]}?",
+        kind="number", answer=dist[t], placeholder="distance",
+        solution=("Run Dijkstra from A. Settled distances: " + ", ".join(f"{'ABCDE'[k]} = {v}" for k, v in sorted(dist.items())) +
+                  f". So $d(A, {'ABCDE'[t]}) = {dist[t]}$."),
+    )
+
+
+@quiz("graph-algorithms")
+def mst_weight(rng: random.Random) -> Question:
+    E = _rand_graph(rng)
+    parent = list(range(5))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    total, chosen = 0, []
+    for (u, v), w in sorted(E.items(), key=lambda kv: kv[1]):
+        if find(u) != find(v):
+            parent[find(u)] = find(v)
+            total += w
+            chosen.append(f"{'ABCDE'[u]}{'ABCDE'[v]}")
+    return Question(
+        prompt=f"Find the total weight of a minimum spanning tree of the graph with edges ${_edge_list_tex(E)}$.",
+        kind="number", answer=total, placeholder="weight",
+        solution=f"Kruskal: take edges in increasing weight order, skipping any that make a cycle. This picks {', '.join(chosen)}, for a total of ${total}$.",
+    )
+
+
+@quiz("graph-algorithms")
+def algorithm_facts(rng: random.Random) -> Question:
+    cases = [
+        ("Dijkstra's algorithm can give wrong answers when…", ["some edge weights are negative", "the graph has cycles", "the graph is undirected", "two edges have equal weight"], 0,
+         "it settles a vertex permanently, assuming no later path can be shorter. Negative edges break that (use Bellman–Ford)."),
+        ("A spanning tree of a connected graph with $n$ vertices has how many edges?", ["$n - 1$", "$n$", "$n + 1$", "$2n - 2$"], 0,
+         "any tree on $n$ vertices has exactly $n - 1$ edges."),
+        ("Kruskal's algorithm uses which data structure to detect cycles efficiently?", ["Union–find (disjoint sets)", "A stack", "A hash map of weights", "An adjacency matrix"], 0,
+         "union–find tells you in near-constant time whether two vertices are already connected."),
+        ("With a binary heap, Dijkstra runs in…", ["$O((V + E)\\log V)$", "$O(V + E)$", "$O(V^3)$", "$O(E^2)$"], 0,
+         "each edge may trigger a heap decrease-key costing $O(\\log V)$."),
+        ("The minimum spanning tree is unique when…", ["all edge weights are distinct", "the graph is planar", "the graph is bipartite", "there are no cycles of length 3"], 0,
+         "with distinct weights, the cut property forces every choice."),
+    ]
+    q, opts, a, why = rng.choice(cases)
+    return Question(prompt=q, kind="choice", answer=a, choices=opts, solution=f"{opts[a]}: {why}")
+
+
+# ---------------------------------------------------------------------------
+# Planarity & Hamilton cycles
+# ---------------------------------------------------------------------------
+
+@quiz("planar-graphs")
+def euler_faces(rng: random.Random) -> Question:
+    v = rng.randint(5, 12)
+    e = rng.randint(v, 3 * v - 6)
+    return Question(
+        prompt=f"A connected planar graph has ${v}$ vertices and ${e}$ edges. How many faces does any plane drawing of it have (including the outer face)?",
+        kind="number", answer=e - v + 2, placeholder="faces",
+        solution=f"Euler's formula: $V - E + F = 2$, so $F = 2 - {v} + {e} = {e - v + 2}$.",
+    )
+
+
+@quiz("planar-graphs")
+def can_be_planar(rng: random.Random) -> Question:
+    cases = [
+        ("$K_5$", 1, "$E = 10 > 3V - 6 = 9$"),
+        ("$K_{3,3}$", 1, "it's bipartite (no triangles), so a planar drawing needs $E \\le 2V - 4 = 8$, but $E = 9$"),
+        ("$K_4$", 0, "draw one vertex inside the triangle formed by the other three"),
+        ("the cube graph $Q_3$", 0, "the standard drawing is a square inside a square"),
+        ("$K_6$", 1, "it contains $K_5$"),
+        ("$K_{2,5}$", 0, "put the two vertices on either side of a line of five"),
+        ("a graph with $V = 8$, $E = 20$", 1, "$E = 20 > 3V - 6 = 18$"),
+        ("the Petersen graph", 1, "it contains a subdivision of $K_{3,3}$ (Kuratowski's theorem)"),
+        ("any tree", 0, "a tree has no cycles, so it can always be drawn without crossings"),
+    ]
+    s, a, why = rng.choice(cases)
+    return Question(
+        prompt=f"Is {s} planar?",
+        kind="choice", answer=a, choices=["Planar", "Not planar"],
+        solution=f"{'Planar' if a == 0 else 'Not planar'}: {why}.",
+    )
+
+
+def _graphical(degs: list[int]) -> bool:
+    """Erdős–Gallai: can this (descending) degree sequence be realised by a simple graph?"""
+    if sum(degs) % 2:
+        return False
+    n = len(degs)
+    for k in range(1, n + 1):
+        if sum(degs[:k]) > k * (k - 1) + sum(min(d, k) for d in degs[k:]):
+            return False
+    return True
+
+
+@quiz("planar-graphs")
+def euler_tour(rng: random.Random) -> Question:
+    n = rng.randint(5, 8)
+    odd = rng.choice([0, 0, 2, 2, 4])
+    while True:
+        degs = sorted((rng.randint(1, min(5, n - 1)) for _ in range(n)), reverse=True)
+        if sum(d % 2 for d in degs) == odd and sum(degs) >= 2 * (n - 1) and _graphical(degs):  # connected realisation exists
+            break
+    ans = 0 if odd == 0 else 1 if odd == 2 else 2
+    return Question(
+        prompt=f"A connected graph has degree sequence ${', '.join(map(str, sorted(degs, reverse=True)))}$. Does it have an Euler circuit, only an Euler path, or neither?",
+        kind="choice", answer=ans, choices=["Euler circuit", "Euler path only", "Neither"],
+        solution=(f"It has {odd} odd-degree vertices. Euler's theorem: 0 odd vertices gives an Euler circuit, exactly 2 gives an Euler path (between them), "
+                  f"and more gives neither. So the answer is **{['an Euler circuit', 'an Euler path only', 'neither'][ans]}**. "
+                  "(Contrast Hamilton cycles, for which no such simple test is known.)"),
+    )
