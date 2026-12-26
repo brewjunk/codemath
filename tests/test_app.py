@@ -4,7 +4,7 @@ import pytest
 
 from app import create_app, quiz
 from app.content import Library, render_markdown
-from app.quiz.answers import check_answer, parse_expr_safe
+from app.quiz.answers import check_answer
 
 
 @pytest.fixture(scope="module")
@@ -93,7 +93,7 @@ def test_generators_accept_their_own_answers(slug):
                 reply = "(" + ", ".join(str(v) for v in q.answer) + ")"
             else:
                 reply = str(q.answer)
-            assert check_answer(q.kind, q.answer, reply), (slug, i, seed, q.prompt)
+            assert quiz.check(slug, i, seed, reply)[0], (slug, i, seed, q.prompt)
             assert quiz.generate(slug, i, seed) == q, "generation must be deterministic"
 
 
@@ -126,7 +126,6 @@ def test_expression_equivalence(user, answer, ok):
     "__import__('os')", "x.__class__", "eval(1)", "open(x)", "lambda: 1", "x" * 500, "y + 1",
 ])
 def test_expression_parser_rejects_unsafe_input(evil):
-    assert parse_expr_safe(evil) is None or evil == "y + 1"
     assert check_answer("expr", "x", evil) is False
 
 

@@ -25,7 +25,7 @@ app/
   accounts.py          Account store: PIN hashing, lockout, sessions, progress (SQLite)
   auth.py              Join / Return / Logout / sync routes, admin commands
   content.py           Loads content/ (Markdown + YAML front matter), protects TeX from Markdown
-  quiz/                Question generators per topic + answer checking (SymPy for expressions)
+  quiz/                Question generators per topic + answer checking (`expression.py` parses typed expressions)
   templates/           Jinja templates
   static/css/main.css  The whole design system
   static/js/core.js    KaTeX rendering, worked examples, quick checks, search, keyboard, viz toolkit
@@ -111,8 +111,8 @@ def trace_question(rng):
 ```
 
 Answer kinds: `number` (fractions allowed; for non-integer answers, decimals to 3 significant figures are accepted), `vector` (`(1, -2)`), `choice` (index),
-`expr` (in `x`, `y` and `t`, checked symbolically: `2x(3x^4 - 4)` matches `6x^5 - 8x`, and `2xy` means `2*x*y`), and
-`antideriv` (`answer` is the integrand; any antiderivative is accepted, so set `accept` to one for the tests).
+`expr` (in `x`, `y` and `t`, compared with the answer at fixed sample points: `2x(3x^4 - 4)` matches `6x^5 - 8x`, and `2xy` means `2*x*y`), and
+`antideriv` (`answer` is the integrand and `accept` is one antiderivative, defined on 0 < x < 1; any other that differs by a constant is accepted).
 The tests automatically check that every generator accepts its own answer for 25 seeds.
 
 ## Adding a visualiser

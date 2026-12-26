@@ -19,11 +19,11 @@ from .answers import check_answer
 class Question:
     prompt: str                 # Markdown + TeX
     kind: str                   # "number" | "vector" | "expr" | "antideriv" | "choice"
-    answer: object              # canonical answer (number, tuple, sympy-parsable str, choice index)
+    answer: object              # canonical answer (number, tuple, expression str, choice index; the integrand for antideriv)
     solution: str               # Markdown + TeX worked solution
     choices: list[str] = field(default_factory=list)
     placeholder: str = ""
-    accept: str = ""            # a known-correct response, when it differs from str(answer)
+    accept: str = ""            # a known-correct response, when it differs from str(answer); antideriv needs it
 
 
 Generator = Callable[[random.Random], Question]
@@ -68,7 +68,7 @@ def count(topic: str) -> int:
 
 def check(topic: str, index: int, seed: int, response: str) -> tuple[bool, Question]:
     q = generate(topic, index, seed)
-    return check_answer(q.kind, q.answer, response), q
+    return check_answer(q.kind, q.accept if q.kind == "antideriv" else q.answer, response), q
 
 
 # Register generators (import for side effects).

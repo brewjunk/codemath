@@ -107,7 +107,7 @@ def test_rounding_check_refuses_large_exponents_itself(text):
     ("vector", (1, 2), "(1, 2)" + " " * 130),
     ("choice", 1, "1" + " " * 130),
     ("expr", "2*x", "2x" + " " * 130),
-    ("antideriv", "2*x", "x^2" + " " * 130),
+    ("antideriv", "x^2", "x^2" + " " * 130),
 ])
 def test_long_answer_is_still_cut_and_marked(kind, answer, text):
     assert len(text) > MAX_LEN
@@ -159,9 +159,9 @@ def test_normal_vectors_are_accepted(answer, text):
     ("expr", "2*exp(1) - 400", "2*e-400"),
     ("expr", "2*exp(1) - 400", "2*e\u2212400"),
     ("expr", "x + exp(1) + 999", "x+e+999"),
-    ("antideriv", "2*x", "x^2 + C"),
-    ("antideriv", "x/1000", "5e-4*x^2"),
-    ("antideriv", "exp(2*x)", "e^(2x)/2 + e-400"),
+    ("antideriv", "x^2", "x^2 + C"),
+    ("antideriv", "x^2/2000", "5e-4*x^2"),
+    ("antideriv", "exp(2*x)/2", "e^(2x)/2 + e-400"),
 ])
 def test_normal_expressions_are_accepted(kind, answer, text):
     assert check_answer(kind, answer, text) is True
