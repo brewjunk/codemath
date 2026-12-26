@@ -14,7 +14,7 @@ _ALLOWED_WORDS = {"x", "y", "t", "e", "pi", "sin", "cos", "tan", "exp", "ln", "l
 
 def parse_number(text: str) -> float | None:
     text = text.strip().replace(" ", "").replace("\u2212", "-")
-    if not text:
+    if not text or _oversized(text):
         return None
     try:
         return float(Fraction(text))
@@ -23,6 +23,17 @@ def parse_number(text: str) -> float | None:
             return float(text)
         except ValueError:
             return None
+
+
+MAX_EXP = 308  # the largest power of ten a float can hold
+# The exponent of a literal such as 1.5e-3. In "2*e-400" the e is Euler's number: no digit or point before it.
+_EXPONENT = re.compile(r"(?<=[\d.])[eE][+\-\u2212]?(\d[\d_]*)")
+
+
+def _oversized(text: str) -> bool:
+    """Too long to convert, or holds a number whose exponent is too big: Fraction and SymPy's Float
+    would both work out 10**999999999 exactly for "1e999999999"."""
+    return len(text) > MAX_LEN or any(int(d.replace("_", "")) > MAX_EXP for d in _EXPONENT.findall(text))
 
 
 def _vector_parts(text: str) -> list[str]:
@@ -125,6 +136,8 @@ def _rounded_ok(text: str, answer: float) -> bool:
     The error must be within half a unit in the last digit typed. Integer answers must be exact:
     rounding only applies when the true answer isn't whole."""
     t = text.strip().replace("\u2212", "-").replace(" ", "")
+    if _oversized(t):
+        return False
     m = re.fullmatch(r"[+-]?(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?", t)
     if not m or not (m.group(1) or m.group(2)) or (m.group(2) is None and m.group(3) is None):
         return False
@@ -150,7 +163,7 @@ def check_answer(kind: str, answer, response: str) -> bool:
     if kind == "choice":
         return response.strip() == str(answer)
     if kind == "expr":
-        return exprs_equal(response, str(answer))
+        return not _oversized(response) and exprs_equal(response, str(answer))
     if kind == "antideriv":  # answer holds the integrand; any F with F' = integrand is accepted
-        return antiderivative_ok(response, str(answer))
+        return not _oversized(response) and antiderivative_ok(response, str(answer))
     raise ValueError(f"unknown answer kind {kind!r}")
