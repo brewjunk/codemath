@@ -219,3 +219,142 @@ def primitive_roots_count(rng: random.Random) -> Question:
         solution=(f"$e^{{2\\pi ik/{n}}}$ is primitive iff $\\gcd(k, {n}) = 1$, since otherwise it's a root of unity of order ${n}/\\gcd(k, {n})$. "
                   f"The valid $k$ are ${', '.join(map(str, ks))}$: $\\varphi({n}) = {len(ks)}$ primitive roots."),
     )
+
+
+# ---------------------------------------------------------------------------
+# DFT & FFT (omega = e^{2 pi i / n}; for n = 4, omega = i)
+# ---------------------------------------------------------------------------
+
+_IPOW = [(1, 0), (0, 1), (-1, 0), (0, -1)]   # i^0..i^3 as (re, im)
+
+
+def _pn(x) -> str:
+    """A factor: negatives in brackets."""
+    return f"({x})" if x < 0 else str(x)
+
+
+def _ssum(terms) -> str:
+    """Signed sum of (sign, text-or-int) pairs: [(1, 3), (-1, -2)] -> '3 + 2'."""
+    out = ""
+    for sign, v in terms:
+        if isinstance(v, int):
+            sign, v = (sign, v) if v >= 0 else (-sign, -v)
+        op = "-" if sign < 0 else "+"
+        out = (f"{'-' if sign < 0 else ''}{v}" if not out else f"{out} {op} {v}")
+    return out
+
+
+def _dft4(a):
+    out = []
+    for k in range(4):
+        re = sum(a[j] * _IPOW[(j * k) % 4][0] for j in range(4))
+        im = sum(a[j] * _IPOW[(j * k) % 4][1] for j in range(4))
+        out.append((re, im))
+    return out
+
+
+@quiz("fft")
+def dft4_entry(rng: random.Random) -> Question:
+    a = [rng.randint(-4, 6) for _ in range(4)]
+    k = rng.choice([1, 3])
+    re, im = _dft4(a)[k]
+    terms = " + ".join(f"{_pn(a[j])}\\,i^{{{j * k}}}" for j in range(4))
+    vec = ", ".join(map(str, a))
+    return Question(
+        prompt=f"With $\\omega = e^{{2\\pi i/4}} = i$, find $\\hat a_{k}$ in the DFT of $a = ({vec})$. Give $(\\text{{Re}}, \\text{{Im}})$.",
+        kind="vector", answer=[re, im], placeholder="(re, im)",
+        solution=f"$\\hat a_{k} = \\sum_j a_j\\,i^{{{k}j}} = {terms} = {_c(re, im)}$, using $i^2 = -1$, $i^3 = -i$, $i^4 = 1$.",
+    )
+
+
+@quiz("fft")
+def dft4_symmetric(rng: random.Random) -> Question:
+    a0, a1, a2 = (rng.randint(-4, 6) for _ in range(3))
+    a = [a0, a1, a2, a1]
+    ans = [re for re, _ in _dft4(a)]
+    return Question(
+        prompt=f"Find the DFT $(\\hat a_0, \\hat a_1, \\hat a_2, \\hat a_3)$ of $a = ({a0}, {a1}, {a2}, {a1})$, with $\\omega = i$. (Every entry is real here.)",
+        kind="vector", answer=ans, placeholder="(â0, â1, â2, â3)",
+        solution=(f"$\\hat a_0 = a_0 + a_1 + a_2 + a_3 = {ans[0]}$. $\\hat a_2 = a_0 - a_1 + a_2 - a_3 = {ans[2]}$. "
+                  f"$\\hat a_1 = a_0 + ia_1 - a_2 - ia_3 = (a_0 - a_2) + i(a_1 - a_3) = {ans[1]}$, since $a_1 = a_3$; likewise $\\hat a_3 = (a_0 - a_2) - i(a_1 - a_3) = {ans[3]}$."),
+    )
+
+
+@quiz("fft")
+def inverse_dft4(rng: random.Random) -> Question:
+    a0, a1, a2 = (rng.randint(-3, 5) for _ in range(3))
+    a = [a0, a1, a2, a1]
+    A = [re for re, _ in _dft4(a)]
+    return Question(
+        prompt=(f"A length-4 list has DFT $\\hat a = ({', '.join(map(str, A))})$ (with $\\omega = i$). Use the inverse "
+                f"$a_j = \\tfrac14\\sum_k \\hat a_k\\,i^{{-jk}}$ to recover $a = (a_0, a_1, a_2, a_3)$."),
+        kind="vector", answer=a, placeholder="(a0, a1, a2, a3)",
+        solution=(f"$a_0 = \\tfrac14({_ssum([(1, A[0]), (1, A[1]), (1, A[2]), (1, A[3])])}) = {a0}$. "
+                  f"$a_2 = \\tfrac14({_ssum([(1, A[0]), (-1, A[1]), (1, A[2]), (-1, A[3])])}) = {a2}$. "
+                  f"$a_1 = \\tfrac14\\big({A[0]} - {_pn(A[1])}i - {_pn(A[2])} + {_pn(A[3])}i\\big) = \\tfrac14({_ssum([(1, A[0]), (-1, A[2])])}) = {a1}$ (the $i$ terms cancel as $\\hat a_1 = \\hat a_3$), and $a_3 = {a1}$ in the same way. Check: the forward DFT of $({a0}, {a1}, {a2}, {a1})$ gives $\\hat a$ back."),
+    )
+
+
+@quiz("fft")
+def fft_combine(rng: random.Random) -> Question:
+    e0, e1, o0, o1 = (rng.randint(-6, 8) for _ in range(4))
+    k = rng.randint(0, 3)
+    if k == 0:
+        ans, how = (e0 + o0, 0), f"\\hat E_0 + \\omega^0\\hat O_0 = {_ssum([(1, e0), (1, o0)])}"
+    elif k == 2:
+        ans, how = (e0 - o0, 0), f"\\hat E_0 - \\omega^0\\hat O_0 = {_ssum([(1, e0), (-1, o0)])}"
+    elif k == 1:
+        ans, how = (e1, o1), f"\\hat E_1 + \\omega\\hat O_1 = {e1} + i({o1})"
+    else:
+        ans, how = (e1, -o1), f"\\hat E_1 - \\omega\\hat O_1 = {e1} - i({o1})"
+    return Question(
+        prompt=(f"In a 4-point FFT ($\\omega = i$), the even-index half has DFT $\\hat E = ({e0}, {e1})$ and the odd-index half has $\\hat O = ({o0}, {o1})$. "
+                f"Find $\\hat a_{k}$. Give $(\\text{{Re}}, \\text{{Im}})$."),
+        kind="vector", answer=list(ans), placeholder="(re, im)",
+        solution=(f"The butterfly: $\\hat a_k = \\hat E_k + \\omega^k\\hat O_k$ and $\\hat a_{{k + 2}} = \\hat E_k - \\omega^k\\hat O_k$ for $k = 0, 1$. "
+                  f"So $\\hat a_{k} = {how} = {_c(*ans)}$."),
+    )
+
+
+@quiz("fft")
+def fft_size(rng: random.Random) -> Question:
+    da, db = rng.randint(2, 40), rng.randint(2, 40)
+    need = da + db + 1
+    n = 1
+    while n < need:
+        n *= 2
+    return Question(
+        prompt=f"To multiply a degree-${da}$ polynomial by a degree-${db}$ polynomial with a radix-2 FFT, what is the smallest transform length $n$ you can use?",
+        kind="number", answer=n, placeholder="a power of 2",
+        solution=(f"The product has degree ${da} + {db} = {da + db}$, so ${need}$ coefficients. $n$ must be a power of $2$ with $n \\ge {need}$: $n = {n}$. "
+                  "Anything shorter makes the top coefficients wrap around onto the bottom ones."),
+    )
+
+
+@quiz("fft")
+def butterfly_count(rng: random.Random) -> Question:
+    m = rng.randint(3, 10)
+    n = 2 ** m
+    ask_direct = rng.random() < 0.3
+    ans = n * n if ask_direct else n // 2 * m
+    return Question(
+        prompt=(f"How many complex multiplications does the direct formula $\\hat a_k = \\sum_j a_j\\omega^{{jk}}$ use for $n = {n}$ (count one per term)?" if ask_direct else
+                f"A radix-2 FFT of length $n = {n}$ has $\\log_2 n$ stages of butterflies. How many butterflies is that in total?"),
+        kind="number", answer=ans, placeholder="a whole number",
+        solution=(f"$n$ outputs, each a sum of $n$ terms: $n^2 = {n * n}$. The FFT needs only $\\tfrac n2\\log_2 n = {n // 2 * m}$ butterflies, each with one multiplication." if ask_direct else
+                  f"Each stage pairs up all $n$ values: $n/2 = {n // 2}$ butterflies. With $\\log_2 {n} = {m}$ stages that's ${n // 2} \\times {m} = {ans}$, against $n^2 = {n * n}$ terms for the direct formula."),
+    )
+
+
+@quiz("fft")
+def bit_reverse(rng: random.Random) -> Question:
+    m = rng.choice([3, 4])
+    n = 2 ** m
+    j = rng.choice([j for j in range(1, n - 1) if format(j, f"0{m}b") != format(j, f"0{m}b")[::-1]])   # skip palindromes
+    b = format(j, f"0{m}b")
+    r = int(b[::-1], 2)
+    return Question(
+        prompt=f"An iterative FFT of length ${n}$ first puts its input in bit-reversed order. Which position does $a_{{{j}}}$ move to?",
+        kind="number", answer=r, placeholder="an index",
+        solution=f"Write ${j}$ in ${m}$ bits: $\\texttt{{{b}}}$. Reversed it's $\\texttt{{{b[::-1]}}}$, which is ${r}$.",
+    )

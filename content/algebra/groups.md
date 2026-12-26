@@ -25,7 +25,7 @@ Examples: $(\mathbb Z, +)$; $(\mathbb Z_n, +)$; $(\mathbb Z_p^*, \times)$, the n
 A finite group is completely described by its **Cayley table**: row $a$, column $b$ holds $a \circ b$. Because inverses exist, every row and every column is a **permutation** of the elements: each element appears exactly once (a *Latin square*). An abelian group has a table symmetric about the diagonal.
 
 !!! idea "Key idea"
-    The same abstract group can show up in very different clothes. $(\mathbb Z_4, +)$ and the rotations of a square have identical Cayley tables after renaming. Such groups are **isomorphic**. Compare $(\mathbb Z_8^*, \times)$ and $V_4$ in the interactive: different numbers, same structure.
+    The same abstract group can show up in very different clothes. $(\mathbb Z_4, +)$ and the rotations of a square have identical Cayley tables after renaming. Such groups are **isomorphic** (made precise in [Homomorphisms](/algebra/homomorphisms)). Compare $(\mathbb Z_8^*, \times)$ and $V_4$ in the interactive: different numbers, same structure.
 
 ## Symmetry: dihedral groups
 

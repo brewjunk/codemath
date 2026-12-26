@@ -23,6 +23,7 @@
 | Uncountable sets | $\mathbb R$, $[0, 1]$, infinite binary sequences, $\mathcal P(\mathbb N)$ |
 | Cantor pairing | $\langle i, j\rangle = \frac{(i + j)(i + j + 1)}{2} + j$ |
 | Cantor's theorem | $\lvert\mathcal P(S)\rvert > \lvert S\rvert$ for every set $S$ |
+| Cantor–Schröder–Bernstein | injections $A \to B$ and $B \to A$ $\Rightarrow$ a bijection, so $\lvert A\rvert = \lvert B\rvert$ |
 
 ## Partial orders
 

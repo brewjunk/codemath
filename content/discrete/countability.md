@@ -42,6 +42,23 @@ Press *Add d to the list* in the interactive. Adding $d$ doesn't help, because t
 5. So there is an endless ladder of infinities: $\lvert\mathbb N\rvert < \lvert\mathcal P(\mathbb N)\rvert < \lvert\mathcal P(\mathcal P(\mathbb N))\rvert < \cdots$
 </div>
 
+## Comparing infinite sizes
+
+Write $\lvert A\rvert \le \lvert B\rvert$ when there's an **injection** (a one-to-one map) $A \to B$: $A$ fits inside $B$. Is this a sensible "less than or equal"? The key fact is that it can't go both ways without being equal.
+
+**Cantor–Schröder–Bernstein theorem.** If there are injections $A \to B$ and $B \to A$, then there is a bijection $A \to B$, so $\lvert A\rvert = \lvert B\rvert$.
+
+The proof builds the bijection by following chains of the two maps back and forth. You rarely need it: the point is that two easy injections replace one hard bijection.
+
+<div class="example" markdown="1">
+#### $[0, 1]$ and $(0, 1)$ are the same size
+
+1. A bijection between them is fiddly to write down (the endpoints $0$ and $1$ have to go somewhere).
+2. But $x \mapsto x$ is an injection $(0, 1) \to [0, 1]$.
+3. And $x \mapsto \frac{x + 1}{3}$ is an injection $[0, 1] \to (0, 1)$: its values lie in $[\tfrac13, \tfrac23]$.
+4. By Cantor–Schröder–Bernstein, $\lvert[0, 1]\rvert = \lvert(0, 1)\rvert$. The same trick shows $\lvert\mathbb R\rvert = \lvert\mathcal P(\mathbb N)\rvert$.
+</div>
+
 <div class="example" markdown="1">
 #### Uncomputable functions exist
 

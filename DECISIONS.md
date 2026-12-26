@@ -81,6 +81,15 @@ Grover's algorithm only halves symmetric strength, which leaves 128 bits or more
 - **Quick checks accept bit strings** such as `0110011` for a 0/1 vector answer, as well as `(0, 1, 1, …)`.
 - **Code blocks in quiz prompts scroll** instead of widening the page on phones.
 
+## Phase 5 defaults (chosen by the builder, reversible; for owner review)
+
+- **DFT sign convention: $\omega = e^{2\pi i/n}$**, the same as the roots-of-unity page, because the FFT page reads the DFT as polynomial evaluation. A warning box notes that NumPy and signal processing use $e^{-2\pi i/n}$.
+- **FFT doesn't list Recurrences as a prerequisite.** Recurrences comes later in the reading order (Discrete is after Complex numbers), and the path test requires prerequisites to come first. The lesson states $T(n) = 2T(n/2) + \Theta(n) = \Theta(n\log n)$ and links to the master theorem instead.
+- **Placement:** Applications of integrals and Parametric & polar curves sit in Calculus's Integral calculus group, after Improper integrals. Homomorphisms sits between Groups and Rings & finite fields.
+- **Applications of integrals covers area, average value and the disc method only.** Shells and surface area are left out (the GAPS scope says "volumes of revolution (brief)").
+- **Russell's paradox and Cantor–Schröder–Bernstein** were added as one note (Sets) and one short section with an example (Countability), each with a quiz generator. Neither has a new visualiser, as GAPS specifies.
+- **The homomorphism interactive uses six fixed maps you can edit** (click an element of G to change its image), on small groups (ℤ₂, ℤ₃, ℤ₄, ℤ₆, ℤ₅*, V₄, D₃), so both tables fit on a phone.
+
 ## Out of scope
 
 - Server-side anything beyond accounts and progress (decisions 10–20)
@@ -117,5 +126,5 @@ Grover's algorithm only halves symmetric strength, which leaves 128 bits or more
 | 1b. Accounts and synced progress | done, approved (36b417d) |
 | 2. GAPS Phase 1 (G1–G18) | done, approved (df10e02) |
 | 3. GAPS Phase 2 (G19–G38) | done, approved (df677f9, 6181987) |
-| 4. GAPS Phase 3 (G39–G56) | done, awaiting owner review |
-| 5. GAPS Phase 4 (G57–G61) | not started |
+| 4. GAPS Phase 3 (G39–G56) | done, approved (8d6350c) |
+| 5. GAPS Phase 4 (G57–G61) | done, awaiting owner review (open points in TODO.md) |

@@ -1060,3 +1060,243 @@ def mvt_bound(rng: random.Random) -> Question:
         solution=(f"By the MVT, $f({float(b):g}) - f({a}) = f'(c)\\,({float(d):g})$ for some $c$, and $\\lvert f'(c)\\rvert \\le {_frac(Fraction(M))}$. "
                   f"So $f({float(b):g}) \\le {f0} + {_frac(Fraction(M))} \\cdot {float(d):g} = {float(best):g}$, achieved by a line of slope ${_frac(Fraction(M))}$."),
     )
+
+
+# ---------------------------------------------------------------- applications of integrals
+
+def _lin_tex(m: int, c: int) -> str:
+    mx = "" if m == 0 else "x" if m == 1 else "-x" if m == -1 else f"{m}x"
+    if not mx:
+        return str(c)
+    return mx + (f" + {c}" if c > 0 else f" - {-c}" if c < 0 else "")
+
+
+@quiz("applications-integrals")
+def area_parabola_line(rng: random.Random) -> Question:
+    r1, r2 = sorted(rng.sample(range(-3, 5), 2))
+    m, c = r1 + r2, -r1 * r2          # x^2 = m x + c has roots r1, r2
+    area = Fraction((r2 - r1) ** 3, 6)
+    fac = lambda r: "x" if r == 0 else f"(x - {r})" if r > 0 else f"(x + {-r})"
+    width = f"{r2} - {r1}" if r1 >= 0 else f"{r2} + {-r1}"
+    return Question(
+        prompt=f"Find the area of the region between $y = x^2$ and $y = {_lin_tex(m, c)}$.",
+        kind="number", answer=area, placeholder="a fraction",
+        solution=(f"Crossings: $x^2 = {_lin_tex(m, c)}$ gives ${fac(r1)}{fac(r2)} = 0$, so $x = {r1}$ and $x = {r2}$. The line is on top between them, so the area is "
+                  f"$\\int_{{{r1}}}^{{{r2}}}\\big({_lin_tex(m, c)} - x^2\\big)\\,dx = \\dfrac{{({width})^3}}{{6}} = {_frac(area)}$."),
+    )
+
+
+@quiz("applications-integrals")
+def average_value(rng: random.Random) -> Question:
+    k = rng.choice([1, 2, 3])
+    a, b = 0, rng.choice([1, 2, 3, 4])
+    coef = rng.choice([1, 2, 3, 6])
+    I = Fraction(coef * b ** (k + 1), k + 1)
+    avg = I / (b - a)
+    ftex = ("" if coef == 1 else str(coef)) + ("x" if k == 1 else f"x^{k}")
+    return Question(
+        prompt=f"What is the average value of $f(x) = {ftex}$ on $[{a}, {b}]$?",
+        kind="number", answer=avg, placeholder="a fraction",
+        solution=(f"$\\bar f = \\dfrac{{1}}{{{b} - {a}}}\\int_{{{a}}}^{{{b}}} {ftex}\\,dx = \\dfrac{{1}}{{{b}}}\\cdot {_frac(I)} = {_frac(avg)}$."),
+    )
+
+
+@quiz("applications-integrals")
+def volume_disc(rng: random.Random) -> Question:
+    kind = rng.choice(["sqrt", "line", "power"])
+    b = rng.choice([1, 2, 3, 4])
+    if kind == "sqrt":
+        ftex, integrand, c = "\\sqrt{x}", "x", Fraction(b * b, 2)
+    elif kind == "line":
+        k = rng.choice([1, 2, 3])
+        ftex, integrand, c = f"{'' if k == 1 else k}x", f"{k * k}x^2", Fraction(k * k * b ** 3, 3)
+    else:
+        ftex, integrand, c = "x^2", "x^4", Fraction(b ** 5, 5)
+    return Question(
+        prompt=f"The region under $y = {ftex}$ for $0 \\le x \\le {b}$ is rotated about the $x$-axis. Its volume is $c\\pi$: give $c$.",
+        kind="number", answer=c, placeholder="the coefficient of π",
+        solution=f"Disc method: $V = \\pi\\int_0^{{{b}}} \\big({ftex}\\big)^2\\,dx = \\pi\\int_0^{{{b}}} {integrand}\\,dx = {_frac(c)}\\pi$.",
+    )
+
+
+@quiz("applications-integrals")
+def signed_vs_area(rng: random.Random) -> Question:
+    r = rng.choice([1, 2, 3])
+    want_area = rng.random() < 0.6
+    # f(x) = x^2 - r^2 on [0, 2r]: negative on [0, r], positive on [r, 2r]
+    neg = Fraction(2 * r ** 3, 3)                         # area below the axis on [0, r]
+    pos = Fraction(8 * r ** 3, 3) - 2 * r ** 3 - (Fraction(r ** 3, 3) - r ** 3)   # ∫_r^{2r}
+    signed = pos - neg
+    ans = pos + neg if want_area else signed
+    return Question(
+        prompt=(f"For $f(x) = x^2 - {r * r}$ on $[0, {2 * r}]$, find " +
+                ("the total area between the curve and the $x$-axis." if want_area else "$\\int_0^{" + str(2 * r) + "} f(x)\\,dx$.")),
+        kind="number", answer=ans, placeholder="a fraction",
+        solution=(f"$f$ is negative on $[0, {r}]$ and positive on $[{r}, {2 * r}]$. $\\int_0^{{{r}}} f = -{_frac(neg)}$ and $\\int_{{{r}}}^{{{2 * r}}} f = {_frac(pos)}$. "
+                  + (f"The area adds the sizes: ${_frac(neg)} + {_frac(pos)} = {_frac(ans)}$." if want_area else f"The integral is the signed total: $-{_frac(neg)} + {_frac(pos)} = {_frac(ans)}$.")),
+    )
+
+
+@quiz("applications-integrals")
+def mean_value_point(rng: random.Random) -> Question:
+    b = rng.choice([1, 2, 3, 4, 6])
+    # f(x) = x^2 on [0, b]: average b^2/3, so c = b/sqrt(3)
+    c = b / 3 ** 0.5
+    return Question(
+        prompt=f"$f(x) = x^2$ on $[0, {b}]$. Find the point $c$ in the interval where $f(c)$ equals the average value of $f$.",
+        kind="number", answer=c, placeholder="3 s.f. or better",
+        solution=(f"$\\bar f = \\dfrac{{1}}{{{b}}}\\int_0^{{{b}}} x^2\\,dx = \\dfrac{{{b}^2}}{{3}} = {_frac(Fraction(b * b, 3))}$. "
+                  f"Solve $c^2 = {_frac(Fraction(b * b, 3))}$: $c = \\dfrac{{{b}}}{{\\sqrt3}} \\approx {c:.4f}$."),
+    )
+
+
+# ---------------------------------------------------------------- parametric & polar curves
+
+def _cubic_tex(a: int, b: int, c: int, v: str = "t") -> str:
+    """TeX for a v^3 + b v^2 + c v (zero terms dropped)."""
+    out = ""
+    for coef, p in ((a, 3), (b, 2), (c, 1)):
+        if coef == 0:
+            continue
+        mag = "" if abs(coef) == 1 else str(abs(coef))
+        term = f"{mag}{v}" + (f"^{p}" if p > 1 else "")
+        out += (("-" if coef < 0 else "") + term) if not out else ((" - " if coef < 0 else " + ") + term)
+    return out or "0"
+
+
+@quiz("parametric-polar")
+def param_slope(rng: random.Random) -> Question:
+    while True:
+        xa, xb, xc = 0, rng.randint(1, 3), rng.randint(-4, 4)
+        ya, yb, yc = rng.choice([0, 1]), rng.randint(-3, 3), rng.randint(-4, 4)
+        t0 = rng.randint(-2, 3)
+        dx = 3 * xa * t0 * t0 + 2 * xb * t0 + xc
+        dy = 3 * ya * t0 * t0 + 2 * yb * t0 + yc
+        if dx != 0 and (ya or yb or yc):
+            break
+    ans = Fraction(dy, dx)
+    return Question(
+        prompt=f"A curve is given by $x = {_cubic_tex(xa, xb, xc)}$, $y = {_cubic_tex(ya, yb, yc)}$. Find $\\dfrac{{dy}}{{dx}}$ at $t = {t0}$.",
+        kind="number", answer=ans, placeholder="a fraction",
+        solution=(f"$\\dot x = {_dquad(xa, xb, xc)}$ and $\\dot y = {_dquad(ya, yb, yc)}$. "
+                  f"At $t = {t0}$: $\\dot x = {dx}$, $\\dot y = {dy}$, so $\\dfrac{{dy}}{{dx}} = \\dfrac{{\\dot y}}{{\\dot x}} = {_frac(ans)}$."),
+    )
+
+
+def _dquad(a: int, b: int, c: int) -> str:
+    """TeX for d/dt (a t^3 + b t^2 + c t) = 3a t^2 + 2b t + c."""
+    lead = _cubic_tex(0, 3 * a, 2 * b)
+    if lead == "0":
+        return str(c)
+    return lead + (f" + {c}" if c > 0 else f" - {-c}" if c < 0 else "")
+
+
+_ARC_T = [(3, 2), (8, 3), (15, 4), (24, 5)]   # T^2 and sqrt(1 + T^2)
+
+
+@quiz("parametric-polar")
+def param_arc_length(rng: random.Random) -> Question:
+    if rng.random() < 0.5:
+        a, b, h = rng.choice([(3, 4, 5), (5, 12, 13), (6, 8, 10), (8, 15, 17), (1, 0, 1), (0, 2, 2)])
+        T = rng.randint(1, 5)
+        c, d = rng.randint(-3, 3), rng.randint(-3, 3)
+        xt = _cubic_tex(0, 0, a) + (f" + {c}" if c > 0 else f" - {-c}" if c < 0 else "") if a else str(c)
+        yt = _cubic_tex(0, 0, b) + (f" + {d}" if d > 0 else f" - {-d}" if d < 0 else "") if b else str(d)
+        return Question(
+            prompt=f"Find the arc length of $x = {xt}$, $y = {yt}$ for $0 \\le t \\le {T}$.",
+            kind="number", answer=h * T, placeholder="a number",
+            solution=(f"$\\dot x = {a}$ and $\\dot y = {b}$, so the speed is $\\sqrt{{{a}^2 + {b}^2}} = {h}$, constant (it's a straight line). "
+                      f"$L = \\int_0^{{{T}}} {h}\\,dt = {h * T}$."),
+        )
+    T2, s = rng.choice(_ARC_T)
+    ans = Fraction(2 * (s ** 3 - 1), 3)
+    return Question(
+        prompt=f"Find the arc length of $x = t^2$, $y = \\tfrac23t^3$ for $0 \\le t \\le \\sqrt{{{T2}}}$.",
+        kind="number", answer=ans, placeholder="a fraction",
+        solution=(f"$\\dot x = 2t$, $\\dot y = 2t^2$, so the speed is $\\sqrt{{4t^2 + 4t^4}} = 2t\\sqrt{{1 + t^2}}$ (as $t \\ge 0$). "
+                  f"Substitute $u = 1 + t^2$: $L = \\int_1^{{{T2 + 1}}} \\sqrt u\\,du = \\tfrac23\\big[u^{{3/2}}\\big]_1^{{{T2 + 1}}} = \\tfrac23({s ** 3} - 1) = {_frac(ans)}$."),
+    )
+
+
+@quiz("parametric-polar")
+def horizontal_tangent(rng: random.Random) -> Question:
+    k = rng.randint(1, 4)
+    p = rng.randint(1, 3)
+    ask_x = rng.random() < 0.5
+    ans = p * k * k if ask_x else k
+    pdot = "" if p == 1 else f"{p} \\cdot "
+    return Question(
+        prompt=(f"The curve $x = {'' if p == 1 else p}t^2$, $y = t^3 - {3 * k * k}t$ has a horizontal tangent at some $t > 0$. "
+                + ("What is the $x$-coordinate of that point?" if ask_x else "What is that $t$?")),
+        kind="number", answer=ans, placeholder="a number",
+        solution=(f"Horizontal means $\\dot y = 0$ with $\\dot x \\ne 0$. $\\dot y = 3t^2 - {3 * k * k} = 0$ gives $t = \\pm{k}$, and $\\dot x = {2 * p}t \\ne 0$ there. "
+                  f"So $t = {k}$" + (f", and $x = {pdot}{k}^2 = {p * k * k}$." if ask_x else ".")),
+    )
+
+
+@quiz("parametric-polar")
+def polar_r_from_xy(rng: random.Random) -> Question:
+    a, b, c = rng.choice([(3, 4, 5), (5, 12, 13), (6, 8, 10), (8, 15, 17), (7, 24, 25), (9, 12, 15)])
+    sx, sy = rng.choice([1, -1]), rng.choice([1, -1])
+    x, y = (sx * a, sy * b) if rng.random() < 0.5 else (sx * b, sy * a)
+    quad = {(1, 1): "first", (-1, 1): "second", (-1, -1): "third", (1, -1): "fourth"}[(1 if x > 0 else -1, 1 if y > 0 else -1)]
+    return Question(
+        prompt=f"Convert the point $(x, y) = ({x}, {y})$ to polar form $(r, \\theta)$ with $r > 0$. What is $r$?",
+        kind="number", answer=c, placeholder="a number",
+        solution=(f"$r = \\sqrt{{x^2 + y^2}} = \\sqrt{{{x * x} + {y * y}}} = {c}$. "
+                  f"For $\\theta$, the point is in the {quad} quadrant, so use $\\operatorname{{atan2}}({y}, {x})$ rather than $\\arctan(y/x)$ alone."),
+    )
+
+
+@quiz("parametric-polar")
+def rose_petals(rng: random.Random) -> Question:
+    k = rng.randint(2, 9)
+    trig = rng.choice(["\\cos", "\\sin"])
+    a = rng.choice([1, 2, 3])
+    ans = k if k % 2 else 2 * k
+    return Question(
+        prompt=f"How many petals does the rose $r = {'' if a == 1 else a}{trig} {k}\\theta$ have?",
+        kind="number", answer=ans, placeholder="a whole number",
+        solution=(f"For $r = a{trig} k\\theta$ there are $k$ petals when $k$ is odd and $2k$ when $k$ is even. Here $k = {k}$ is {'odd' if k % 2 else 'even'}, so ${ans}$ petals. "
+                  + ("(For odd $k$ the negative-$r$ half retraces the same petals.)" if k % 2 else "(For even $k$ the negative-$r$ loops land between the others.)")),
+    )
+
+
+@quiz("parametric-polar")
+def limacon_area(rng: random.Random) -> Question:
+    b = rng.randint(1, 4)
+    a = rng.randint(b, b + 3)
+    trig = rng.choice(["\\cos", "\\sin"])
+    ans = Fraction(a * a) + Fraction(b * b, 2)
+    bb = "" if b == 1 else str(b * b)
+    return Question(
+        prompt=f"Find the area enclosed by $r = {a} + {'' if b == 1 else b}{trig}\\theta$, $0 \\le \\theta \\le 2\\pi$. The answer is $c\\pi$: give $c$.",
+        kind="number", answer=ans, placeholder="the coefficient of π",
+        solution=(f"$A = \\tfrac12\\int_0^{{2\\pi}}({a} + {'' if b == 1 else b}{trig}\\theta)^2\\,d\\theta = \\tfrac12\\int_0^{{2\\pi}}\\big({a * a} + {2 * a * b}{trig}\\theta + {bb}{trig}^2\\theta\\big)\\,d\\theta$. "
+                  f"Over a full turn ${trig}\\theta$ integrates to $0$ and ${trig}^2\\theta$ to $\\pi$, so $A = \\tfrac12({2 * a * a}\\pi + {b * b}\\pi) = {_frac(ans)}\\pi$. "
+                  f"(Since ${a} \\ge {b}$, $r \\ge 0$ throughout, so nothing is counted twice.)"),
+    )
+
+
+@quiz("parametric-polar")
+def bezier_start_velocity(rng: random.Random) -> Question:
+    P0 = (rng.randint(-3, 3), rng.randint(-3, 3))
+    P1 = (rng.randint(-3, 4), rng.randint(-3, 4))
+    while P1 == P0:
+        P1 = (rng.randint(-3, 4), rng.randint(-3, 4))
+    P2 = (rng.randint(-3, 4), rng.randint(-3, 4))
+    P3 = (rng.randint(-3, 4), rng.randint(-3, 4))
+    end = rng.random() < 0.4
+    while end and P3 == P2:
+        P3 = (rng.randint(-3, 4), rng.randint(-3, 4))
+    v = (3 * (P3[0] - P2[0]), 3 * (P3[1] - P2[1])) if end else (3 * (P1[0] - P0[0]), 3 * (P1[1] - P0[1]))
+    pt = lambda p: f"({p[0]}, {p[1]})"
+    return Question(
+        prompt=(f"A cubic Bézier curve has control points $P_0 = {pt(P0)}$, $P_1 = {pt(P1)}$, $P_2 = {pt(P2)}$, $P_3 = {pt(P3)}$. "
+                f"What is its velocity $\\mathbf B'(t)$ at $t = {1 if end else 0}$?"),
+        kind="vector", answer=list(v), placeholder="(x, y)",
+        solution=(f"Differentiating $\\mathbf B(t) = (1 - t)^3P_0 + 3(1 - t)^2tP_1 + 3(1 - t)t^2P_2 + t^3P_3$ gives "
+                  + (f"$\\mathbf B'(1) = 3(P_3 - P_2) = 3{pt((P3[0] - P2[0], P3[1] - P2[1]))} = {pt(v)}$." if end else
+                     f"$\\mathbf B'(0) = 3(P_1 - P_0) = 3{pt((P1[0] - P0[0], P1[1] - P0[1]))} = {pt(v)}$.")
+                  + " The curve leaves (or arrives) along the first (or last) edge of the control polygon."),
+    )

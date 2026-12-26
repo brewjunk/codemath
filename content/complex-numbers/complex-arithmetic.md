@@ -71,4 +71,4 @@ The powers cycle with period 4, which is four quarter turns round the circle. To
     $\sqrt{a}\sqrt{b} = \sqrt{ab}$ fails for negative numbers. $\sqrt{-1}\sqrt{-1} = i\cdot i = -1$, but $\sqrt{(-1)(-1)} = 1$. Work with $i$ explicitly rather than with square roots of negatives.
 
 !!! cs "Why CS cares"
-    The Fast Fourier Transform, which powers audio, image compression, fast big-number multiplication and polynomial multiplication, is complex arithmetic at its core. Complex numbers describe AC circuits and signals with a phase. Quantum computing states are vectors of complex amplitudes, and fractals like the Mandelbrot set come from iterating $z \mapsto z^2 + c$.
+    The [fast Fourier transform](/complex-numbers/fft), which powers audio, image compression, fast big-number multiplication and polynomial multiplication, is complex arithmetic at its core. Complex numbers describe AC circuits and signals with a phase. Quantum computing states are vectors of complex amplitudes, and fractals like the Mandelbrot set come from iterating $z \mapsto z^2 + c$.

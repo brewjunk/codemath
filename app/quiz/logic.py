@@ -702,3 +702,49 @@ def euclid_steps(rng: random.Random) -> Question:
         solution=("The pairs $(a, b)$ go " + " → ".join(rows) +
                   f": ${steps}$ iterations. The variant $b$ strictly decreases each time, and the invariant gives $\\gcd({a}, {b}) = {x}$."),
     )
+
+
+# ---------------------------------------------------------------- Russell's paradox, Cantor–Schröder–Bernstein
+
+@quiz("sets")
+def russell_paradox(rng: random.Random) -> Question:
+    opts = [
+        ("$R = \\{x : x \\notin x\\}$ is not a set", True),
+        ("$R = \\{x : x \\notin x\\}$ exists and is empty", False),
+        ("$R = \\{x : x \\notin x\\}$ exists and contains itself", False),
+        ("Every property $P$ defines a set $\\{x : P(x)\\}$", False),
+        ("$\\{x \\in A : x \\notin x\\}$ can't exist for any set $A$", False),
+    ]
+    pick = opts[0]
+    choices = [pick] + rng.sample(opts[1:], 3)
+    rng.shuffle(choices)
+    return Question(
+        prompt="Which statement about Russell's paradox is true?",
+        kind="choice", answer=choices.index(pick), choices=[c[0] for c in choices],
+        solution=("If $R \\in R$, then $R$ fails its own rule, so $R \\notin R$; if $R \\notin R$, it passes the rule, so $R \\in R$. So no such set exists, "
+                  "and not every property defines a set. Restricting to a set you already have is safe: $\\{x \\in A : x \\notin x\\}$ is just a subset of $A$."),
+    )
+
+
+_CSB = [   # (A, B, injection A->B, injection B->A)
+    ("$(0, 1)$", "$[0, 1]$", "$x \\mapsto x$", "$x \\mapsto \\frac{x + 1}{3}$"),
+    ("$\\mathbb N$", "$\\mathbb Z$", "$n \\mapsto n$", "$z \\mapsto 3^z$ for $z \\ge 0$, $z \\mapsto 2^{-z}$ for $z < 0$"),
+    ("$\\mathbb N$", "$\\mathbb N \\times \\mathbb N$", "$n \\mapsto (n, 0)$", "$(a, b) \\mapsto 2^a 3^b$"),
+    ("$[0, 1]$", "$[0, 2]$", "$x \\mapsto x$", "$x \\mapsto x/2$"),
+]
+
+
+@quiz("countability")
+def schroeder_bernstein(rng: random.Random) -> Question:
+    A, B, f, g = rng.choice(_CSB)
+    opts = [f"$\\lvert {A[1:-1]}\\rvert = \\lvert {B[1:-1]}\\rvert$",
+            f"$\\lvert {A[1:-1]}\\rvert < \\lvert {B[1:-1]}\\rvert$",
+            "Nothing: you need an explicit bijection",
+            f"$\\lvert {B[1:-1]}\\rvert < \\lvert {A[1:-1]}\\rvert$"]
+    order = rng.sample(range(4), 4)
+    return Question(
+        prompt=f"{f} is an injection from {A} to {B}, and {g} is an injection from {B} to {A}. What can you conclude?",
+        kind="choice", answer=order.index(0), choices=[opts[i] for i in order],
+        solution=(f"By the Cantor–Schröder–Bernstein theorem, injections both ways guarantee a bijection, so {opts[0]}. "
+                  "You don't have to find the bijection yourself."),
+    )

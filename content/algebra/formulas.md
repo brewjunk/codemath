@@ -14,6 +14,20 @@
 | Dihedral $D_n$ | order $2n$; $r^n = s^2 = e$, $\;srs = r^{-1}$ |
 | Symmetric group $S_n$ | all permutations; order $n!$ |
 
+## Homomorphisms
+
+[Lesson →](/algebra/homomorphisms)
+
+| | |
+|---|---|
+| Homomorphism | $\varphi(ab) = \varphi(a)\varphi(b)$; then $\varphi(e) = e$ and $\varphi(a^{-1}) = \varphi(a)^{-1}$ |
+| Kernel, image | $\ker\varphi = \{a : \varphi(a) = e\}$, $\;\operatorname{im}\varphi = \{\varphi(a)\}$, both subgroups |
+| Injective | $\iff \ker\varphi = \{e\}$ |
+| Isomorphism | bijective homomorphism; preserves element orders and commutativity |
+| First isomorphism theorem | $G/\ker\varphi \cong \operatorname{im}\varphi$; $\;\lvert G\rvert = \lvert\ker\varphi\rvert\,\lvert\operatorname{im}\varphi\rvert$ |
+| Examples | $\det$, $\;x \mapsto x \bmod n$, $\;x \mapsto e^x$ ($+ \to \times$), sign of a permutation |
+| $\mathbb Z_n \to \mathbb Z_m$ | fixed by $c = \varphi(1)$ with $nc \equiv 0 \pmod m$; $\gcd(n, m)$ of them |
+
 ## Rings & finite fields
 
 [Lesson →](/algebra/rings-fields)

@@ -59,6 +59,7 @@ sections:
       - {slug: complex-arithmetic, title: Complex arithmetic, needs: [polynomials], summary: 'Adding, multiplying and dividing in the Argand plane.'}
       - {slug: polar-form, title: Polar form & De Moivre, needs: [complex-arithmetic, trigonometry, exponentials-logs], summary: 'Modulus, argument, Euler''s formula and powers.'}
       - {slug: roots-of-unity, title: Roots of unity, needs: [polar-form], summary: 'Solving z^n = 1, and the regular polygons that appear.'}
+      - {slug: fft, title: DFT & the fast Fourier transform, needs: [roots-of-unity], summary: 'Evaluating at roots of unity, the O(n log n) FFT, and fast polynomial multiplication.'}
 
   - slug: calculus
     stage: 2
@@ -73,6 +74,8 @@ sections:
       - {slug: integrals, group: Integral calculus, title: Integrals, needs: [derivatives, sequences-sums], summary: 'Area under a curve as a limit of sums, and the Fundamental Theorem.'}
       - {slug: integration-techniques, group: Integral calculus, title: Integration techniques, needs: [integrals, trigonometry], summary: 'Substitution, integration by parts, partial fractions and trig substitution.'}
       - {slug: improper-integrals, group: Integral calculus, title: Improper integrals, needs: [integration-techniques, limits], summary: 'Integrals over infinite intervals or of unbounded functions, defined as limits.'}
+      - {slug: applications-integrals, group: Integral calculus, title: Applications of integrals, needs: [integrals], summary: 'Area between curves, average value and volumes of revolution.'}
+      - {slug: parametric-polar, group: Integral calculus, title: Parametric & polar curves, needs: [derivatives, integrals, trigonometry], summary: 'Curves traced over time, their slopes and arc length, and polar graphs.'}
       - {slug: series, group: Series, title: Sequences & series, needs: [sequences-sums, derivatives], summary: 'Convergence tests, power series and Taylor polynomials.'}
       - {slug: differential-equations, group: Differential equations, title: First-order ODEs, needs: [integration-techniques, exponentials-logs], summary: 'Separable and linear first-order equations, and slope fields.'}
       - {slug: second-order-odes, group: Differential equations, title: Second-order ODEs, needs: [differential-equations, polar-form], summary: 'Constant-coefficient equations, the characteristic equation and oscillation.'}
@@ -174,6 +177,7 @@ sections:
     blurb: "Groups, rings and fields, the abstract structures under cryptography and coding."
     topics:
       - {slug: groups, title: Groups, needs: [modular-arithmetic, relations-functions], summary: 'Axioms, Cayley tables, symmetry, subgroups and Lagrange''s theorem.'}
+      - {slug: homomorphisms, title: Homomorphisms, needs: [groups], summary: 'Structure-preserving maps, kernels, isomorphism and the first isomorphism theorem.'}
       - {slug: rings-fields, title: Rings & finite fields, needs: [groups, polynomials], summary: 'Rings, fields, integers mod p, polynomial arithmetic and GF(2ⁿ).'}
 
   # Stage 4: Advanced

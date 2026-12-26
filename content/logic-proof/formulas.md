@@ -47,6 +47,7 @@
 | Three sets | $\lvert A\cup B\cup C\rvert = \sum\lvert A\rvert - \sum\lvert A\cap B\rvert + \lvert A\cap B\cap C\rvert$ |
 | De Morgan | $\overline{A \cup B} = \overline A \cap \overline B,\quad \overline{A \cap B} = \overline A \cup \overline B$ |
 | Power set | $\lvert\mathcal P(A)\rvert = 2^{\lvert A\rvert}$ |
+| Russell's paradox | $\{x : x \notin x\}$ is not a set; build subsets $\{x \in A : P(x)\}$ of a known set |
 | Cartesian product | $\lvert A \times B\rvert = \lvert A\rvert\,\lvert B\rvert$ |
 | Difference | $A \setminus B = A \cap \overline B$ |
 

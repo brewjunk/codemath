@@ -79,6 +79,33 @@
 | Comparison | $0 \le f \le g$: $\int g$ converges $\Rightarrow \int f$ converges |
 | Gaussian | $\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt\pi$ |
 
+## Applications of integrals
+
+[Lesson →](/calculus/applications-integrals)
+
+| | |
+|---|---|
+| Area between curves | $\int_a^b \big(f(x) - g(x)\big)\,dx$ where $f \ge g$; split at crossings |
+| Total area vs integral | area $= \int_a^b \lvert f\rvert\,dx$; $\int_a^b f$ is signed |
+| Average value | $\bar f = \frac{1}{b - a}\int_a^b f(x)\,dx$ |
+| Mean value theorem for integrals | $f$ continuous $\Rightarrow f(c) = \bar f$ for some $c \in [a, b]$ |
+| Disc method | $V = \pi\int_a^b f(x)^2\,dx$ (rotating about the $x$-axis) |
+
+## Parametric & polar curves
+
+[Lesson →](/calculus/parametric-polar)
+
+| | |
+|---|---|
+| Velocity, speed | $\mathbf v = (\dot x, \dot y)$, $\;\lvert\mathbf v\rvert = \sqrt{\dot x^2 + \dot y^2}$ |
+| Slope | $\frac{dy}{dx} = \frac{\dot y}{\dot x}$ where $\dot x \ne 0$; horizontal tangent when $\dot y = 0$ |
+| Arc length | $L = \int_a^b\sqrt{\dot x^2 + \dot y^2}\,dt$; for $y = f(x)$, $\int_a^b\sqrt{1 + f'(x)^2}\,dx$ |
+| Polar ↔ Cartesian | $x = r\cos\theta$, $y = r\sin\theta$, $r^2 = x^2 + y^2$, $\theta = \operatorname{atan2}(y, x)$ |
+| Polar area | $A = \frac12\int_\alpha^\beta r^2\,d\theta$ |
+| Polar arc length | $L = \int_\alpha^\beta\sqrt{r^2 + (dr/d\theta)^2}\,d\theta$ |
+| Rose $r = \cos k\theta$ ($k$ a positive integer) | $k$ petals if $k$ is odd, $2k$ if even |
+| Cubic Bézier | $\mathbf B(t) = \sum_{i=0}^3\binom3i(1 - t)^{3-i}t^iP_i$, $\;\mathbf B'(0) = 3(P_1 - P_0)$, $\mathbf B'(1) = 3(P_3 - P_2)$ |
+
 ## Sequences & series
 
 [Lesson →](/calculus/series)

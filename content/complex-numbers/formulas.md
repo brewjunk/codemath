@@ -38,3 +38,16 @@
 | General roots | $z^n = re^{i\theta} \Rightarrow z = r^{1/n}e^{i(\theta + 2\pi k)/n}$ |
 | Geometry | a regular $n$-gon on the circle of radius $r^{1/n}$ |
 | Fundamental theorem of algebra | a degree-$n$ polynomial has exactly $n$ complex roots (with multiplicity) |
+
+## DFT & the fast Fourier transform
+
+[Lesson →](/complex-numbers/fft)
+
+| | |
+|---|---|
+| DFT | $\hat a_k = \sum_{j=0}^{n-1}a_j\omega^{jk}$, $\;\omega = e^{2\pi i/n}$; equivalently $\hat a_k = A(\omega^k)$ |
+| Inverse DFT | $a_j = \frac1n\sum_{k=0}^{n-1}\hat a_k\omega^{-jk}$ |
+| Butterfly | $\hat a_k = \hat E_k + \omega^k\hat O_k$, $\;\hat a_{k + n/2} = \hat E_k - \omega^k\hat O_k$ |
+| Cost | direct $\Theta(n^2)$; FFT $T(n) = 2T(n/2) + \Theta(n) = \Theta(n\log n)$, $\frac n2\log_2 n$ butterflies |
+| Polynomial product | pad to $n \ge \deg A + \deg B + 1$, FFT both, multiply pointwise, inverse FFT |
+| Sign convention | NumPy uses $e^{-2\pi i/n}$: it swaps $\hat a_k \leftrightarrow \hat a_{n - k}$ |

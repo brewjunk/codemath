@@ -18,6 +18,9 @@ Sets are written either by listing, $\{2, 4, 6\}$, or by a rule (set-builder not
 | $\lvert A\rvert$ | the number of elements (cardinality) |
 | $\mathbb N, \mathbb Z, \mathbb Q, \mathbb R$ | naturals, integers, rationals, reals (on this site $\mathbb N = \{0, 1, 2, \dots\}$; write $\mathbb Z^+$ for $\{1, 2, 3, \dots\}$) |
 
+!!! note "Russell's paradox: not every rule makes a set"
+    Can *any* property define a set? Bertrand Russell (1901) said no. Let $R = \{x : x \notin x\}$, the set of all sets that aren't members of themselves. Is $R \in R$? If it is, it fails the rule, so $R \notin R$. If it isn't, it passes the rule, so $R \in R$. Either way, a contradiction. The fix in modern set theory (the ZF axioms) is that a property can only carve out a **subset of a set you already have**, $\{x \in A : P(x)\}$, never "all $x$ such that". New sets come only from specific rules, such as pairing two sets, taking unions and taking power sets. It's the same self-reference trick as Cantor's diagonal argument and the halting problem.
+
 ## Operations
 
 Each operation corresponds to a logical connective on membership:

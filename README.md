@@ -142,10 +142,10 @@ options:
 Visualisers, by section:
 
 - **Foundations:** fractions, powers, tiles, balance, lines, notation, bases, poly (with long division), sequences, functions, explog, unitcircle (with inverse trig)
-- **Calculus:** limit, derivative (with a mean-value-theorem mode), optimise, riemann, parts, improper, series (with a Taylor error band), slopefield, oscillator
+- **Calculus:** limit, derivative (with a mean-value-theorem mode), optimise, riemann, between, paramcurve, parts, improper, series (with a Taylor error band), slopefield, oscillator
 - **Multivariable calculus:** gradient, backprop, taylor2d, lagrange, multint
 - **Linear algebra:** vectors, matrix, matmul, linsys (with LU), span, basis, rank, leastsq, markov, symmetric, svdpca
-- **Complex numbers:** complex (modes arith/polar/roots)
+- **Complex numbers:** complex (modes arith/polar/roots), fft
 - **Logic & proof:** truthtable, kmap, quantifier, venn, conjecture, induction, structind
 - **Discrete:** relations, diagonal, hasse, counting, genfunc, growth, rectree, sumint, graph, digraph, wgraph, flows, planar
 - **Probability:** samplespace, bayes, expectation, distributions, density, joint, lln, hashing, entropy
@@ -153,7 +153,7 @@ Visualisers, by section:
 - **Numerical methods:** floatbits, rootfind, quadrature
 - **Computation & complexity:** automaton, regex, grammar, turing, reduction
 - **Number theory & cryptography:** euclid, modclock, crt, sieve, cipher, dh, rsa, hamming (with a matrix view)
-- **Algebra:** cayley, fields
+- **Algebra:** cayley, homom, fields
 
 ## Formula sheets
 

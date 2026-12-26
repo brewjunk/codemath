@@ -73,4 +73,4 @@ The $+\,C$ matters for indefinite integrals: every function has a whole family o
     Not every function has an antiderivative you can write with elementary functions. $e^{-x^2}$ (the bell curve, the fourth example in the interactive) is the classic case. Its integral is still perfectly well defined, and the readout computes it numerically.
 
 !!! cs "Why CS cares"
-    Numerical integration is the Riemann-sum idea, refined: trapezoid, Simpson's rule and Monte Carlo methods all estimate integrals by adding up samples. Probability is built on integrals (areas under density curves), and physics engines integrate velocity to update positions every frame.
+    Numerical integration is the Riemann-sum idea, refined: trapezoid, Simpson's rule and Monte Carlo methods all estimate integrals by adding up samples. Probability is built on integrals (areas under density curves), and physics engines integrate velocity to update positions every frame. For areas between curves, averages and volumes, see [Applications of integrals](/calculus/applications-integrals).

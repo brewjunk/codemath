@@ -61,4 +61,4 @@ Geometrically, the polygon is perfectly balanced about the origin.
     Don't stop at $k = 0$. Forgetting the $+2\pi k$ finds only one root. Remember there are always $n$ of them, and $k = n$ just brings you back to $k = 0$.
 
 !!! cs "Why CS cares"
-    The Fast Fourier Transform evaluates a polynomial at the $n$th roots of unity. Their symmetry ($\omega^{k + n/2} = -\omega^k$) lets it split the work in half recursively, cutting the cost from $O(n^2)$ to $O(n\log n)$. That's how big integers and polynomials are multiplied quickly, and the same idea, using modular roots of unity, appears in lattice cryptography.
+    The [fast Fourier transform](/complex-numbers/fft) evaluates a polynomial at the $n$th roots of unity. Their symmetry ($\omega^{k + n/2} = -\omega^k$) lets it split the work in half recursively, cutting the cost from $O(n^2)$ to $O(n\log n)$. That's how big integers and polynomials are multiplied quickly, and the same idea, using modular roots of unity, appears in lattice cryptography.

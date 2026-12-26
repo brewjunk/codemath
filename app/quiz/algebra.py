@@ -194,3 +194,138 @@ def gf2_poly_add(rng: random.Random) -> Question:
         solution=(f"Coefficients are mod 2, so equal terms cancel ($x^k + x^k = 2x^k = 0$). Addition is XOR of the bit patterns: "
                   f"`{a:04b}` ⊕ `{b:04b}` = `{r:04b}`, giving ${_ptex(r)}$."),
     )
+
+
+# ---------------------------------------------------------------- homomorphisms
+
+_HOMS = [
+    "$x \\mapsto 3x$ from $(\\mathbb Z, +)$ to $(\\mathbb Z, +)$",
+    "$x \\mapsto x \\bmod 5$ from $(\\mathbb Z, +)$ to $(\\mathbb Z_5, +)$",
+    "$A \\mapsto \\det A$ from invertible $2 \\times 2$ matrices under $\\times$ to $(\\mathbb R \\setminus \\{0\\}, \\times)$",
+    "$x \\mapsto e^x$ from $(\\mathbb R, +)$ to $(\\mathbb R_{>0}, \\times)$",
+    "$x \\mapsto \\ln x$ from $(\\mathbb R_{>0}, \\times)$ to $(\\mathbb R, +)$",
+    "$x \\mapsto x \\bmod 2$ from $(\\mathbb Z_6, +)$ to $(\\mathbb Z_2, +)$",
+]
+_NON_HOMS = [
+    ("$x \\mapsto x + 1$ from $(\\mathbb Z, +)$ to $(\\mathbb Z, +)$", "it sends $0$ to $1$, not to the identity"),
+    ("$x \\mapsto x^2$ from $(\\mathbb Z, +)$ to $(\\mathbb Z, +)$", "$(1 + 1)^2 = 4$ but $1^2 + 1^2 = 2$"),
+    ("$x \\mapsto 2^x$ from $(\\mathbb Z, +)$ to $(\\mathbb Q, +)$", "it sends $0$ to $2^0 = 1$, not to the identity $0$: $2^{0 + 0} = 1$ but $2^0 + 2^0 = 2$"),
+    ("$A \\mapsto A^{\\mathsf T}$ from invertible $2 \\times 2$ matrices under $\\times$ to themselves", "$(AB)^{\\mathsf T} = B^{\\mathsf T}A^{\\mathsf T}$, which is generally not $A^{\\mathsf T}B^{\\mathsf T}$"),
+    ("$x \\mapsto \\lvert x\\rvert$ from $(\\mathbb R, +)$ to $(\\mathbb R, +)$", "$\\lvert 1 + (-1)\\rvert = 0$ but $\\lvert 1\\rvert + \\lvert -1\\rvert = 2$"),
+    ("$A \\mapsto \\det A$ from $2 \\times 2$ matrices under $+$ to $(\\mathbb R, +)$", "$\\det(I + I) = 4$ but $\\det I + \\det I = 2$"),
+    ("$x \\mapsto x \\bmod 4$ from $(\\mathbb Z_6, +)$ to $(\\mathbb Z_4, +)$", "$4$ doesn't divide $6$: $3 + 3 = 0$ in $\\mathbb Z_6$, but $3 + 3 = 2 \\ne 0$ in $\\mathbb Z_4$"),
+]
+
+
+@quiz("homomorphisms")
+def which_is_homomorphism(rng: random.Random) -> Question:
+    good = rng.choice(_HOMS)
+    bad = rng.sample(_NON_HOMS, 3)
+    choices = [good] + [b[0] for b in bad]
+    order = rng.sample(range(4), 4)
+    why = "; ".join(f"{b[0].split(' from ')[0]} fails: {b[1]}" for b in bad)
+    return Question(
+        prompt="Which of these maps is a homomorphism?",
+        kind="choice", answer=order.index(0), choices=[choices[i] for i in order],
+        solution=f"{good} satisfies $\\varphi(ab) = \\varphi(a)\\varphi(b)$ with each side's own operation. The others: {why}.",
+    )
+
+
+@quiz("homomorphisms")
+def kernel_of_multiply(rng: random.Random) -> Question:
+    n = rng.choice([6, 8, 9, 10, 12, 15, 18, 20, 24])
+    k = rng.choice([d for d in range(2, n) if math.gcd(d, n) > 1])
+    g = math.gcd(k, n)
+    ask_image = rng.random() < 0.5
+    ker = [x for x in range(n) if k * x % n == 0]
+    ans = n // g if ask_image else g
+    ker_txt = ", ".join(map(str, ker))
+    return Question(
+        prompt=f"$\\varphi: \\mathbb Z_{{{n}}} \\to \\mathbb Z_{{{n}}}$, $\\varphi(x) = {k}x \\bmod {n}$, is a homomorphism. How many elements are in its {'image' if ask_image else 'kernel'}?",
+        kind="number", answer=ans, placeholder="a whole number",
+        solution=(f"The kernel is the $x$ with ${k}x \\equiv 0 \\pmod{{{n}}}$: $\\{{{ker_txt}\\}}$, the multiples of ${n}/\\gcd({k}, {n}) = {n // g}$. That's $\\gcd({k}, {n}) = {g}$ elements. "
+                  + (f"By the first isomorphism theorem, $\\lvert\\operatorname{{im}}\\varphi\\rvert = {n}/{g} = {n // g}$." if ask_image else "")),
+    )
+
+
+@quiz("homomorphisms")
+def first_iso_count(rng: random.Random) -> Question:
+    cases = [  # (G description, |G|, |ker|, what)
+        ("$\\det$ on the invertible $2 \\times 2$ matrices over $\\mathbb Z_3$, a group of order $48$, onto $\\mathbb Z_3^* = \\{1, 2\\}$", 48, None, 2),
+        ("the sign map from $S_4$ (order $24$) onto $\\{\\pm1\\}$", 24, None, 2),
+        ("the sign map from $S_5$ (order $120$) onto $\\{\\pm1\\}$", 120, None, 2),
+        ("$x \\mapsto x \\bmod 4$ from $\\mathbb Z_{24}$ onto $\\mathbb Z_4$", 24, None, 4),
+        ("$x \\mapsto x \\bmod 6$ from $\\mathbb Z_{30}$ onto $\\mathbb Z_6$", 30, None, 6),
+        ("a homomorphism from a group of order $60$ onto a group of order $5$", 60, None, 5),
+    ]
+    desc, G, _, im = rng.choice(cases)
+    ans = G // im
+    return Question(
+        prompt=f"How many elements are in the kernel of {desc}?",
+        kind="number", answer=ans, placeholder="a whole number",
+        solution=f"The map is onto, so $\\lvert\\operatorname{{im}}\\varphi\\rvert = {im}$. By the first isomorphism theorem, $\\lvert\\ker\\varphi\\rvert = \\lvert G\\rvert / \\lvert\\operatorname{{im}}\\varphi\\rvert = {G}/{im} = {ans}$.",
+    )
+
+
+@quiz("homomorphisms")
+def hom_from_generator(rng: random.Random) -> Question:
+    n = rng.choice([4, 6, 8, 10, 12])
+    m = rng.choice([d for d in (2, 3, 4, 5, 6, 8, 10, 12) if math.gcd(n, d) > 1])
+    g = math.gcd(n, m)
+    c = rng.choice([c for c in range(1, m) if n * c % m == 0])   # phi(1) = c needs n*c = 0 mod m
+    x = rng.randint(2, n - 1)
+    ans = c * x % m
+    return Question(
+        prompt=f"$\\varphi: \\mathbb Z_{{{n}}} \\to \\mathbb Z_{{{m}}}$ is a homomorphism with $\\varphi(1) = {c}$. What is $\\varphi({x})$?",
+        kind="number", answer=ans, placeholder="a number",
+        solution=(f"$\\varphi({x}) = \\varphi(1 + \\cdots + 1) = {x}\\,\\varphi(1) = {x} \\cdot {c} = {c * x} \\equiv {ans} \\pmod{{{m}}}$. "
+                  f"(The choice $\\varphi(1) = {c}$ is allowed because ${n} \\cdot {c} \\equiv 0 \\pmod{{{m}}}$: ${n}$ copies of $1$ make $0$, so their images must too. "
+                  f"There are $\\gcd({n}, {m}) = {g}$ such homomorphisms in all.)"),
+    )
+
+
+@quiz("homomorphisms")
+def hom_count(rng: random.Random) -> Question:
+    n, m = rng.sample([2, 3, 4, 5, 6, 8, 9, 10, 12, 15], 2)
+    g = math.gcd(n, m)
+    ok = [c for c in range(m) if n * c % m == 0]
+    return Question(
+        prompt=f"How many homomorphisms are there from $\\mathbb Z_{{{n}}}$ to $\\mathbb Z_{{{m}}}$?",
+        kind="number", answer=g, placeholder="a whole number",
+        solution=(f"A homomorphism is fixed by $c = \\varphi(1)$, and $c$ works exactly when ${n}c \\equiv 0 \\pmod{{{m}}}$. "
+                  f"The solutions are $c \\in \\{{{', '.join(map(str, ok))}\\}}$: $\\gcd({n}, {m}) = {g}$ of them."
+                  + (" Only the trivial map, since the orders are coprime." if g == 1 else "")),
+    )
+
+
+_PAIRS_ISO = [
+    ("$\\mathbb Z_4$ and $\\mathbb Z_5^*$", "$x \\mapsto 2^x \\bmod 5$ is an isomorphism"),
+    ("$\\mathbb Z_6$ and $\\mathbb Z_2 \\times \\mathbb Z_3$", "$x \\mapsto (x \\bmod 2, x \\bmod 3)$ is an isomorphism (the Chinese remainder theorem)"),
+    ("$\\mathbb Z_8^*$ and $V_4$", "every non-identity element of $\\mathbb Z_8^* = \\{1, 3, 5, 7\\}$ squares to $1$, just like $V_4$"),
+    ("$\\mathbb Z_7^*$ and $\\mathbb Z_6$", "$3$ generates $\\mathbb Z_7^*$, so it is cyclic of order $6$"),
+    ("$(\\mathbb R, +)$ and $(\\mathbb R_{>0}, \\times)$", "$x \\mapsto e^x$ is an isomorphism"),
+]
+_PAIRS_NOT = [
+    ("$\\mathbb Z_4$ and $V_4$", "$\\mathbb Z_4$ has an element of order $4$ and $V_4$ doesn't"),
+    ("$\\mathbb Z_6$ and $D_3$", "$\\mathbb Z_6$ is abelian and $D_3$ isn't"),
+    ("$\\mathbb Z_8^*$ and $\\mathbb Z_4$", "$\\mathbb Z_8^*$ has no element of order $4$"),
+    ("$\\mathbb Z_{12}^*$ and $\\mathbb Z_4$", "$\\mathbb Z_{12}^* = \\{1, 5, 7, 11\\}$ has no element of order $4$"),
+    ("$\\mathbb Z_4 \\times \\mathbb Z_2$ and $\\mathbb Z_8$", "$\\mathbb Z_8$ has an element of order $8$; in $\\mathbb Z_4 \\times \\mathbb Z_2$ every element has order at most $4$"),
+    ("$\\mathbb Z_5$ and $\\mathbb Z_6$", "they have different orders, so there's no bijection at all"),
+]
+
+
+@quiz("homomorphisms")
+def which_isomorphic(rng: random.Random) -> Question:
+    want_iso = rng.random() < 0.6
+    if want_iso:
+        good, others = rng.choice(_PAIRS_ISO), rng.sample(_PAIRS_NOT, 3)
+    else:
+        good, others = rng.choice(_PAIRS_NOT), rng.sample(_PAIRS_ISO, 3)
+    opts = [good] + others
+    order = rng.sample(range(4), 4)
+    return Question(
+        prompt=f"Which pair of groups is {'isomorphic' if want_iso else '**not** isomorphic'}?",
+        kind="choice", answer=order.index(0), choices=[opts[i][0] for i in order],
+        solution=f"{good[0]}: {good[1]}. " + " ".join(f"{o[0]}: {o[1]}." for o in others),
+    )
