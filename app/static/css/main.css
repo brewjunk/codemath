@@ -183,7 +183,8 @@ body:not(.home) .masthead-title { font-size: clamp(1.6rem, 3.5vw, 1.9rem); paddi
 /* ---------- Home ---------- */
 .hero { padding-top: 3.25rem; text-align: center; }
 .hero > .wrap::after { content: ""; display: block; margin-top: 2.75rem; border-bottom: 1px solid var(--rule); }
-.hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.4rem); margin: 0 auto .3em; text-wrap: balance; line-height: 1.04; }
+/* The page's heading for screen readers and search engines; the masthead already shows the name. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lede { font-size: 1.2rem; font-style: italic; color: var(--ink-body); max-width: 38rem; margin: 0 0 1.25rem; }
 .hero .lede { margin: 0 auto; }
 .hero-actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.75rem; }

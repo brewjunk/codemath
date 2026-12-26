@@ -161,3 +161,4 @@ def test_home_header_and_footer(client):
     assert f'<p class="site-version">V{VERSION}</p>' in html
     assert html.count("data-reset-progress") == 1   # moved here from the footer
     assert "See the maths move" not in html and "Interactive mathematics for" not in html
+    assert '<p class="lede">Some simple explanations and toy examples for many of the key concepts in computer science mathematics.</p>' in html

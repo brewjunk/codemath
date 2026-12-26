@@ -12,7 +12,7 @@ from flask import Flask, abort, jsonify, redirect, render_template, request
 from . import auth, quiz
 from .content import Library, render_markdown
 
-VERSION = "1.1"  # shown in the footer: raise it with each release
+VERSION = "1.2"  # shown in the footer: raise it with each release
 STATIC = Path(__file__).parent / "static"
 
 

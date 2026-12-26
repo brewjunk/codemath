@@ -79,6 +79,14 @@ browser ──TLS 1.3, X25519MLKEM768 (post-quantum hybrid)──▶ Cloudflare 
   - **If the pepper is lost,** no PIN will work, but the progress is still there. Set a new pepper, then reset each user's PIN.
 - **Never change the pepper without that reset.** Changing it invalidates every PIN.
 
-## 5. Local development
+## 5. Publishing updates
+
+`git push` sends `main` to both GitHub and the host, and the host then restarts the app. **A push goes live straight away**, so run the tests first.
+
+- **On this computer,** `origin` has two push addresses: `git remote set-url --add --push origin <address>`, once for GitHub and once for `<host>:codemath`.
+- **On the host,** in the project folder, `git config receive.denyCurrentBranch updateInstead` makes a push update the files. It refuses if tracked files were edited there. `.git/hooks/post-receive` installs the requirements if they changed, then touches `tmp/restart.txt`, which restarts Passenger.
+- **To undo a release,** run `git revert <commit>` and push again.
+
+## 6. Local development
 
 `python run.py` needs no setup. The first time it runs, it creates `instance/pepper` and `instance/accounts.db`, and both are git-ignored. Cookies are not `Secure` locally, so sign-in works over plain `http://127.0.0.1:5000`.
