@@ -574,3 +574,108 @@ def hamming_parity_bits(rng: random.Random) -> Question:
                   f"$r = {r}$ works ($2^{{{r}}} = {2 ** r} \\ge {k + r + 1}$), but $r = {r - 1}$ doesn't ($2^{{{r - 1}}} = {2 ** (r - 1)} < {k + r}$). "
                   f"So the code is $({k + r}, {k})$."),
     )
+
+
+# ---------------------------------------------------------------- linear codes (matrix form)
+
+_G74 = [(1, 1, 1, 0, 0, 0, 0), (1, 0, 0, 1, 1, 0, 0), (0, 1, 0, 1, 0, 1, 0), (1, 1, 0, 1, 0, 0, 1)]
+_GTEX = "\\begin{pmatrix} 1&1&1&0&0&0&0 \\\\ 1&0&0&1&1&0&0 \\\\ 0&1&0&1&0&1&0 \\\\ 1&1&0&1&0&0&1 \\end{pmatrix}"
+_HTEX = "\\begin{pmatrix} 0&0&0&1&1&1&1 \\\\ 0&1&1&0&0&1&1 \\\\ 1&0&1&0&1&0&1 \\end{pmatrix}"
+
+
+def _bits(v) -> str:
+    return "".join(map(str, v))
+
+
+@quiz("error-correcting-codes")
+def encode_with_generator(rng: random.Random) -> Question:
+    d = tuple(rng.randint(0, 1) for _ in range(4))
+    if not any(d):
+        d = (0, 1, 1, 0)
+    c = tuple(sum(d[j] * _G74[j][i] for j in range(4)) % 2 for i in range(7))
+    rows = [j + 1 for j in range(4) if d[j]]
+    xor = " \\oplus ".join(_bits(_G74[j - 1]) for j in rows)
+    return Question(
+        prompt=f"Hamming(7,4) has generator matrix $G = {_GTEX}$. Encode the data $\\mathbf d = {_bits(d)}$ as $\\mathbf c = \\mathbf dG$ (mod 2).",
+        kind="vector", answer=c, placeholder="seven bits, e.g. 0110011",
+        solution=(f"$\\mathbf dG$ is the XOR of the rows of $G$ where $\\mathbf d$ has a $1$ (rows ${', '.join(map(str, rows))}$): "
+                  f"${xor} = {_bits(c)}$."),
+    )
+
+
+@quiz("error-correcting-codes")
+def syndrome_matrix(rng: random.Random) -> Question:
+    d = tuple(rng.randint(0, 1) for _ in range(4))
+    c = [sum(d[j] * _G74[j][i] for j in range(4)) % 2 for i in range(7)]
+    pos = rng.randint(1, 7)
+    r = c[:]
+    r[pos - 1] ^= 1
+    s = (pos >> 2 & 1, pos >> 1 & 1, pos & 1)
+    ones = [i + 1 for i in range(7) if r[i]]
+    cols = " \\oplus ".join(f"{i >> 2 & 1}{i >> 1 & 1}{i & 1}" for i in ones) or "000"
+    return Question(
+        prompt=f"With $H = {_HTEX}$, compute the syndrome $\\mathbf s = H\\mathbf r^{{\\mathsf T}}$ for the received word $\\mathbf r = {_bits(r)}$.",
+        kind="vector", answer=s, placeholder="three bits, e.g. 101",
+        solution=(f"$H\\mathbf r^{{\\mathsf T}}$ is the XOR of the columns of $H$ where $\\mathbf r$ has a $1$ (positions ${', '.join(map(str, ones))}$): "
+                  f"${cols} = {_bits(s)}$. That's ${pos}$ in binary, so bit ${pos}$ was flipped."),
+    )
+
+
+@quiz("error-correcting-codes")
+def min_weight_distance(rng: random.Random) -> Question:
+    # a random small linear code: span of 2 or 3 random generators of length 6
+    while True:
+        k = rng.randint(2, 3)
+        gens = [tuple(rng.randint(0, 1) for _ in range(6)) for _ in range(k)]
+        words = set()
+        for mask in range(1, 2 ** k):
+            w = [0] * 6
+            for j in range(k):
+                if mask >> j & 1:
+                    w = [a ^ b for a, b in zip(w, gens[j])]
+            words.add(tuple(w))
+        if (0,) * 6 not in words and len(words) == 2 ** k - 1:
+            break
+    dmin = min(sum(w) for w in words)
+    listing = ", ".join(sorted(_bits(w) for w in words))
+    return Question(
+        prompt=f"A linear code has nonzero codewords ${listing}$ (plus $000000$). What is its minimum distance?",
+        kind="number", answer=dmin, placeholder="a whole number",
+        solution=(f"For a linear code, $d_{{\\min}}$ is the smallest weight of a nonzero codeword: the weights are "
+                  f"${', '.join(str(sum(w)) for w in sorted(words))}$, so $d_{{\\min}} = {dmin}$. "
+                  f"It detects ${dmin - 1}$ and corrects ${(dmin - 1) // 2}$ error{'s' if (dmin - 1) // 2 != 1 else ''}."),
+    )
+
+
+@quiz("error-correcting-codes")
+def hamming_family(rng: random.Random) -> Question:
+    r = rng.randint(3, 7)
+    n, k = 2 ** r - 1, 2 ** r - 1 - r
+    ask = rng.choice(["n", "k"])
+    return Question(
+        prompt=(f"The Hamming code with ${r}$ check bits uses every nonzero ${r}$-bit column in its parity-check matrix $H$. "
+                + ("What is its length $n$?" if ask == "n" else "How many data bits $k$ does each codeword carry?")),
+        kind="number", answer=n if ask == "n" else k, placeholder="a whole number",
+        solution=(f"There are $2^{{{r}}} - 1 = {n}$ nonzero columns, so $n = {n}$, and $k = n - r = {k}$: a $[{n}, {k}]$ code "
+                  f"with rate ${k}/{n} \\approx {k / n:.3f}$."),
+    )
+
+
+@quiz("error-correcting-codes")
+def is_codeword(rng: random.Random) -> Question:
+    d = tuple(rng.randint(0, 1) for _ in range(4))
+    c = [sum(d[j] * _G74[j][i] for j in range(4)) % 2 for i in range(7)]
+    ok = rng.random() < 0.5
+    if not ok:
+        c[rng.randint(0, 6)] ^= 1
+    syn = 0
+    for i, b in enumerate(c, 1):
+        if b:
+            syn ^= i
+    s = f"{syn >> 2 & 1}{syn >> 1 & 1}{syn & 1}"
+    return Question(
+        prompt=f"Is $\\mathbf r = {_bits(c)}$ a codeword of Hamming(7,4), whose parity-check matrix is $H = {_HTEX}$?",
+        kind="choice", answer=0 if ok else 1, choices=["Yes", "No"],
+        solution=(f"Compute $H\\mathbf r^{{\\mathsf T}} = {s}$. " +
+                  ("It's zero, so $\\mathbf r$ satisfies every check: a codeword." if ok else f"It's nonzero, so $\\mathbf r$ isn't a codeword; the nearest one differs in bit ${syn}$.")),
+    )

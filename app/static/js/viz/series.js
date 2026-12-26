@@ -13,13 +13,13 @@ CM.register("series", root => {
     { tex: "\\sum_{n=0}^{\\infty} (-1)^n", a: n => (n % 2 ? -1 : 1), start: 0, limit: null, verdict: "Partial sums bounce 1, 0, 1, 0, …: diverges. Terms don't → 0 (divergence test)." },
   ];
   const TAYLOR = [
-    { tex: "\\sin x", f: Math.sin, c: k => k % 2 ? (((k - 1) / 2) % 2 ? -1 : 1) / fact(k) : 0, xr: [-9, 9], yr: [-3, 3], R: Infinity },
-    { tex: "\\cos x", f: Math.cos, c: k => k % 2 ? 0 : ((k / 2) % 2 ? -1 : 1) / fact(k), xr: [-9, 9], yr: [-3, 3], R: Infinity },
-    { tex: "e^x", f: Math.exp, c: k => 1 / fact(k), xr: [-5, 3.5], yr: [-2, 12], R: Infinity },
+    { tex: "\\sin x", f: Math.sin, c: k => k % 2 ? (((k - 1) / 2) % 2 ? -1 : 1) / fact(k) : 0, xr: [-9, 9], yr: [-3, 3], R: Infinity, M: () => 1, Mtex: "1" },
+    { tex: "\\cos x", f: Math.cos, c: k => k % 2 ? 0 : ((k / 2) % 2 ? -1 : 1) / fact(k), xr: [-9, 9], yr: [-3, 3], R: Infinity, M: () => 1, Mtex: "1" },
+    { tex: "e^x", f: Math.exp, c: k => 1 / fact(k), xr: [-5, 3.5], yr: [-2, 12], R: Infinity, M: x => Math.exp(Math.max(0, x)), Mtex: "e^{\\max(0, x)}" },
     { tex: "\\ln(1+x)", f: x => x > -1 ? Math.log(1 + x) : NaN, c: k => k === 0 ? 0 : (k % 2 ? 1 : -1) / k, xr: [-1.8, 2.8], yr: [-3, 2.2], R: 1 },
     { tex: "\\tfrac{1}{1-x}", f: x => 1 / (1 - x), c: () => 1, xr: [-2.5, 2.5], yr: [-4, 6], R: 1 },
   ];
-  const S = { mode: 0, si: 0, N: 10, ti: 0, n: 3 };
+  const S = { mode: 0, si: 0, N: 10, ti: 0, n: 3, band: true };
 
   const stageEl = h("div", { class: "viz-stage wide" });
   const modeChips = ui.chips([{ label: "Partial sums" }, { label: "Taylor polynomials" }], i => { S.mode = i; layout(); sync(); });
@@ -33,10 +33,12 @@ CM.register("series", root => {
   const tChips = ui.chips(TAYLOR.map(t => ({ tex: t.tex })), i => { S.ti = i; sync(); });
   const nS = ui.slider({ label: "n", min: 0, max: 24, step: 1, value: S.n, format: v => String(v), onInput: v => { S.n = v; sync(); } });
   const poly = h("div", { style: "font-size:.95rem;overflow-x:auto" });
+  const bandT = ui.toggle("Lagrange error band", S.band, v => { S.band = v; sync(); });
+  const bandNote = h("div", { style: "font-size:.9rem" });
   const readout = h("div", { class: "viz-readout" });
 
   const sumBox = h("div", { style: "display:contents" }, ...ui.section("Series", sChips.el, sTitle), ...ui.section("Number of terms", NS.el), verdict);
-  const taylorBox = h("div", { style: "display:contents" }, ...ui.section("Function", tChips.el, tTitle), ...ui.section("Degree", nS.el), poly);
+  const taylorBox = h("div", { style: "display:contents" }, ...ui.section("Function", tChips.el, tTitle), ...ui.section("Degree", nS.el), poly, bandT.el || bandT, bandNote);
   root.append(h("div", { class: "viz-grid" }, stageEl, h("div", { class: "viz-panel" },
     ...ui.section("Mode", modeChips.el), sumBox, taylorBox, readout)));
   const layout = () => { [...sumBox.children].forEach(c => c.hidden = S.mode !== 0); [...taylorBox.children].forEach(c => c.hidden = S.mode !== 1); };
@@ -73,6 +75,15 @@ CM.register("series", root => {
     const T = TAYLOR[S.ti], P = plot(ctx, w, hgt, { xr: T.xr, yr: T.yr });
     if (isFinite(T.R)) { ctx.fillStyle = C.fillBlue; ctx.fillRect(P.sx(-T.R), 0, P.sx(T.R) - P.sx(-T.R), hgt); }
     P.grid();
+    const bound = x => T.M(x) * Math.abs(x) ** (S.n + 1) / fact(S.n + 1);
+    if (T.M && S.band) {   // Taylor's theorem: f lies within T_n ± M|x|^(n+1)/(n+1)!
+      ctx.fillStyle = C.fillRed; ctx.beginPath();
+      const N = 240, xs = [...Array(N + 1)].map((_, i) => T.xr[0] + (T.xr[1] - T.xr[0]) * i / N);
+      const clamp = y => Math.max(T.yr[0] - 1, Math.min(T.yr[1] + 1, y));
+      xs.forEach((x, i) => { const y = P.sy(clamp(taylorAt(x, S.n) + bound(x))); i ? ctx.lineTo(P.sx(x), y) : ctx.moveTo(P.sx(x), y); });
+      [...xs].reverse().forEach(x => ctx.lineTo(P.sx(x), P.sy(clamp(taylorAt(x, S.n) - bound(x)))));
+      ctx.closePath(); ctx.fill();
+    }
     P.curve(T.f, C.ink, 2.6);
     P.curve(x => taylorAt(x, S.n), C.red, 2, [7, 4]);
     if (isFinite(T.R)) P.text("radius of convergence", T.R, T.yr[1], C.blue, { dx: 6, dy: 18, font: `italic 13px ${C.serif}` });
@@ -111,7 +122,10 @@ CM.register("series", root => {
       tex(poly, polyTex(S.n));
       const x = T.R === 1 ? 0.5 : 2;
       readout.innerHTML = `<div><span class="k">f(${x})</span> = ${fmt(T.f(x), 6)}</div><div><span class="k">T_${S.n}(${x})</span> = ${fmt(taylorAt(x, S.n), 6)}</div>` +
-        `<div><span class="k">error</span> ${fmt(Math.abs(T.f(x) - taylorAt(x, S.n)), 6)}</div>`;
+        `<div><span class="k">error</span> ${fmt(Math.abs(T.f(x) - taylorAt(x, S.n)), 6)}</div>` +
+        (T.M ? `<div><span class="k">Lagrange bound</span> M·|x|^${S.n + 1}/${S.n + 1}! = ${fmt(T.M(x) * Math.abs(x) ** (S.n + 1) / fact(S.n + 1), 6)}</div>` : "");
+      bandT.el ? (bandT.el.hidden = !T.M) : (bandT.hidden = !T.M);
+      if (T.M) tex(bandNote, `|f(x) - T_{${S.n}}(x)| \\le \\dfrac{M\\,|x|^{${S.n + 1}}}{${S.n + 1}!},\\;\\; M = ${T.Mtex}`); else bandNote.textContent = "No simple bound on all derivatives here: the error depends on the radius of convergence.";
     }
     st.redraw();
   }

@@ -136,6 +136,9 @@ def test_numbers_and_vectors():
     assert check_answer("vector", (1, -1), "[1 -1]")
     assert not check_answer("vector", (1, -1), "(1, -1, 0)")
     assert not check_answer("number", 3, "abc")
+    assert check_answer("vector", (0, 1, 1, 0, 0, 1, 1), "0110011")      # bit strings for codewords
+    assert not check_answer("vector", (0, 1, 1, 0, 0, 1, 1), "011001")
+    assert not check_answer("vector", (2, 1), "21")
 
 
 def test_headings_with_math_have_clean_ids_and_toc(library):

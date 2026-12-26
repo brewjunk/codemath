@@ -59,6 +59,35 @@ At the receiver, recheck each circle. The circles with odd parity identify the e
 
 Flip *two* bits in the interactive and watch it go wrong. The syndrome points at a third, innocent bit, so the decoder "corrects" to the wrong codeword. Hamming(7,4) has $d_{\min} = 3$: it corrects one error, and detects two errors only if it doesn't also try to correct.
 
+## Linear codes: the matrix view
+
+Work with bits as numbers mod $2$, where $1 + 1 = 0$ and addition is XOR. The words of length $n$ form a [vector space](/linear-algebra/span-independence) over this two-element field, written $\mathbb F_2^n$. A **linear code** is a subspace: the sum of two codewords is a codeword. Hamming(7,4) is one, and so is any code built from parity checks.
+
+A linear code with $k$ data bits and length $n$ is called an $[n, k]$ code. It has two matrix descriptions:
+
+- A **generator matrix** $G$ ($k \times n$), whose rows are a basis of the code. Encoding is a matrix product: $\mathbf c = \mathbf d\,G$.
+- A **parity-check matrix** $H$ ($(n - k) \times n$), whose rows are the parity checks. The codewords are exactly the solutions of $H\mathbf c^{\mathsf T} = \mathbf 0$, the null space of $H$.
+
+If $\mathbf r = \mathbf c + \mathbf e$, with an error pattern $\mathbf e$, then the **syndrome** is
+
+$$\mathbf s = H\mathbf r^{\mathsf T} = H\mathbf c^{\mathsf T} + H\mathbf e^{\mathsf T} = H\mathbf e^{\mathsf T}.$$
+
+It depends only on the error, not on what was sent. A single error in position $i$ gives column $i$ of $H$. For Hamming(7,4), column $i$ of $H$ is $i$ written in binary, which is exactly why the syndrome spells out the position. Switch the interactive to **Matrices** to see both products.
+
+$$H = \begin{pmatrix} 0&0&0&1&1&1&1 \\ 0&1&1&0&0&1&1 \\ 1&0&1&0&1&0&1 \end{pmatrix} \qquad \text{(rows: the 4s, 2s and 1s bits of the column number)}$$
+
+!!! idea "Key idea"
+    For a linear code, the minimum distance equals the smallest **weight** (number of $1$s) of a nonzero codeword, since $d(\mathbf a, \mathbf b) = \operatorname{wt}(\mathbf a + \mathbf b)$ and $\mathbf a + \mathbf b$ is a codeword. It's also the fewest columns of $H$ that add to zero. Hamming's columns are distinct and nonzero, so no one or two of them sum to $\mathbf 0$, but three can ($1 + 2 + 3$ in binary). So $d_{\min} = 3$. With $r$ check bits, using all $2^r - 1$ nonzero columns gives the Hamming $[2^r - 1,\ 2^r - 1 - r]$ code.
+
+<div class="example" markdown="1">
+#### Encode with $G$, check with $H$
+
+1. The rows of $G$ are the codewords for the data $1000$, $0100$, $0010$, $0001$:
+   $$G = \begin{pmatrix} 1&1&1&0&0&0&0 \\ 1&0&0&1&1&0&0 \\ 0&1&0&1&0&1&0 \\ 1&1&0&1&0&0&1 \end{pmatrix}.$$
+2. For $\mathbf d = 1011$, $\mathbf c = \mathbf dG$ is the XOR of rows 1, 3 and 4: $1110000 \oplus 0101010 \oplus 1101001 = 0110011$, matching the encoding above.
+3. Corrupt bit 6: $\mathbf r = 0110001$. Then $H\mathbf r^{\mathsf T}$ adds the columns at the $1$s of $\mathbf r$ (positions $2, 3, 7$): $010 \oplus 011 \oplus 111 = 110$, which is column $6$.
+</div>
+
 !!! warning "Common trap"
     The syndrome gives the error's **position**, not the corrected value. Flip that bit. And the code's *rate* is $4/7$: you pay 75% overhead for single-error correction. Longer Hamming codes such as $(15, 11)$ and $(31, 26)$ are more efficient.
 

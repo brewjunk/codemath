@@ -88,6 +88,19 @@
 | Master theorem | $T(n) = aT(n/b) + n^d$: $\;d < \log_ba \Rightarrow n^{\log_ba}$; $\;d = \log_ba \Rightarrow n^d\log n$; $\;d > \log_ba \Rightarrow n^d$ |
 | Tower of Hanoi | $T_n = 2T_{n-1} + 1 = 2^n - 1$ |
 
+## Asymptotic estimation
+
+[Lesson →](/discrete/asymptotic-estimation)
+
+| | |
+|---|---|
+| Asymptotic to | $f \sim g \iff f/g \to 1$ |
+| Sum vs integral | $f$ decreasing: $\int_1^{n+1} f \le \sum_{k=1}^n f(k) \le f(1) + \int_1^n f$ |
+| Harmonic | $H_n = \ln n + \gamma + O(1/n)$, $\gamma \approx 0.5772$ |
+| Stirling | $n! \sim \sqrt{2\pi n}\,(n/e)^n$; $\log_2 n! = n\log_2 n - n\log_2 e + O(\log n)$ |
+| Sorting lower bound | comparison sorts need $\ge \lceil\log_2 n!\rceil = \Omega(n\log n)$ comparisons |
+| Amortised | doubling array: $< 3n$ total for $n$ appends, $O(1)$ each; binary counter: $< 2n$ flips |
+
 ## Graph theory
 
 [Lesson →](/discrete/graph-theory)
@@ -126,6 +139,19 @@
 | Prim | grow one tree by the cheapest leaving edge; $O(E\log V)$ |
 | Kruskal | cheapest edges first, skipping cycles (union–find); $O(E\log E)$ |
 | Cut property | the lightest edge across any cut is in some MST |
+
+## Matchings & flows
+
+[Lesson →](/discrete/matchings-flows)
+
+| | |
+|---|---|
+| Berge | a matching is maximum iff it has no augmenting path |
+| Hall | a matching covering $X$ exists iff $\lvert N(S)\rvert \ge \lvert S\rvert$ for all $S \subseteq X$ |
+| Cut bound | $\lvert f\rvert \le c(S, T)$ for every flow and every $s$–$t$ cut |
+| Max-flow min-cut | maximum flow $=$ minimum cut capacity |
+| Edmonds–Karp | shortest augmenting paths by BFS: $O(VE^2)$ |
+| König | bipartite: maximum matching $=$ minimum vertex cover |
 
 ## Planarity & Hamilton cycles
 

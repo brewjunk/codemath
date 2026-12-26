@@ -281,6 +281,8 @@ body:not(.home) .masthead-title { font-size: clamp(1.6rem, 3.5vw, 1.9rem); paddi
 .prose tr:last-child td { border-bottom: 0; }
 .prose pre { background: var(--paper-alt); border: 1px solid var(--rule-light); padding: 1rem 1.2rem; overflow-x: auto; font-size: .86rem; }
 .prose pre code { background: none; border: 0; padding: 0; }
+pre { max-width: 100%; overflow-x: auto; }   /* code in quiz prompts too */
+.quiz pre { background: var(--paper-alt); border: 1px solid var(--rule-light); padding: .7rem .9rem; font-size: .84rem; }
 .prose hr { border: 0; border-top: 3px double var(--rule); margin: 2.5rem 0; }
 
 .math.display { display: block; overflow-x: auto; overflow-y: hidden; margin: 1.1rem 0; padding: .2rem 0; text-align: center; }
@@ -761,5 +763,6 @@ h1 .badge { font-size: .62rem; vertical-align: .55em; }
 .fb-formula { font: .9rem var(--mono); }
 @media (max-width: 640px) {
   .viz-stage.fb-stage { aspect-ratio: 4 / 5; }
+  .viz-grid > .viz-stage.bp-stage { aspect-ratio: 3 / 4; }
   .fb-bit { min-width: .95rem; font-size: .7rem; }
 }

@@ -52,4 +52,4 @@ def check(topic: str, index: int, seed: int, response: str) -> tuple[bool, Quest
 
 
 # Register generators (import for side effects).
-from . import calculus, complex_numbers, computation, discrete, foundations, linear_algebra, logic, number_theory, numerical, probability, algebra, school, statistics  # noqa: E402,F401
+from . import calculus, complex_numbers, computation, discrete, foundations, linear_algebra, logic, number_theory, numerical, probability, algebra, school, statistics, multivariable  # noqa: E402,F401

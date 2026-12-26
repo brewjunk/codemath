@@ -7,9 +7,15 @@ from fractions import Fraction as F
 
 from . import Question, quiz
 
+_APPROX = "\\approx"
+_LE = "\\le"
+
 
 def _fs(x: F) -> str:
-    return str(x.numerator) if x.denominator == 1 else f"\\tfrac{{{x.numerator}}}{{{x.denominator}}}"
+    x = F(x)
+    if x.denominator == 1:
+        return str(x.numerator)
+    return ("-" if x < 0 else "") + f"\\tfrac{{{abs(x.numerator)}}}{{{x.denominator}}}"
 
 
 def _tail(num: int, den: int) -> str:
@@ -129,7 +135,7 @@ def z_interval_endpoint(rng: random.Random) -> Question:
     return Question(
         prompt=f"A sample of ${n}$ has $\\bar x = {xbar}$, and $\\sigma = {sigma}$ is known. What is the {which} end of the ${lvl}\\%$ confidence interval for $\\mu$?",
         kind="number", answer=round(ans, 6), placeholder="a decimal",
-        solution=(f"$\\mathrm{{SE}} = {sigma}/\\sqrt{{{n}}} {'=' if (sigma * 1000) % math.isqrt(n) == 0 else '\\approx'} {se:.4g}$ and $z^* = {_Z[lvl]}$, so the margin is ${_Z[lvl]} \\times {se:.4g} \\approx {_Z[lvl] * se:.4g}$. "
+        solution=(f"$\\mathrm{{SE}} = {sigma}/\\sqrt{{{n}}} {'=' if (sigma * 1000) % math.isqrt(n) == 0 else _APPROX} {se:.4g}$ and $z^* = {_Z[lvl]}$, so the margin is ${_Z[lvl]} \\times {se:.4g} \\approx {_Z[lvl] * se:.4g}$. "
                   f"The interval is ${xbar} \\pm {_Z[lvl] * se:.4g}$, so the {which} end is ${ans:.4g}$."),
     )
 
@@ -266,7 +272,7 @@ def reject_or_not(rng: random.Random) -> Question:
     return Question(
         prompt=f"A test gives $p = {p}$. At significance level $\\alpha = {a}$, what do you conclude?",
         kind="choice", answer=0 if rej else 1, choices=["Reject $H_0$", "Don't reject $H_0$"],
-        solution=(f"Reject exactly when $p \\le \\alpha$. Here ${p} {'\\le' if rej else '>'} {a}$, so "
+        solution=(f"Reject exactly when $p \\le \\alpha$. Here ${p} {_LE if rej else '>'} {a}$, so "
                   + ("reject $H_0$." if rej else "the data aren't surprising enough to reject $H_0$. That isn't evidence that $H_0$ is true.")),
     )
 
@@ -321,4 +327,219 @@ def multiple_testing(rng: random.Random) -> Question:
         kind="number", answer=p, placeholder="a decimal",
         solution=(f"$1 - (1 - {a})^{{{m}}} = 1 - {1 - a:g}^{{{m}}} \\approx {p:.4f}$. A Bonferroni correction tests each at $\\alpha/m = {a / m:g}$ "
                   "to keep the overall false-positive rate at most $\\alpha$."),
+    )
+
+
+# ---------------------------------------------------------------- regression & classification
+
+def _xy(rng: random.Random) -> tuple[list[int], list[int]]:
+    while True:
+        n = rng.randint(4, 5)
+        xs = sorted(rng.sample(range(0, 9), n))
+        b, a = rng.choice([1, 2, -1, 3]), rng.randint(0, 5)
+        ys = [a + b * x + rng.randint(-2, 2) for x in xs]
+        sxx = sum((x - F(sum(xs), n)) ** 2 for x in xs)
+        if sxx and len(set(ys)) > 1 and sum(xs) % n == 0:
+            return xs, ys
+
+
+def _ls(xs, ys):
+    n = len(xs)
+    mx, my = F(sum(xs), n), F(sum(ys), n)
+    sxx = sum((x - mx) ** 2 for x in xs)
+    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    syy = sum((y - my) ** 2 for y in ys)
+    b = sxy / sxx
+    return mx, my, sxx, sxy, syy, b, my - b * mx
+
+
+def _pairs(xs, ys) -> str:
+    return ",\\ ".join(f"({x}, {y})" for x, y in zip(xs, ys))
+
+
+@quiz("regression")
+def ls_slope(rng: random.Random) -> Question:
+    xs, ys = _xy(rng)
+    mx, my, sxx, sxy, _syy, b, _a = _ls(xs, ys)
+    return Question(
+        prompt=f"Find the slope $b$ of the least-squares line $\\hat y = a + bx$ through the points ${_pairs(xs, ys)}$.",
+        kind="number", answer=b, placeholder="a fraction or decimal",
+        solution=(f"$\\bar x = {_fs(mx)}$ and $\\bar y = {_fs(my)}$. Then $S_{{xx}} = \\sum(x - \\bar x)^2 = {_fs(sxx)}$ and "
+                  f"$S_{{xy}} = \\sum(x - \\bar x)(y - \\bar y) = {_fs(sxy)}$, so $b = S_{{xy}}/S_{{xx}} = {_fs(b)}$."),
+    )
+
+
+@quiz("regression")
+def ls_intercept(rng: random.Random) -> Question:
+    xs, ys = _xy(rng)
+    mx, my, _sxx, _sxy, _syy, b, a = _ls(xs, ys)
+    bs = f"({_fs(b)})" if b < 0 else _fs(b)
+    return Question(
+        prompt=(f"The least-squares line through ${_pairs(xs, ys)}$ has slope $b = {_fs(b)}$. "
+                "What is its intercept $a$?"),
+        kind="number", answer=a, placeholder="a fraction or decimal",
+        solution=f"The line passes through $(\\bar x, \\bar y) = ({_fs(mx)}, {_fs(my)})$, so $a = \\bar y - b\\bar x = {_fs(my)} - {bs} \\cdot {_fs(mx)} = {_fs(a)}$.",
+    )
+
+
+@quiz("regression")
+def r_squared(rng: random.Random) -> Question:
+    xs, ys = _xy(rng)
+    _mx, _my, sxx, sxy, syy, b, a = _ls(xs, ys)
+    sse = sum((y - a - b * x) ** 2 for x, y in zip(xs, ys))
+    r2 = 1 - sse / syy
+    return Question(
+        prompt=(f"For the points ${_pairs(xs, ys)}$, the least-squares line has $\\text{{SSE}} = {_fs(sse)}$, and "
+                f"$S_{{yy}} = \\sum(y - \\bar y)^2 = {_fs(syy)}$. What is $R^2$?"),
+        kind="number", answer=r2, placeholder="3 s.f. or a fraction",
+        solution=(f"$R^2 = 1 - \\text{{SSE}}/S_{{yy}} = 1 - {_fs(sse)}/{_fs(syy)} = {_fs(r2)} {_APPROX} {float(r2):.4f}$. "
+                  f"(Check: $r^2 = S_{{xy}}^2/(S_{{xx}}S_{{yy}}) = {_fs(sxy * sxy / (sxx * syy))}$, the same.)"),
+    )
+
+
+@quiz("regression")
+def logistic_probability(rng: random.Random) -> Question:
+    w0 = rng.choice([-4, -3, -2, -1])
+    w1 = rng.choice([F(1, 2), 1, F(3, 2), 2, F(4, 5)])
+    x = rng.randint(0, 8)
+    z = w0 + w1 * x
+    p = 1 / (1 + math.exp(-float(z)))
+    return Question(
+        prompt=f"A logistic model has $P(y = 1 \\mid x) = \\sigma({w0} + {_fs(F(w1))}x)$. What is the predicted probability at $x = {x}$?",
+        kind="number", answer=p, placeholder="3 s.f., e.g. 0.731",
+        solution=(f"$z = {w0} + {_fs(F(w1))} \\cdot {x} = {_fs(F(z))}$, so $p = \\sigma(z) = \\dfrac{{1}}{{1 + e^{{-z}}}} {_APPROX} {p:.4f}$. "
+                  + (f"{'Above' if p > 0.5 else 'Below'} $\\tfrac12$, so the model predicts class ${1 if p > 0.5 else 0}$." if z != 0 else "Exactly $\\tfrac12$: the point is on the decision boundary.")),
+    )
+
+
+@quiz("regression")
+def logistic_boundary(rng: random.Random) -> Question:
+    w0 = rng.choice([-6, -5, -4, -3, -2])
+    w1 = rng.choice([F(1, 2), 1, 2, F(3, 2), 3])
+    xb = F(-w0) / F(w1)
+    return Question(
+        prompt=f"At what value of $x$ does the logistic model $P(y = 1) = \\sigma({w0} + {_fs(F(w1))}x)$ switch its prediction from class $0$ to class $1$?",
+        kind="number", answer=xb, placeholder="a number",
+        solution=f"The boundary is where $p = \\tfrac12$, i.e. where $z = 0$: ${w0} + {_fs(F(w1))}x = 0$, so $x = {_fs(xb)}$.",
+    )
+
+
+@quiz("regression")
+def odds_multiplier(rng: random.Random) -> Question:
+    w1 = rng.choice([0.3, 0.5, 0.7, 1.0, -0.4, 1.2])
+    k = rng.choice([1, 2, 3])
+    m = math.exp(w1 * k)
+    return Question(
+        prompt=(f"In a logistic model the coefficient of feature $x$ is ${w1:g}$. If $x$ increases by ${k}$ (other features fixed), "
+                "by what factor are the odds $p/(1 - p)$ multiplied?"),
+        kind="number", answer=m, placeholder="3 s.f.",
+        solution=(f"The log-odds is linear: it changes by ${w1:g} \\times {k} = {w1 * k:g}$. So the odds are multiplied by "
+                  f"$e^{{{w1 * k:g}}} {_APPROX} {m:.4f}$."),
+    )
+
+
+@quiz("regression")
+def logistic_gradient(rng: random.Random) -> Question:
+    p = rng.choice([F(1, 5), F(3, 10), F(7, 10), F(9, 10), F(1, 2), F(2, 5)])
+    y = rng.randint(0, 1)
+    x = rng.choice([1, 2, 3, -1, -2, 4])
+    g = (p - y) * x
+    return Question(
+        prompt=(f"For one training example with feature $x = {x}$ and label $y = {y}$, a logistic model currently predicts $p = {_fs(p)}$. "
+                "What is the gradient of the cross-entropy loss with respect to the weight $w$ on $x$?"),
+        kind="number", answer=g, placeholder="a number",
+        solution=(f"$\\dfrac{{\\partial L}}{{\\partial w}} = (p - y)\\,x = ({_fs(p)} - {y}) \\cdot {x} = {_fs(g)}$. "
+                  f"Gradient descent subtracts $\\eta$ times this from $w$, which moves $p$ towards the label $y = {y}$."),
+    )
+
+
+# ---------------------------------------------------------------- Bayesian inference
+
+def _beta_prior(rng: random.Random) -> tuple[int, int]:
+    return rng.choice([(1, 1), (2, 2), (3, 3), (5, 5), (2, 8), (8, 2), (10, 10), (1, 3)])
+
+
+@quiz("bayesian-inference")
+def beta_posterior_params(rng: random.Random) -> Question:
+    a, b = _beta_prior(rng)
+    n = rng.randint(5, 30)
+    h = rng.randint(0, n)
+    return Question(
+        prompt=f"A coin's bias $p$ has prior $\\text{{Beta}}({a}, {b})$. You see ${h}$ head{'' if h == 1 else 's'} in ${n}$ flips. The posterior is $\\text{{Beta}}(\\alpha, \\beta)$. Give $(\\alpha, \\beta)$.",
+        kind="vector", answer=(a + h, b + n - h), placeholder="(alpha, beta)",
+        solution=(f"The Beta prior is conjugate to the binomial likelihood: add heads to $\\alpha$ and tails to $\\beta$. "
+                  f"$\\text{{Beta}}({a} + {h},\\ {b} + {n - h}) = \\text{{Beta}}({a + h}, {b + n - h})$."),
+    )
+
+
+@quiz("bayesian-inference")
+def posterior_mean(rng: random.Random) -> Question:
+    a, b = _beta_prior(rng)
+    n = rng.randint(4, 20)
+    h = rng.randint(0, n)
+    m = F(a + h, a + b + n)
+    return Question(
+        prompt=f"Prior $\\text{{Beta}}({a}, {b})$, then ${h}$ head{'' if h == 1 else 's'} and ${n - h}$ tail{'' if n - h == 1 else 's'}. What is the posterior mean of $p$?",
+        kind="number", answer=m, placeholder="a fraction",
+        solution=(f"The posterior is $\\text{{Beta}}({a + h}, {b + n - h})$, with mean $\\dfrac{{\\alpha}}{{\\alpha + \\beta}} = \\dfrac{{{a + h}}}{{{a + b + n}}}"
+                  f"{'' if m.denominator == a + b + n else ' = ' + _fs(m)}$. It lies between the prior mean ${_fs(F(a, a + b))}$ and the data's ${_fs(F(h, n))}$."),
+    )
+
+
+@quiz("bayesian-inference")
+def map_estimate(rng: random.Random) -> Question:
+    a, b = rng.choice([(2, 2), (3, 3), (2, 5), (5, 2), (4, 4), (3, 2)])
+    n = rng.randint(4, 16)
+    h = rng.randint(0, n)
+    A, B = a + h, b + n - h
+    mode = F(A - 1, A + B - 2)
+    return Question(
+        prompt=f"With prior $\\text{{Beta}}({a}, {b})$ and data of ${h}$ head{'' if h == 1 else 's'} in ${n}$ flips, what is the MAP (posterior mode) estimate of $p$?",
+        kind="number", answer=mode, placeholder="a fraction",
+        solution=(f"Posterior $\\text{{Beta}}({A}, {B})$. Its mode is $\\dfrac{{\\alpha - 1}}{{\\alpha + \\beta - 2}} = \\dfrac{{{A - 1}}}{{{A + B - 2}}}"
+                  f"{'' if mode.denominator == A + B - 2 else ' = ' + _fs(mode)}$. (The MLE would be ${_fs(F(h, n))}$.)"),
+    )
+
+
+@quiz("bayesian-inference")
+def rule_of_succession(rng: random.Random) -> Question:
+    n = rng.randint(3, 50)
+    h = rng.choice([0, n, rng.randint(1, n - 1)])
+    pr = F(h + 1, n + 2)
+    return Question(
+        prompt=(f"An event happened ${h}$ times in ${n}$ independent trials. Starting from a uniform prior on its probability, "
+                "what is the probability it happens on the next trial?"),
+        kind="number", answer=pr, placeholder="a fraction",
+        solution=(f"Uniform prior $= \\text{{Beta}}(1, 1)$, so the posterior is $\\text{{Beta}}({h + 1}, {n - h + 1})$. The predictive probability is its mean, "
+                  f"$\\dfrac{{h + 1}}{{n + 2}} = {_fs(pr)}$ (Laplace's rule of succession)" + (", which isn't $0$ even though it has never happened." if h == 0 else ".")),
+    )
+
+
+@quiz("bayesian-inference")
+def discrete_prior_update(rng: random.Random) -> Question:
+    q = rng.choice([F(1, 2), F(1, 3), F(1, 4), F(2, 3)])        # prior that the coin is biased
+    pb = rng.choice([F(3, 4), F(2, 3), F(4, 5), F(9, 10)])      # P(heads | biased)
+    k = rng.randint(1, 4)                                          # k heads in a row
+    lb, lf = pb ** k, F(1, 2) ** k
+    post = lb * q / (lb * q + lf * (1 - q))
+    return Question(
+        prompt=(f"A coin is either fair or biased with $P(\\text{{heads}}) = {_fs(pb)}$. Your prior probability that it's biased is ${_fs(q)}$. "
+                f"It lands heads ${k}$ time{'s' if k > 1 else ''} in a row. What is the posterior probability that it's biased?"),
+        kind="number", answer=post, placeholder="a fraction or 3 s.f.",
+        solution=(f"Likelihoods: $({_fs(pb)})^{{{k}}} = {_fs(lb)}$ if biased and $(\\tfrac12)^{{{k}}} = {_fs(lf)}$ if fair. "
+                  f"Posterior $= \\dfrac{{{_fs(lb)} \\cdot {_fs(q)}}}{{{_fs(lb)} \\cdot {_fs(q)} + {_fs(lf)} \\cdot {_fs(1 - q)}}} = {_fs(post)} {_APPROX} {float(post):.4f}$."),
+    )
+
+
+@quiz("bayesian-inference")
+def prior_weight(rng: random.Random) -> Question:
+    a, b = rng.choice([(5, 5), (10, 10), (2, 6), (3, 1), (20, 20)])
+    n = rng.choice([5, 10, 20, 40, 60])
+    w = F(n, a + b + n)
+    return Question(
+        prompt=(f"With prior $\\text{{Beta}}({a}, {b})$ and ${n}$ flips, the posterior mean is a weighted average "
+                f"$(1 - w)\\cdot\\text{{prior mean}} + w\\cdot\\tfrac hn$. What is the weight $w$ on the data?"),
+        kind="number", answer=w, placeholder="a fraction",
+        solution=(f"$\\dfrac{{\\alpha + h}}{{\\alpha + \\beta + n}} = \\dfrac{{\\alpha + \\beta}}{{\\alpha + \\beta + n}}\\cdot\\dfrac{{\\alpha}}{{\\alpha + \\beta}} + "
+                  f"\\dfrac{{n}}{{\\alpha + \\beta + n}}\\cdot\\dfrac hn$, so $w = \\dfrac{{{n}}}{{{a + b} + {n}}} = {_fs(w)}$. The prior counts like ${a + b}$ extra flips."),
     )

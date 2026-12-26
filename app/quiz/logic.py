@@ -591,3 +591,114 @@ def base_case(rng: random.Random) -> Question:
                   + f" An induction proof would use base case $n_0 = {n0}$ and show that if it holds for $n$, it holds for $n + 1$. "
                   "Choosing the base case is part of the proof: the inductive step often only works for large enough $n$."),
     )
+
+
+# ---------------------------------------------------------------- structural induction & invariants
+
+@quiz("structural-induction")
+def full_tree_leaves(rng: random.Random) -> Question:
+    ask_leaves = rng.random() < 0.5
+    k = rng.randint(4, 60)
+    if ask_leaves:
+        return Question(
+            prompt=f"A full binary tree (every node has $0$ or $2$ children) has ${k}$ internal nodes. How many leaves does it have?",
+            kind="number", answer=k + 1, placeholder="a whole number",
+            solution=f"By structural induction, $L = I + 1$ for every full binary tree, so $L = {k} + 1 = {k + 1}$.",
+        )
+    return Question(
+        prompt=f"A knockout tournament has ${k}$ players (byes allowed). How many matches are played to find a winner?",
+        kind="number", answer=k - 1, placeholder="a whole number",
+        solution=(f"The bracket is a full binary tree with the ${k}$ players as leaves and one internal node per match. "
+                  f"$L = I + 1$ gives $I = {k} - 1 = {k - 1}$. (Or: each match knocks out one player, and all but one must go.)"),
+    )
+
+
+@quiz("structural-induction")
+def tree_height_bound(rng: random.Random) -> Question:
+    n = rng.choice([5, 9, 17, 33, 100, 1000, 64, 12, 3000])
+    hmin = (n - 1).bit_length()
+    return Question(
+        prompt=f"A binary tree has ${n}$ leaves. What is the smallest possible height (the number of edges on its longest root-to-leaf path)?",
+        kind="number", answer=hmin, placeholder="a whole number",
+        solution=(f"Structural induction shows a binary tree of height $h$ has at most $2^h$ leaves. So $2^h \\ge {n}$, giving "
+                  f"$h \\ge \\lceil\\log_2 {n}\\rceil = {hmin}$, and a balanced tree achieves it."),
+    )
+
+
+@quiz("structural-induction")
+def recursive_length(rng: random.Random) -> Question:
+    xs = [rng.randint(1, 9) for _ in range(rng.randint(2, 4))]
+    ys = [rng.randint(1, 9) for _ in range(rng.randint(1, 4))]
+    which = rng.choice(["sum", "len_rev"])
+    if which == "sum":
+        val = sum(xs) + sum(ys)
+        return Question(
+            prompt=(f"$\\text{{sum}}([\\,]) = 0$ and $\\text{{sum}}(x : xs) = x + \\text{{sum}}(xs)$. One proves by structural induction on $xs$ that "
+                    f"$\\text{{sum}}(xs \\mathbin{{+\\!\\!+}} ys) = \\text{{sum}}(xs) + \\text{{sum}}(ys)$. What is $\\text{{sum}}({xs} \\mathbin{{+\\!\\!+}} {ys})$?"),
+            kind="number", answer=val, placeholder="a number",
+            solution=(f"$\\text{{sum}}({xs}) = {sum(xs)}$ and $\\text{{sum}}({ys}) = {sum(ys)}$, so the total is ${val}$. "
+                      "The proof inducts on the first list: the base case is $\\text{sum}([\\,] \\mathbin{+\\!\\!+} ys) = \\text{sum}(ys) = 0 + \\text{sum}(ys)$, "
+                      "and the step uses $(x : xs) \\mathbin{+\\!\\!+} ys = x : (xs \\mathbin{+\\!\\!+} ys)$."),
+        )
+    n = len(xs) + len(ys)
+    return Question(
+        prompt=(f"With $\\text{{len}}([\\,]) = 0$ and $\\text{{len}}(x : xs) = 1 + \\text{{len}}(xs)$, how many times is the second equation used to evaluate "
+                f"$\\text{{len}}({xs + ys})$?"),
+        kind="number", answer=n, placeholder="a whole number",
+        solution=f"Once per element, each peeling one item off the front, then the base case once: ${n}$ uses, giving $\\text{{len}} = {n}$.",
+    )
+
+
+_LOOPS = [   # code, invariant, variant, wrong invariants, wrong variants
+    ("s = 0; i = 0\nwhile i < n:\n    s += a[i]; i += 1", "$s = a[0] + \\dots + a[i-1]$", "$n - i$",
+     ["$s = a[0] + \\dots + a[i]$", "$s \\le n$", "$i = n$"], ["$i$", "$n + i$", "$s$"]),
+    ("r = 1; e = n\nwhile e > 0:\n    r *= x; e -= 1", "$r = x^{n - e}$", "$e$",
+     ["$r = x^{e}$", "$r = x^{n}$", "$r = x^{n + e}$"], ["$r$", "$n - e$", "$n$"]),
+    ("m = a[0]; i = 1\nwhile i < n:\n    m = max(m, a[i]); i += 1", "$m = \\max(a[0], \\dots, a[i-1])$", "$n - i$",
+     ["$m = a[i]$", "$m = \\max(a[0], \\dots, a[n-1])$", "$m = a[0]$"], ["$i$", "$m$", "$n$"]),
+    ("q = 0; r = a     # a >= 0, b >= 1\nwhile r >= b:\n    r -= b; q += 1", "$a = qb + r$ and $r \\ge 0$", "$r$",
+     ["$r < b$", "$q = a / b$", "$r = a - b$"], ["$q$", "$b$", "$a - r$"]),
+]
+
+
+@quiz("structural-induction")
+def pick_invariant(rng: random.Random) -> Question:
+    code, inv, _var, wrong, _wv = rng.choice(_LOOPS)
+    opts = wrong + [inv]
+    rng.shuffle(opts)
+    return Question(
+        prompt=f"Which statement is a loop invariant (true before every iteration) that proves this loop correct?\n\n```python\n{code}\n```",
+        kind="choice", answer=opts.index(inv), choices=opts,
+        solution=(f"{inv} holds initially and each iteration preserves it. At exit, combined with the negated loop condition, it gives the result. "
+                  "The other options either fail at the start, fail after a step, or are true but too weak to prove anything."),
+    )
+
+
+@quiz("structural-induction")
+def pick_variant(rng: random.Random) -> Question:
+    code, _inv, var, _wrong, wv = rng.choice(_LOOPS)
+    opts = [var] + list(wv)
+    rng.shuffle(opts)
+    return Question(
+        prompt=f"Which quantity is a variant proving this loop terminates (a natural number that strictly decreases each iteration)?\n\n```python\n{code}\n```",
+        kind="choice", answer=opts.index(var), choices=opts,
+        solution=(f"{var} is never negative while the loop runs and drops by at least $1$ each iteration, so the loop can run only finitely often. "
+                  "Each of the others increases, stays the same, or isn't guaranteed to fall."),
+    )
+
+
+@quiz("structural-induction")
+def euclid_steps(rng: random.Random) -> Question:
+    a, b = rng.choice([(252, 105), (89, 55), (120, 84), (1071, 462), (100, 36), (81, 57), (144, 89), (210, 45)])
+    x, y, steps, rows = a, b, 0, []
+    while y:
+        rows.append(f"({x}, {y})")
+        x, y = y, x % y
+        steps += 1
+    rows.append(f"({x}, 0)")
+    return Question(
+        prompt=f"How many iterations does `while b != 0: a, b = b, a % b` run, starting from $a = {a}$, $b = {b}$?",
+        kind="number", answer=steps, placeholder="a whole number",
+        solution=("The pairs $(a, b)$ go " + " → ".join(rows) +
+                  f": ${steps}$ iterations. The variant $b$ strictly decreases each time, and the invariant gives $\\gcd({a}, {b}) = {x}$."),
+    )

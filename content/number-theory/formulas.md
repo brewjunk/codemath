@@ -85,3 +85,7 @@
 | Minimum distance $d_{\min}$ | detects $d_{\min} - 1$ errors; corrects $\lfloor (d_{\min}-1)/2 \rfloor$ |
 | Hamming(7,4) | 4 data bits, 3 parity bits, $d_{\min} = 3$; the syndrome gives the error position |
 | Parity bit | detects any odd number of errors |
+| Linear $[n, k]$ code | encode $\mathbf c = \mathbf dG$; codewords satisfy $H\mathbf c^{\mathsf T} = \mathbf 0$ |
+| Syndrome | $\mathbf s = H\mathbf r^{\mathsf T} = H\mathbf e^{\mathsf T}$; one error in position $i$ gives column $i$ of $H$ |
+| Linear $d_{\min}$ | smallest weight of a nonzero codeword |
+| Hamming family | $[2^r - 1,\ 2^r - 1 - r]$, $d_{\min} = 3$ |

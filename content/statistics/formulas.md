@@ -39,3 +39,26 @@
 | $\chi^2$ goodness of fit | $\sum\frac{(O - E)^2}{E}$, df $=$ categories $- 1$; $5\%$ critical: $3.84$ (1 df), $11.07$ (5 df) |
 | Multiple tests | $P(\ge 1 \text{ false positive}) = 1 - (1 - \alpha)^m$; Bonferroni $\alpha/m$ |
 | Duality | two-sided test rejects $\iff$ $(1 - \alpha)$ interval excludes $\mu_0$ |
+
+## Bayesian inference
+
+[Lesson →](/statistics/bayesian-inference)
+
+| | |
+|---|---|
+| Bayes for parameters | posterior $\propto$ likelihood $\times$ prior |
+| Beta–Binomial | $\text{Beta}(\alpha, \beta)$ prior, $h$ heads, $t$ tails $\Rightarrow \text{Beta}(\alpha + h,\ \beta + t)$ |
+| Beta summaries | mean $\frac{\alpha}{\alpha + \beta}$, mode $\frac{\alpha - 1}{\alpha + \beta - 2}$ ($\alpha, \beta > 1$) |
+| Rule of succession | uniform prior: $P(\text{next success}) = \frac{h + 1}{n + 2}$ |
+
+## Regression & classification
+
+[Lesson →](/statistics/regression)
+
+| | |
+|---|---|
+| Least-squares line | $b = S_{xy}/S_{xx},\ a = \bar y - b\bar x$ |
+| Fit | $R^2 = 1 - \text{SSE}/S_{yy}$; for a line $R^2 = r^2$ |
+| Normal equations | $X^{\mathsf T}X\boldsymbol\beta = X^{\mathsf T}\mathbf y$; ridge: $(X^{\mathsf T}X + \lambda I)\boldsymbol\beta = X^{\mathsf T}\mathbf y$ |
+| Logistic | $p = \sigma(w_0 + \mathbf w\cdot\mathbf x)$, $\sigma(z) = \frac{1}{1 + e^{-z}}$; log-odds linear |
+| Cross-entropy gradient | $\nabla L = \frac1n\sum(p_i - y_i)\mathbf x_i$ |

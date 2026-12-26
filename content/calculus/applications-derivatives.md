@@ -23,6 +23,30 @@ In *Curve sketching* mode, the amber dashed curve is $f'$. Notice it crosses zer
 !!! idea "Key idea"
     **Second-derivative test.** At a stationary point $c$: if $f''(c) > 0$ it's a local **min**; if $f''(c) < 0$ it's a local **max**; if $f''(c) = 0$ the test is inconclusive (try $x^3$ and $x^4$ at $0$), so check the sign of $f'$ on either side instead.
 
+## The mean value theorem
+
+Drive $100$ km in one hour and at some instant the speedometer read exactly $100$ km/h. That's the **mean value theorem** (MVT):
+
+If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, there is some $c$ with $a < c < b$ and
+
+$$f'(c) = \frac{f(b) - f(a)}{b - a}.$$
+
+Geometrically, somewhere the tangent is parallel to the secant joining the endpoints. The special case $f(a) = f(b)$, where the tangent is horizontal, is **Rolle's theorem**. In the [Derivatives](/calculus/derivatives) interactive, turn on *Mean value point c*: the green tangents are parallel to the blue secant. Try $|x|$ across $0$: the theorem's hypothesis fails, and so does its conclusion.
+
+The MVT is the workhorse behind facts that look obvious but need proof:
+
+- If $f' = 0$ on an interval, $f$ is constant there. (So two antiderivatives differ by a constant: the $+C$.)
+- If $f' > 0$ on an interval, $f$ is increasing there.
+- If $|f'| \le M$, then $|f(x) - f(y)| \le M|x - y|$. Errors can't grow faster than $M$ times the input change.
+
+<div class="example" markdown="1">
+#### Using the mean value theorem
+
+1. For $f(x) = x^2$ on $[1, 3]$, the secant slope: $\dfrac{f(3) - f(1)}{3 - 1} = \dfrac{9 - 1}{2} = 4$.
+2. Solve $f'(c) = 2c = 4$ to find the promised point: $c = 2$, which is in $(1, 3)$. ✓
+3. Bound: $\sin$ has $|\sin'| = |\cos| \le 1$, so $|\sin x - \sin y| \le |x - y|$ for all $x, y$. That one line comes straight from the MVT.
+</div>
+
 ## Optimisation
 
 To find the largest or smallest value of a quantity:

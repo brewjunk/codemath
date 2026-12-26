@@ -5,6 +5,9 @@ import random
 
 from . import Question, quiz
 
+_EMPTYSET = "\\emptyset"
+_TIMES = " \\times "
+
 
 def _bits(rng: random.Random, lo: int = 3, hi: int = 8) -> str:
     return "".join(rng.choice("01") for _ in range(rng.randint(lo, hi)))
@@ -77,7 +80,7 @@ def nfa_state_set(rng: random.Random) -> Question:
         prompt=("An NFA for \"contains `11`\" has states $q_0, q_1, q_2$, start $q_0$ and accepting $q_2$. Its moves: $q_0$ goes to $q_0$ on both symbols, "
                 f"and also to $q_1$ on `1`; $q_1 \\xrightarrow{{1}} q_2$; $q_2$ goes to $q_2$ on both. Which set of states is it in after reading `{w}`?"),
         kind="choice", answer=opts.index(good), choices=[f"${o}$" for o in opts],
-        solution="Track the set: $\\{q_0\\}" + "".join(f" \\xrightarrow{{{b}}} {fmt(s) if s else '\\emptyset'}" for b, s in zip(w, steps)) + "$.",
+        solution="Track the set: $\\{q_0\\}" + "".join(f" \\xrightarrow{{{b}}} {fmt(s) if s else _EMPTYSET}" for b, s in zip(w, steps)) + "$.",
     )
 
 
@@ -332,7 +335,7 @@ def precedence_value(rng: random.Random) -> Question:
                 "Evaluating that tree from the leaves up, what value do you get?"),
         kind="number", answer=val, placeholder="a whole number",
         solution=("A $*$ can only be built inside a $T$, so it sits lower in the tree than any $+$ and is evaluated first. "
-                  f"So ${expr.replace('*', ' \\times ').replace('+', ' + ')} = {val}$, the usual precedence."),
+                  f"So ${expr.replace('*', _TIMES).replace('+', ' + ')} = {val}$, the usual precedence."),
     )
 
 

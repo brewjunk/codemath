@@ -99,3 +99,16 @@
 | Coupon collector | $E = mH_m \approx m\ln m$ |
 | Randomised quicksort | $P(i, j \text{ compared}) = \frac{2}{j - i + 1}$; $E \approx 2n\ln n$ |
 | Amplification | error $\delta$ per run $\Rightarrow \delta^t$ after $t$ independent runs (one-sided) |
+
+## Entropy & information
+
+[Lesson →](/probability/entropy)
+
+| | |
+|---|---|
+| Surprisal | $I(x) = -\log_2 p(x)$ bits |
+| Entropy | $H(X) = -\sum p\log_2 p$, $\ 0 \le H \le \log_2 n$ |
+| Chain rule | $H(X, Y) = H(X) + H(Y \mid X)$; mutual information $I(X;Y) = H(Y) - H(Y\mid X)$ |
+| Kraft | prefix code with lengths $\ell_i$ exists iff $\sum 2^{-\ell_i} \le 1$ |
+| Source coding | optimal (Huffman) average length $H \le L < H + 1$ |
+| Cross-entropy, KL | $H(p, q) = -\sum p\log q,\quad D_{\mathrm{KL}}(p\Vert q) = H(p, q) - H(p) \ge 0$ |

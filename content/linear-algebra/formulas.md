@@ -44,6 +44,8 @@
 | Elementary row ops | swap rows, scale a row by $k \ne 0$, add a multiple of one row to another |
 | Solutions | none (a row $0 = c \ne 0$), one (a pivot in every column), or infinitely many (consistent, with a free variable) |
 | Cramer's rule | $x_i = \det A_i / \det A$, where $A_i$ has column $i$ replaced by $\mathbf b$ |
+| LU factorisation | $A = LU$: $L$ lower triangular with the elimination multipliers $\ell_{ij}$, $U$ the echelon form |
+| Solving with LU | $L\mathbf y = \mathbf b$ (forward), then $U\mathbf x = \mathbf y$ (back); about $\tfrac23n^3$ flops to factor, $2n^2$ per solve |
 
 ## Span, independence & basis
 
@@ -56,6 +58,17 @@
 | Basis | independent + spanning; coordinates are unique |
 | $n$ vectors in $\mathbb R^n$ | independent $\iff$ $\det \ne 0$ $\iff$ span $\mathbb R^n$ |
 | Dimension | the number of vectors in any basis |
+
+## Linear maps & change of basis
+
+[Lesson →](/linear-algebra/change-of-basis)
+
+| | |
+|---|---|
+| Linear | $T(\mathbf u + \mathbf v) = T\mathbf u + T\mathbf v,\ T(c\mathbf v) = cT\mathbf v$ |
+| Coordinates | $\mathbf v = P[\mathbf v]_{\mathcal B},\ [\mathbf v]_{\mathcal B} = P^{-1}\mathbf v$ ($P$'s columns: the basis) |
+| Matrix in a new basis | $[T]_{\mathcal B} = P^{-1}AP$ |
+| Similarity invariants | $\det$, trace, rank, characteristic polynomial, eigenvalues |
 
 ## Rank, null space & inverses
 
@@ -105,3 +118,25 @@
 | Markov step | $\mathbf x_{n+1} = \mathbf x_nT$ (rows of $T$ sum to 1) |
 | Stationary distribution | $\boldsymbol\pi T = \boldsymbol\pi$, $\sum\pi_i = 1$ (eigenvalue 1) |
 | Two-state chain | $\pi_A = \frac{q}{p+q}$ |
+
+## Symmetric & positive-definite matrices
+
+[Lesson →](/linear-algebra/symmetric-matrices)
+
+| | |
+|---|---|
+| Spectral theorem | $A = A^{\mathsf T} \Rightarrow A = Q\Lambda Q^{\mathsf T}$: real eigenvalues, orthonormal eigenvectors |
+| Quadratic form | $\mathbf x^{\mathsf T}A\mathbf x = \sum\lambda_iy_i^2$ with $\mathbf y = Q^{\mathsf T}\mathbf x$ |
+| Positive definite | $\mathbf x^{\mathsf T}A\mathbf x > 0$ for $\mathbf x \ne \mathbf 0$ $\iff$ all $\lambda_i > 0$ $\iff$ (2×2) $a > 0,\ \det A > 0$ |
+| Variance of a combination | $\operatorname{Var}(\mathbf w^{\mathsf T}X) = \mathbf w^{\mathsf T}\Sigma\mathbf w$ |
+
+## SVD & PCA
+
+[Lesson →](/linear-algebra/svd-pca)
+
+| | |
+|---|---|
+| SVD | $A = U\Sigma V^{\mathsf T}$, $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$ |
+| Singular values | $\sigma_i = \sqrt{\lambda_i(A^{\mathsf T}A)}$; rank $=$ number of nonzero $\sigma_i$ |
+| Eckart–Young | best rank-$k$ approximation keeps the top $k$ terms; Frobenius error $\sqrt{\sigma_{k+1}^2 + \dots}$ |
+| PCA | principal axes: eigenvectors of the covariance; share of variance $\lambda_i/\sum\lambda_j$ |

@@ -7,6 +7,9 @@ from fractions import Fraction as F
 
 from . import Question, quiz
 
+_SEP = ",\\ "
+_RULE_NAME = {"trapezoid": "The trapezoid rule", "Simpson": "Simpson's rule", "Monte Carlo": "A Monte Carlo estimate"}
+
 
 def _g(x) -> str:
     return f"{x:,}".replace(",", "{,}")
@@ -222,7 +225,7 @@ def convergence_order(rng: random.Random) -> Question:
            "quadratic": "The exponent doubles each step ($1, 2, 4, 8$): $|e_{n+1}| \\approx |e_n|^2$, which is quadratic.",
            "superlinear": "The exponents $1, 2, 3, 5, 8$ grow like Fibonacci numbers: each is the sum of the two before, so the ratio tends to $\\varphi \\approx 1.618$. That's the secant method's order."}[kind]
     return Question(
-        prompt=f"An iteration's errors are ${',\\ '.join(errs)}$. What is its rate of convergence?",
+        prompt=f"An iteration's errors are ${_SEP.join(errs)}$. What is its rate of convergence?",
         kind="choice", answer=ans, choices=opts, solution=why,
     )
 
@@ -298,7 +301,7 @@ def error_after_refining(rng: random.Random) -> Question:
     ans = float(E) / k ** float(p)
     pt = "1/2" if m == "Monte Carlo" else str(p)
     return Question(
-        prompt=(f"{ {'trapezoid': 'The trapezoid rule', 'Simpson': "Simpson's rule", 'Monte Carlo': 'A Monte Carlo estimate'}[m] } with $n$ {'panels' if m != 'Monte Carlo' else 'samples'} has error about ${float(E):g}$"
+        prompt=(f"{_RULE_NAME[m]} with $n$ {'panels' if m != 'Monte Carlo' else 'samples'} has error about ${float(E):g}$"
                 f"{' (standard error)' if m == 'Monte Carlo' else ''}. What error do you expect with ${k}n$ instead? (Give at least 3 significant figures.)"),
         kind="number", answer=ans, placeholder="a decimal",
         solution=(f"The error is $O(n^{{-{pt}}})$, so multiplying $n$ by ${k}$ divides it by ${k}^{{{pt}}} = {k ** float(p):g}$: "
@@ -328,7 +331,7 @@ def trapezoid_bound(rng: random.Random) -> Question:
         prompt=(f"On $[{a}, {b}]$, $|f''(x)| \\le {M}$. Using $|E| \\le \\dfrac{{(b - a)^3}}{{12n^2}}\\max|f''|$, what is the error bound for the trapezoid rule with $n = {n}$? "
                 "(Give at least 3 significant figures.)"),
         kind="number", answer=bound, placeholder="a fraction or decimal",
-        solution=(f"$\\dfrac{{(b - a)\\,h^2}}{{12}}M$ with $h = (b - a)/n$ is $\\dfrac{{{b - a}^3 \\cdot {M}}}{{12 \\cdot {n}^2}} = {_fstr(bound)} \\approx {_sci(float(bound), 4) if bound < F(1, 1000) else f"{float(bound):.4g}"}$."),
+        solution=(f"$\\dfrac{{(b - a)\\,h^2}}{{12}}M$ with $h = (b - a)/n$ is $\\dfrac{{{b - a}^3 \\cdot {M}}}{{12 \\cdot {n}^2}} = {_fstr(bound)} \\approx {_sci(float(bound), 4) if bound < F(1, 1000) else format(float(bound), '.4g')}$."),
     )
 
 
@@ -336,8 +339,9 @@ def trapezoid_bound(rng: random.Random) -> Question:
 def which_order(rng: random.Random) -> Question:
     pairs = [("the trapezoid rule", 4, 0), ("Simpson's rule", 16, 1), ("Monte Carlo", 1.41, 2)]
     name, ratio, ans = rng.choice(pairs)
+    p_tex = ["2", "4", "\\tfrac12"][ans]
     return Question(
         prompt=f"Doubling $n$ divides a quadrature method's error by about ${ratio:g}$. What is its order of convergence?",
         kind="choice", answer=ans, choices=["$O(n^{-2})$, like the trapezoid rule", "$O(n^{-4})$, like Simpson's rule", "$O(n^{-1/2})$, like Monte Carlo"],
-        solution=f"$2^p \\approx {ratio:g}$ gives $p = {['2', '4', '\\tfrac12'][ans]}$: the error behaves like that of {name}.",
+        solution=f"$2^p \\approx {ratio:g}$ gives $p = {p_tex}$: the error behaves like that of {name}.",
     )

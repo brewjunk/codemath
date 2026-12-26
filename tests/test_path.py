@@ -34,8 +34,8 @@ def test_topic_slugs_unique_and_prerequisites_resolve(library):
 
 def test_ready_prerequisites_come_earlier_in_reading_order(library):
     """A published topic shouldn't depend on a published topic that comes after it, except for known
-    forward references that later phases fix (see GAPS.md G9, G39)."""
-    known = {("partial-derivatives", "vectors")}
+    forward references that later phases fix (see GAPS.md G9)."""
+    known: set[tuple[str, str]] = set()
     pos = {t.slug: i for i, t in enumerate(library.ordered_all())}
     late = [(t.slug, n.slug) for t in library.ordered_all() if t.ready for n in t.needs
             if n.ready and pos[n.slug] > pos[t.slug] and (t.slug, n.slug) not in known]

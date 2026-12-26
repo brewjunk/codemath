@@ -70,6 +70,17 @@ Grover's algorithm only halves symmetric strength, which leaves 128 bits or more
 - **Bayesian inference and Regression** stay "coming soon": they are G39+ in the gap list, so they belong to Phase 4.
 - **vizcheck now always moves every slider** (min, max, middle) and clicks every checkbox, even on interactives with no chips. Before, sliders were only exercised inside chip loops.
 
+## Phase 4 defaults (chosen by the builder, reversible; for owner review)
+
+- **Partial derivatives moved** from Calculus to the new Multivariable section, first in its Derivatives group. The old URL `/calculus/partial-derivatives` redirects (301), and its formula block moved to the Multivariable sheet.
+- **Python 3.10+ compatibility is enforced.** Before 3.12, an f-string's `{}` can't contain a backslash or reuse the outer quote. Such pieces go in module constants or local variables, and `tests/test_py_compat.py` fails the build if one slips in.
+- **LU is a third mode of the linear-systems interactive**, not a new page. Unknown entries of L show as "?" until elimination fills them. The same change fixed a bug: the canvas was covering the tables in the table modes.
+- **SVD runs in the browser** (one-sided Jacobi on a 64×64 drawn image), so the image-compression demo needs no server or image file.
+- **Change of basis is its own page** (between Span and Rank), and Taylor's theorem, implicit and inverse differentiation, aˣ, the MVT and linear codes were added to existing pages rather than given new ones.
+- **Structural induction** uses full binary trees (click to apply the constructor) and four loops with invariants and variants (sum, Euclid, binary search, fast power).
+- **Quick checks accept bit strings** such as `0110011` for a 0/1 vector answer, as well as `(0, 1, 1, …)`.
+- **Code blocks in quiz prompts scroll** instead of widening the page on phones.
+
 ## Out of scope
 
 - Server-side anything beyond accounts and progress (decisions 10–20)
@@ -105,6 +116,6 @@ Grover's algorithm only halves symmetric strength, which leaves 128 bits or more
 | 1. Stages, path map, progress | done, approved (cb7903a) |
 | 1b. Accounts and synced progress | done, approved (36b417d) |
 | 2. GAPS Phase 1 (G1–G18) | done, approved (df10e02) |
-| 3. GAPS Phase 2 (G19–G38) | done: awaiting owner review |
-| 4. GAPS Phase 3 (G39–G56) | not started |
+| 3. GAPS Phase 2 (G19–G38) | done, approved (df677f9, 6181987) |
+| 4. GAPS Phase 3 (G39–G56) | done, awaiting owner review |
 | 5. GAPS Phase 4 (G57–G61) | not started |

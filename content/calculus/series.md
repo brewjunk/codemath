@@ -105,6 +105,41 @@ $$e^x = \sum_{n=0}^{\infty}\frac{x^n}{n!}, \qquad \sin x = \sum_{n=0}^{\infty}\f
 4. **Error bound:** the next derivative is bounded by $1$, so the Lagrange remainder gives $|\cos x - T_3(x)| \le \dfrac{|x|^4}{4!}$. At $x = 0.5$ that's $\dfrac{0.0625}{24} \approx 0.0026$, so the bound is almost exact here.
 </div>
 
+## Taylor's theorem: how big is the error?
+
+Taylor polynomials can be built around any point $a$, not just $0$:
+
+$$T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x - a)^k = f(a) + f'(a)(x - a) + \frac{f''(a)}{2!}(x - a)^2 + \dots$$
+
+The degree-$1$ case is the tangent line, the [linear approximation](/calculus/derivatives). **Taylor's theorem** says how far $T_n$ is from $f$. If $f$ has $n + 1$ continuous derivatives between $a$ and $x$, then
+
+$$f(x) = T_n(x) + R_n(x), \qquad R_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x - a)^{n+1}$$
+
+for some $\xi$ between $a$ and $x$. This is the **Lagrange form of the remainder**, and it generalises the [mean value theorem](/calculus/applications-derivatives) (the case $n = 0$). You rarely know $\xi$, but if $|f^{(n+1)}| \le M$ on that interval, then
+
+$$|f(x) - T_n(x)| \le \frac{M\,|x - a|^{n+1}}{(n+1)!}.$$
+
+!!! idea "Key idea"
+    The error shrinks like $|x - a|^{n+1}$ near $a$, which is often written $f(x) = T_n(x) + O\big((x - a)^{n+1}\big)$. Double the distance and the error grows by about $2^{n+1}$; and when one bound $M$ covers every derivative (as for $\sin$, $\cos$ and $e^x$), adding a degree gains a factor of $|x - a|/(n + 2)$. Turn on the error band in the interactive: $f$ always lies inside it, and the band shrinks fast near $0$ as $n$ rises.
+
+<div class="example" markdown="1">
+#### How many terms of $e^x$ give $e$ to 6 decimal places?
+
+1. Take $a = 0$, $x = 1$. Every derivative of $e^x$ is $e^x \le e < 3$ on $[0, 1]$, so $M = 3$.
+2. We need $\dfrac{3}{(n + 1)!} < 5 \times 10^{-7}$, that is, $(n + 1)! > 6 \times 10^6$.
+3. $9! = 362{,}880$ is too small, and $10! = 3{,}628{,}800$ still is. $11! = 39{,}916{,}800$ works, so $n + 1 = 11$ and $n = 10$.
+4. So $1 + 1 + \frac1{2!} + \dots + \frac1{10!} = 2.7182818\ldots$, which matches $e$ to $7$ decimal places, comfortably within the bound.
+</div>
+
+<div class="example" markdown="1">
+#### Estimating $\sqrt{4.1}$ about $a = 4$
+
+1. $f(x) = \sqrt x$: $f(4) = 2$, $f'(x) = \tfrac12x^{-1/2}$ so $f'(4) = \tfrac14$, and $f''(x) = -\tfrac14x^{-3/2}$ so $f''(4) = -\tfrac1{32}$.
+2. $T_2(x) = 2 + \tfrac14(x - 4) - \tfrac1{64}(x - 4)^2$, so $T_2(4.1) = 2 + 0.025 - 0.00015625 = 2.02484375$.
+3. Remainder: $f'''(x) = \tfrac38x^{-5/2} \le \tfrac38 \cdot 4^{-5/2} = \tfrac{3}{256}$ on $[4, 4.1]$, so the error is at most $\dfrac{3/256}{3!}(0.1)^3 \approx 1.95 \times 10^{-6}$.
+4. Indeed $\sqrt{4.1} = 2.024845673\ldots$, which is $1.9 \times 10^{-6}$ away.
+</div>
+
 <div class="example" markdown="1">
 #### Radius of convergence of $\ln(1+x)$
 
@@ -115,4 +150,4 @@ $$e^x = \sum_{n=0}^{\infty}\frac{x^n}{n!}, \qquad \sin x = \sum_{n=0}^{\infty}\f
 </div>
 
 !!! cs "Why CS cares"
-    Your computer evaluates $\sin$, $\exp$ and $\log$ with polynomial approximations derived from these ideas, combined with range reduction to keep $x$ small. Convergence rates decide how many terms an algorithm needs. Generating functions, power series whose coefficients count things, are a standard tool for solving recurrences and analysing algorithms.
+    Your computer evaluates $\sin$, $\exp$ and $\log$ with polynomial approximations derived from these ideas, combined with range reduction to keep $x$ small, and the remainder bound is exactly how a library proves its error is below one unit in the last place. The same $O(h^{n+1})$ error terms decide the accuracy of [numerical methods](/numerical/numerical-integration) such as finite differences and Simpson's rule. Convergence rates decide how many terms an algorithm needs. Generating functions, power series whose coefficients count things, are a standard tool for solving recurrences and analysing algorithms.

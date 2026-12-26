@@ -141,6 +141,9 @@ def check_answer(kind: str, answer, response: str) -> bool:
         n = parse_number(response)
         return n is not None and (_close(n, float(answer)) or _rounded_ok(response, float(answer)))
     if kind == "vector":
+        bits = response.strip()
+        if len(answer) > 1 and set(bits) <= {"0", "1"} and len(bits) == len(answer) and all(a in (0, 1) for a in answer):
+            return [int(b) for b in bits] == list(answer)   # a bit string such as 0110011
         v = parse_vector(response)
         return v is not None and len(v) == len(answer) and all(
             _close(x, a) or _rounded_ok(str(t), a) for x, a, t in zip(v, answer, _vector_parts(response)))

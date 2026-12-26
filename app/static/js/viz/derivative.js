@@ -10,7 +10,7 @@ CM.register("derivative", root => {
     { key: "ln", tex: "\\ln x", dtex: "1/x", f: Math.log, df: x => 1 / x, xr: [-0.5, 6], yr: [-3, 2.5], dom: x => x > 0 },
     { key: "abs", tex: "|x|", dtex: "\\operatorname{sgn} x", f: Math.abs, df: x => x === 0 ? NaN : Math.sign(x), xr: [-3, 3], yr: [-1, 3.5], kink: 0 },
   ];
-  const S = { fn: FNS[1], x0: 1.6, h: 1, showSec: true, showTan: true, showD: false };
+  const S = { fn: FNS[1], x0: 1.6, h: 1, showSec: true, showTan: true, showD: false, showMVT: false };
   let stopAnim = null;
 
   // ---------- Layout ----------
@@ -26,9 +26,19 @@ CM.register("derivative", root => {
   const hOut = h("output");
   const toggle = (labelText, key) => {
     const input = h("input", { type: "checkbox" }); input.checked = S[key];
-    input.addEventListener("change", () => { S[key] = input.checked; sync(); });
+    input.addEventListener("change", () => {
+      S[key] = input.checked;
+      if (key === "showMVT" && input.checked) {   // a wide interval shows the theorem best
+        stopAnim?.();
+        const [lo, hi] = S.fn.key === "ln" ? [0.5, 4] : S.fn.key === "abs" ? [-1.5, 2] : S.fn.key === "exp" ? [-2, 1.8] : [S.fn.xr[0] * 0.55, S.fn.xr[1] * 0.55];
+        S.x0 = Math.round(lo * 100) / 100; S.h = Math.round((hi - lo) * 100) / 100; S.showSec = true; secBox.checked = true;
+      }
+      sync();
+    });
+    if (key === "showSec") secBox = input;
     return h("label", { class: "toggle" }, input, labelText);
   };
+  let secBox = null;
   const readout = h("div", { class: "viz-readout" });
   const limitBtn = h("button", { class: "btn small", type: "button", onclick: () => {
     stopAnim?.();
@@ -42,7 +52,7 @@ CM.register("derivative", root => {
     h("div", { class: "slider" }, h("label", {}, "h"), hSlider, hOut),
     limitBtn,
     h("h3", {}, "Show"),
-    h("div", { style: "display:grid;gap:.4rem" }, toggle("Secant line", "showSec"), toggle("Tangent line", "showTan"), toggle("Graph of f′(x)", "showD")),
+    h("div", { style: "display:grid;gap:.4rem" }, toggle("Secant line", "showSec"), toggle("Tangent line", "showTan"), toggle("Graph of f′(x)", "showD"), toggle("Mean value point c", "showMVT")),
     readout);
   root.append(h("div", { class: "viz-grid" }, stageEl, panel));
 
@@ -82,6 +92,22 @@ CM.register("derivative", root => {
     ctx.lineWidth = 2.5; ctx.strokeStyle = color; ctx.stroke();
   }
 
+  /** Points c strictly between x0 and x0 + h where f'(c) equals the secant slope (the mean value theorem). */
+  function mvtPoints() {
+    const { f, df } = S.fn, a = Math.min(S.x0, S.x0 + S.h), b = Math.max(S.x0, S.x0 + S.h);
+    if (!ok(a) || !ok(b) || (S.fn.kink !== undefined && a < S.fn.kink && S.fn.kink < b)) return null;
+    const m = (f(b) - f(a)) / (b - a), g = x => df(x) - m, N = 400, out = [];
+    let x1 = a + (b - a) / N, g1 = g(x1);
+    for (let i = 2; i < N; i++) {
+      const x2 = a + (b - a) * i / N, g2 = g(x2);
+      if (Math.abs(g1) < 1e-12) out.push(x1);
+      else if (g1 * g2 < 0) { let lo = x1, hi = x2; for (let k = 0; k < 50; k++) { const md = (lo + hi) / 2; (g(lo) * g(md) <= 0) ? hi = md : lo = md; } out.push((lo + hi) / 2); }
+      x1 = x2; g1 = g2;
+    }
+    if (!out.length && Math.abs(g((a + b) / 2)) < 1e-9) out.push((a + b) / 2);   // f linear on the interval: every c works
+    return { m, cs: out.filter((c, i) => i === 0 || Math.abs(c - out[i - 1]) > (b - a) / 100).slice(0, 4) };
+  }
+
   function grid(ctx) {
     const [x1, x2] = S.fn.xr, [y1, y2] = S.fn.yr;
     ctx.lineWidth = 1; ctx.strokeStyle = C.grid; ctx.beginPath();
@@ -115,6 +141,14 @@ CM.register("derivative", root => {
       ctx.fillText("h", (sx(x0) + sx(x1)) / 2 - 3, sy(y0) + (y1 > y0 ? 16 : -8));
     }
     if (S.showTan) lineThrough(ctx, x0, y0, df(x0), C.red, 2, [7, 5]);
+    if (S.showMVT && S.showSec && Math.abs(S.h) > 0.02) {
+      const r = mvtPoints();
+      if (r) r.cs.forEach(c => {
+        lineThrough(ctx, c, f(c), r.m, C.green, 1.8, [3, 4]);
+        dot(ctx, c, f(c), C.green, 5);
+        ctx.fillStyle = C.green; ctx.font = `italic 14px ${C.serif}`; ctx.fillText("c", sx(c) - 4, sy(f(c)) - 12);
+      });
+    }
     if (S.showD && isFinite(df(x0))) dot(ctx, x0, df(x0), C.amber, 4.5);
     if (S.showSec && isFinite(y1)) dot(ctx, x1, y1, C.blue, 5.5);
     dot(ctx, x0, y0, C.red, 7);
@@ -151,7 +185,11 @@ CM.register("derivative", root => {
       `<div><span class="k">x₀</span> = ${fmt(S.x0)}  <span class="k">f(x₀)</span> = ${fmt(y0, 3)}</div>` +
       `<div style="color:var(--v-blue)"><span class="k">secant</span> ${isFinite(sec) ? fmt(sec, 4) : "—"}</div>` +
       `<div style="color:var(--v-red)"><span class="k">f′(x₀)</span> ${isFinite(d) ? fmt(d, 4) : "undefined (corner!)"}</div>` +
-      (isFinite(sec) && isFinite(d) ? `<div><span class="k">gap</span> ${fmt(Math.abs(sec - d), 4)}</div>` : "");
+      (isFinite(sec) && isFinite(d) ? `<div><span class="k">gap</span> ${fmt(Math.abs(sec - d), 4)}</div>` : "") +
+      (S.showMVT ? (() => { const r = Math.abs(S.h) > 0.02 ? mvtPoints() : null;
+        if (Math.abs(S.h) <= 0.02) return `<div class="k">Widen h to see the mean value theorem.</div>`;
+        if (!r) return `<div style="color:var(--v-green)"><span class="k">MVT</span> fails: f isn't differentiable on the whole interval, and no tangent is parallel to the secant.</div>`;
+        return `<div style="color:var(--v-green)"><span class="k">MVT</span> f′(c) = ${fmt(r.m, 4)} at c = ${r.cs.map(c => fmt(c, 3)).join(", ")}</div>`; })() : "");
     st.redraw();
   }
   sync();

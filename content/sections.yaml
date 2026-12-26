@@ -47,6 +47,7 @@ sections:
       - {slug: sets, group: Sets, title: Sets, needs: [propositional-logic], summary: 'Set operations, Venn diagrams, power sets and Cartesian products.'}
       - {slug: proof-techniques, group: Proof, title: Proof techniques, needs: [predicate-logic], summary: 'Direct proof, contrapositive, contradiction and counterexample.'}
       - {slug: induction, group: Proof, title: Induction, needs: [proof-techniques, sequences-sums], summary: Proving infinitely many statements with one domino argument.}
+      - {slug: structural-induction, group: Proof, title: Structural induction & invariants, needs: [induction], summary: 'Proofs over lists and trees, loop invariants, and why loops terminate.'}
 
   - slug: complex-numbers
     stage: 2
@@ -75,7 +76,6 @@ sections:
       - {slug: series, group: Series, title: Sequences & series, needs: [sequences-sums, derivatives], summary: 'Convergence tests, power series and Taylor polynomials.'}
       - {slug: differential-equations, group: Differential equations, title: First-order ODEs, needs: [integration-techniques, exponentials-logs], summary: 'Separable and linear first-order equations, and slope fields.'}
       - {slug: second-order-odes, group: Differential equations, title: Second-order ODEs, needs: [differential-equations, polar-form], summary: 'Constant-coefficient equations, the characteristic equation and oscillation.'}
-      - {slug: partial-derivatives, group: Several variables, title: Partial derivatives & gradients, needs: [derivatives, vectors], summary: 'Functions of two variables, the gradient, and gradient descent.'}
 
   - slug: linear-algebra
     stage: 2
@@ -90,10 +90,13 @@ sections:
       - {slug: determinants, group: Vectors & matrices, title: Determinants, needs: [matrix-algebra], summary: 'The factor by which a matrix scales area, and what zero means.'}
       - {slug: linear-systems, group: Systems & spaces, title: Systems of equations, needs: [matrix-transformations], summary: 'Gaussian elimination, row-echelon form and what the solutions look like.'}
       - {slug: span-independence, group: Systems & spaces, title: 'Span, independence & basis', needs: [vectors, linear-systems], summary: 'Which vectors you can reach, when vectors are redundant, and dimension.'}
+      - {slug: change-of-basis, group: Systems & spaces, title: Linear maps & change of basis, needs: [span-independence, matrix-algebra], summary: 'The matrix of a map in another basis, and similar matrices.'}
       - {slug: rank-inverses, group: Systems & spaces, title: 'Rank, null space & inverses', needs: [linear-systems, determinants], summary: 'Column space, null space, the rank–nullity theorem and inverting a matrix.'}
       - {slug: orthogonality, group: Systems & spaces, title: Orthogonality & least squares, needs: [span-independence], summary: 'Projections, Gram–Schmidt and fitting the best line to data.'}
       - {slug: eigenvalues, group: Eigenvalues, title: Eigenvalues & eigenvectors, needs: [determinants, polynomials], summary: The directions a matrix only stretches.}
       - {slug: diagonalisation, group: Eigenvalues, title: Diagonalisation & Markov chains, needs: [eigenvalues, rank-inverses], summary: 'Changing to the eigenbasis, matrix powers and long-run behaviour.'}
+      - {slug: symmetric-matrices, group: Decompositions, title: Symmetric & positive-definite matrices, needs: [diagonalisation, orthogonality], summary: 'The spectral theorem, quadratic forms and positive definiteness.'}
+      - {slug: svd-pca, group: Decompositions, title: SVD & PCA, needs: [symmetric-matrices], summary: 'The singular value decomposition, low-rank approximation and principal components.'}
 
   - slug: discrete
     stage: 2
@@ -109,9 +112,11 @@ sections:
       - {slug: generating-functions, group: Counting, title: Generating functions, needs: [counting, series], summary: Encoding a sequence as a power series to count and solve.}
       - {slug: asymptotics, group: Analysis of algorithms, title: Asymptotic notation, needs: [limits, exponentials-logs], summary: 'Big-O, Θ and Ω, and how running times compare.'}
       - {slug: recurrences, group: Analysis of algorithms, title: Recurrence relations, needs: [asymptotics, induction], summary: 'Linear recurrences, recursion trees and the master theorem.'}
+      - {slug: asymptotic-estimation, group: Analysis of algorithms, title: Asymptotic estimation, needs: [asymptotics, integrals], summary: 'Stirling''s formula, sums against integrals, the sorting lower bound and amortised cost.'}
       - {slug: graph-theory, group: Graphs, title: Graph theory, needs: [relations-functions], summary: 'Paths, trees, connectivity, BFS/DFS, colouring and Euler tours.'}
       - {slug: directed-graphs, group: Graphs, title: Directed graphs & representations, needs: [graph-theory, matrix-algebra], summary: 'Digraphs, adjacency matrices and lists, DAGs and strongly connected components.'}
       - {slug: graph-algorithms, group: Graphs, title: Shortest paths & spanning trees, needs: [graph-theory, asymptotics], summary: 'Dijkstra''s algorithm, Prim''s and Kruskal''s algorithms.'}
+      - {slug: matchings-flows, group: Graphs, title: Matchings & flows, needs: [graph-algorithms, directed-graphs], summary: 'Bipartite matching, Hall''s theorem, stable marriage and max-flow min-cut.'}
       - {slug: planar-graphs, group: Graphs, title: Planarity & Hamilton cycles, needs: [graph-theory], summary: 'Euler''s formula V − E + F = 2, Kuratowski, and Hamilton cycles.'}
 
   # Stage 3: Applied
@@ -130,6 +135,7 @@ sections:
       - {slug: joint-distributions, group: Random variables, title: Joint distributions & covariance, needs: [random-variables], summary: 'Two random variables at once: marginals, independence, covariance and correlation.'}
       - {slug: limit-theorems, group: Limit theorems, title: Inequalities & the law of large numbers, needs: [continuous-random-variables, joint-distributions], summary: 'Markov, Chebyshev and Chernoff bounds, and why averages settle down.'}
       - {slug: randomised-algorithms, group: Probability in computing, title: Probability in algorithms, needs: [limit-theorems, counting], summary: 'Hashing, the birthday bound, coupon collecting and randomised quicksort.'}
+      - {slug: entropy, group: Information, title: Entropy & information, needs: [random-variables, exponentials-logs], summary: 'Entropy, cross-entropy, KL divergence and Huffman coding.'}
 
   - slug: statistics
     stage: 3
@@ -178,8 +184,9 @@ sections:
     icon: "∇"
     blurb: "Calculus in many dimensions, and the optimisation behind machine learning."
     topics:
+      - {slug: partial-derivatives, group: Derivatives, title: Partial derivatives & gradients, needs: [derivatives, vectors], summary: 'Functions of two variables, the gradient, and gradient descent.'}
       - {slug: matrix-calculus, group: Derivatives, title: Matrix calculus, needs: [partial-derivatives, matrix-transformations], summary: 'Jacobians, Hessians and gradients of vector expressions, up to backprop.'}
-      - {slug: taylor-convexity, group: Optimisation, title: Taylor in n dimensions & convexity, needs: [matrix-calculus, eigenvalues], summary: 'Quadratic approximation, classifying stationary points, and convex functions.'}
+      - {slug: taylor-convexity, group: Optimisation, title: Taylor in n dimensions & convexity, needs: [matrix-calculus, symmetric-matrices], summary: 'Quadratic approximation, classifying stationary points, and convex functions.'}
       - {slug: lagrange-multipliers, group: Optimisation, title: Lagrange multipliers, needs: [partial-derivatives], summary: Optimising subject to a constraint.}
       - {slug: multiple-integrals, group: Integration, title: Multiple integrals, needs: [partial-derivatives, integration-techniques], summary: 'Double integrals, changing variables, and joint densities.'}
 

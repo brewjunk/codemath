@@ -83,4 +83,4 @@ $$S_n = a\,\frac{1 - r^n}{1 - r} \quad (r \ne 1), \qquad S_\infty = \frac{a}{1 -
     Check where the index starts. $\sum_{k=0}^{n} 2^k = 2^{n+1} - 1$, but $\sum_{k=1}^{n} 2^k = 2^{n+1} - 2$. And the harmonic series $\sum \frac1k$ **diverges**, even though its terms go to $0$.
 
 !!! cs "Why CS cares"
-    Analysing loops means evaluating sums: nested loops give $\sum i \sim n^2/2$, and halving loops give geometric sums. A dynamic array that doubles when full costs $1 + 2 + 4 + \cdots \le 2n$ copies in total, which is why appends are $O(1)$ on average. Harmonic sums appear in quicksort's average case and the coupon-collector problem.
+    Analysing loops means evaluating sums: nested loops give $\sum i \sim n^2/2$, and halving loops give geometric sums. A dynamic array that doubles when full costs $1 + 2 + 4 + \cdots \le 2n$ copies in total, which is why appends are $O(1)$ on average (see [amortised analysis](/discrete/asymptotic-estimation)). Harmonic sums appear in quicksort's average case and the coupon-collector problem.

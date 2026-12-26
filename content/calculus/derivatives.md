@@ -64,6 +64,39 @@ $$\frac{d}{dx}\sin x = \cos x,\qquad \frac{d}{dx}\cos x = -\sin x,\qquad \frac{d
 3. Simplify the top: $\dfrac{1 - x^2}{(x^2 + 1)^2}$. It's zero at $x = \pm1$, where the curve turns.
 </div>
 
+## Implicit differentiation
+
+Some curves aren't of the form $y = f(x)$. The circle $x^2 + y^2 = 25$ is one. You can still find slopes: differentiate both sides with respect to $x$, treating $y$ as a function of $x$, so the chain rule turns $y^2$ into $2y\,\dfrac{dy}{dx}$. Then solve for $\dfrac{dy}{dx}$.
+
+<div class="example" markdown="1">
+#### The tangent to $x^2 + y^2 = 25$ at $(3, 4)$
+
+1. Differentiate: $2x + 2y\,\dfrac{dy}{dx} = 0$.
+2. Solve: $\dfrac{dy}{dx} = -\dfrac{x}{y}$. At $(3, 4)$ the slope is $-\tfrac34$.
+3. Tangent: $y = 4 - \tfrac34(x - 3)$. It's perpendicular to the radius, whose slope is $\tfrac43$, as geometry says it should be.
+4. The answer is in terms of both $x$ and $y$. That's normal: there are two points with $x = 3$, namely $(3, 4)$ and $(3, -4)$, with opposite slopes.
+</div>
+
+## Inverse functions, $a^x$ and logarithms
+
+If $f$ and $g$ are [inverse functions](/foundations/functions), then $f(g(x)) = x$. Differentiating with the chain rule gives $f'(g(x))\,g'(x) = 1$, so, wherever $f'(g(x)) \ne 0$,
+
+$$g'(x) = \frac{1}{f'(g(x))}.$$
+
+The slope of an inverse is the reciprocal of the original slope at the matching point, which makes sense: reflecting a graph in $y = x$ swaps rise and run. This is where the standard derivatives of inverse functions come from:
+
+- $\ln$ is the inverse of $e^x$, so $\dfrac{d}{dx}\ln x = \dfrac{1}{e^{\ln x}} = \dfrac1x$.
+- $\arcsin$ is the inverse of $\sin$, so $\dfrac{d}{dx}\arcsin x = \dfrac{1}{\cos(\arcsin x)} = \dfrac{1}{\sqrt{1 - x^2}}$. Similarly $\dfrac{d}{dx}\arctan x = \dfrac{1}{1 + x^2}$.
+
+For other bases, write $a^x = e^{x\ln a}$ and use the chain rule:
+
+$$\frac{d}{dx}a^x = a^x\ln a, \qquad \frac{d}{dx}\log_a x = \frac{1}{x\ln a}.$$
+
+So $\dfrac{d}{dx}2^x = 2^x\ln 2 \approx 0.693 \cdot 2^x$. Only base $e$ has no extra constant, which is why it's the natural base.
+
+!!! warning "Common trap"
+    The power rule is for $x^n$ (variable base, fixed power). For $a^x$ (fixed base, variable power) you need $a^x\ln a$. Writing $\dfrac{d}{dx}2^x = x\,2^{x-1}$ is wrong. When both the base and the power vary, as in $x^x$, take logs first: $\ln y = x\ln x$, so $\dfrac{y'}{y} = \ln x + 1$ and $\dfrac{d}{dx}x^x = x^x(\ln x + 1)$.
+
 ## Tangent lines and linear approximation
 
 The tangent line at $x = a$ passes through $(a, f(a))$ with slope $f'(a)$. Point–slope form (from Coordinates & straight lines) gives its equation:
@@ -74,7 +107,7 @@ Close to $a$, the curve and its tangent are almost the same. So the tangent give
 
 $$f(x) \approx f(a) + f'(a)(x - a) \qquad \text{for } x \text{ near } a.$$
 
-For example, $\sqrt{x}$ has derivative $\frac{1}{2\sqrt x}$, which is $\frac14$ at $a = 4$. So $\sqrt{4.1} \approx 2 + \frac14(0.1) = 2.025$, and the true value is $2.0248\ldots$. Newton's method (in Applications of derivatives) is this idea used over and over.
+For example, $\sqrt{x}$ has derivative $\frac{1}{2\sqrt x}$, which is $\frac14$ at $a = 4$. So $\sqrt{4.1} \approx 2 + \frac14(0.1) = 2.025$, and the true value is $2.0248\ldots$. Newton's method (in [Applications of derivatives](/calculus/applications-derivatives)) is this idea used over and over. How big the error is depends on how fast the slope changes: [Taylor's theorem](/calculus/series) bounds it by $\tfrac12\max|f''|\,(x - a)^2$, and adding a quadratic term gives a better estimate still.
 
 ## Higher derivatives
 

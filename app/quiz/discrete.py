@@ -1,10 +1,22 @@
 from __future__ import annotations
 
+import math
 import random
 from collections import Counter
+from fractions import Fraction as F
 from math import comb, factorial, perm
 
 from . import Question, quiz
+
+_SEP = ",\\ "
+
+
+def _ftex(x: F) -> str:
+    x = F(x)
+    if x.denominator == 1:
+        return str(x.numerator)
+    sign = "-" if x < 0 else ""
+    return f"{sign}\\tfrac{{{abs(x.numerator)}}}{{{x.denominator}}}"
 
 
 # ---------------------------------------------------------------------------
@@ -694,7 +706,7 @@ def digraph_in_degree(rng: random.Random) -> Question:
         prompt=f"{_ON.capitalize()} has edges ${_edges_tex(E)}$. What is the {which}-degree of vertex ${_DG[v]}$?",
         kind="number", answer=len(hits), placeholder="a whole number",
         solution=(f"Count the edges {'arriving at' if which == 'in' else 'leaving'} ${_DG[v]}$: "
-                  + (f"${',\\ '.join(hits)}$, so it's ${len(hits)}$." if hits else "there are none, so it's $0$.")),
+                  + (f"${_SEP.join(hits)}$, so it's ${len(hits)}$." if hits else "there are none, so it's $0$.")),
     )
 
 
@@ -767,4 +779,281 @@ def matrix_memory(rng: random.Random) -> Question:
         kind="number", answer=ratio, placeholder="a whole number",
         solution=(f"The matrix has $V^2 = 10^{{{2 * e}}}$ entries. The list has $E \\approx {deg}V = {deg} \\times 10^{{{e}}}$ entries. "
                   f"The ratio is $\\frac{{V}}{{{deg}}} = \\frac{{10^{{{e}}}}}{{{deg}}} = {ratio}$."),
+    )
+
+
+# ---------------------------------------------------------------- asymptotic estimation
+
+@quiz("asymptotic-estimation")
+def harmonic_estimate(rng: random.Random) -> Question:
+    n = rng.choice([100, 1000, 10_000, 10 ** 6])
+    est = math.log(n) + 0.5772156649
+    return Question(
+        prompt=f"Estimate $H_{{{n}}} = \\sum_{{k=1}}^{{{n}}} \\tfrac1k$ using $H_n \\approx \\ln n + \\gamma$ with $\\gamma \\approx 0.5772$.",
+        kind="number", answer=est, placeholder="3 s.f. or better",
+        solution=(f"$\\ln {n} \\approx {math.log(n):.4f}$, so $H_{{{n}}} \\approx {est:.4f}$. "
+                  f"(The bounds $\\ln({n} + 1) \\le H_n \\le 1 + \\ln {n}$ trap it within $1$; the error in $\\ln n + \\gamma$ is about $\\tfrac{{1}}{{2n}}$.)"),
+    )
+
+
+@quiz("asymptotic-estimation")
+def sorting_lower_bound(rng: random.Random) -> Question:
+    n = rng.randint(4, 13)
+    lb = math.ceil(math.log2(math.factorial(n)))
+    fact = f"{math.factorial(n):,}".replace(",", "{,}")
+    return Question(
+        prompt=f"What is the smallest number of comparisons that any comparison sort must make, in the worst case, to sort ${n}$ distinct items? (Use the decision-tree bound.)",
+        kind="number", answer=lb, placeholder="a whole number",
+        solution=(f"There are ${n}! = {fact}$ orders, so the decision tree needs at least that many leaves, and height "
+                  f"$h \\ge \\log_2 {n}! \\approx {math.log2(math.factorial(n)):.3f}$. Since $h$ is a whole number, $h \\ge {lb}$."),
+    )
+
+
+@quiz("asymptotic-estimation")
+def power_sum_constant(rng: random.Random) -> Question:
+    p = rng.choice([1, 2, 3, 4, 5, F(1, 2), F(3, 2)])
+    c = 1 / (F(p) + 1)
+    ptex = _ftex(F(p)) if isinstance(p, F) else str(p)
+    return Question(
+        prompt=f"$\\sum_{{k=1}}^{{n}} k^{{{ptex}}} \\sim c\\,n^{{{_ftex(F(p) + 1)}}}$. What is $c$?",
+        kind="number", answer=c, placeholder="a fraction",
+        solution=(f"Compare with the integral: $\\int_0^n x^{{{ptex}}}\\,dx = \\frac{{n^{{{_ftex(F(p) + 1)}}}}}{{{_ftex(F(p) + 1)}}}$, and the bars differ from the area "
+                  f"by at most the last term, which is of lower order. So $c = {_ftex(c)}$."),
+    )
+
+
+@quiz("asymptotic-estimation")
+def dynamic_array_cost(rng: random.Random) -> Question:
+    n = rng.randint(5, 40)
+    copies, c = 0, 1
+    while c <= n - 1:
+        copies += c; c *= 2
+    total = n + copies
+    sizes = []
+    c = 1
+    while c <= n - 1:
+        sizes.append(c); c *= 2
+    return Question(
+        prompt=(f"A dynamic array starts with capacity $1$ and doubles when full, copying every element. Counting one unit per element written or copied, "
+                f"what is the total cost of ${n}$ appends?"),
+        kind="number", answer=total, placeholder="a whole number",
+        solution=(f"Resizes happen when the array holds ${', '.join(map(str, sizes))}$ elements, copying ${' + '.join(map(str, sizes))} = {copies}$ in total. "
+                  f"Add the ${n}$ writes: ${total}$, under the $3n = {3 * n}$ bound."),
+    )
+
+
+@quiz("asymptotic-estimation")
+def tilde_choice(rng: random.Random) -> Question:
+    pool_yes = ["$n^2 + 100n$", "$(n + 1)^2$", "$\\binom{n}{2} \\cdot 2$", "$n^2 - \\sqrt n$", "$\\frac{n^3}{n - 1}$"]
+    pool_no = ["$2n^2$", "$n^2\\log n$", "$\\frac{n^2}{2}$", "$n^{2.01}$", "$(2n)^2$"]
+    pick = rng.choice(pool_yes)
+    opts = rng.sample(pool_no, 3) + [pick]
+    rng.shuffle(opts)
+    return Question(
+        prompt="Which of these is asymptotic to $n^2$ (written $\\sim n^2$)?",
+        kind="choice", answer=opts.index(pick), choices=opts,
+        solution=(f"$f \\sim n^2$ means $f(n)/n^2 \\to 1$. For {pick} the ratio tends to $1$. The others are off by a constant factor "
+                  "(like $2n^2$ or $n^2/2$, which are still $\\Theta(n^2)$) or grow at a different rate."),
+    )
+
+
+@quiz("asymptotic-estimation")
+def binary_counter_flips(rng: random.Random) -> Question:
+    n = rng.randint(5, 64)
+    flips = 2 * n - bin(n).count("1")
+    return Question(
+        prompt=f"A binary counter starts at $0$ and is incremented ${n}$ times. Each increment flips the trailing $1$s to $0$ and one $0$ to $1$. How many bit flips happen in total?",
+        kind="number", answer=flips, placeholder="a whole number",
+        solution=(f"Bit $i$ flips once every $2^i$ increments, so the total is $\\sum_i \\lfloor {n}/2^i \\rfloor = {' + '.join(str(n >> i) for i in range(n.bit_length()))} = {flips}$, "
+                  f"which is $2n - (\\text{{number of 1s in }} {n}) = {flips} < 2n$: $O(1)$ amortised per increment."),
+    )
+
+
+# ---------------------------------------------------------------- matchings & flows
+
+def _maxflow(edges: list[tuple[str, str, int]]) -> tuple[int, set[str]]:
+    cap: dict[tuple[str, str], int] = {}
+    for u, v, c in edges:
+        cap[(u, v)] = cap.get((u, v), 0) + c
+        cap.setdefault((v, u), 0)
+    total = 0
+    while True:
+        prev: dict[str, str | None] = {"s": None}
+        q = ["s"]
+        while q:
+            x = q.pop(0)
+            for (a, b), c in cap.items():
+                if a == x and c > 0 and b not in prev:
+                    prev[b] = a
+                    q.append(b)
+        if "t" not in prev:
+            return total, set(prev)
+        path, x = [], "t"
+        while prev[x] is not None:
+            path.append((prev[x], x))
+            x = prev[x]
+        bn = min(cap[e] for e in path)
+        for a, b in path:
+            cap[(a, b)] -= bn
+            cap[(b, a)] += bn
+        total += bn
+
+
+def _rand_net(rng: random.Random) -> list[tuple[str, str, int]]:
+    shape = rng.choice([
+        [("s", "a"), ("s", "b"), ("a", "b"), ("a", "t"), ("b", "t")],
+        [("s", "a"), ("s", "b"), ("a", "c"), ("b", "c"), ("a", "t"), ("c", "t")],
+        [("s", "a"), ("s", "b"), ("a", "c"), ("b", "c"), ("b", "d"), ("c", "t"), ("d", "t")],
+        [("s", "a"), ("s", "b"), ("b", "a"), ("a", "c"), ("b", "c"), ("c", "t"), ("a", "t")],
+    ])
+    return [(u, v, rng.randint(1, 9)) for u, v in shape]
+
+
+def _net_tex(edges) -> str:
+    return ",\\ ".join(f"{u} \\to {v}\\ ({c})" for u, v, c in edges)
+
+
+@quiz("matchings-flows")
+def max_flow_value(rng: random.Random) -> Question:
+    E = _rand_net(rng)
+    val, S = _maxflow(E)
+    cut = [(u, v, c) for u, v, c in E if u in S and v not in S]
+    s_tex = ", ".join(sorted(S, key=lambda x: (x != "s", x)))
+    cut_tex = ",\\ ".join(u + " \\to " + v for u, v, _ in cut)
+    caps = " + ".join(str(c) for _, _, c in cut)
+    return Question(
+        prompt=f"A network has edges (with capacities) ${_net_tex(E)}$. What is the maximum flow from $s$ to $t$?",
+        kind="number", answer=val, placeholder="a whole number",
+        solution=(f"Augment along paths until none is left; the maximum flow is ${val}$. A certificate: the cut "
+                  f"$S = \\{{{s_tex}\\}}$ is crossed by ${cut_tex}$ with total capacity ${caps} = {val}$, and no flow can exceed a cut."),
+    )
+
+
+@quiz("matchings-flows")
+def cut_capacity(rng: random.Random) -> Question:
+    E = _rand_net(rng)
+    nodes = sorted({u for u, _, _ in E} | {v for _, v, _ in E} - {"s", "t"})
+    S = {"s"} | {n for n in nodes if rng.random() < 0.5}
+    cut = [(u, v, c) for u, v, c in E if u in S and v not in S]
+    back = [(u, v, c) for u, v, c in E if v in S and u not in S]
+    val = sum(c for _, _, c in cut)
+    s_tex = ", ".join(sorted(S, key=lambda x: (x != "s", x)))
+    cut_tex = ",\\ ".join(f"{u} \\to {v}" for u, v, _ in cut) if cut else "nothing"
+    caps = " + ".join(str(c) for _, _, c in cut) or "0"
+    note = ((" The edges " if len(back) > 1 else " The edge ") + ", ".join(f"${u} \\to {v}$" for u, v, _ in back)
+            + (" point back into $S$, so they don't count." if len(back) > 1 else " points back into $S$, so it doesn't count.")) if back else ""
+    return Question(
+        prompt=f"A network has edges ${_net_tex(E)}$. What is the capacity of the cut $S = \\{{{s_tex}\\}}$ (everything else on the $t$ side)?",
+        kind="number", answer=val, placeholder="a whole number",
+        solution=f"Add the capacities of edges from $S$ to the other side: ${cut_tex}$, giving ${caps} = {val}$.{note}",
+    )
+
+
+def _max_matching(adj: list[list[int]], nR: int) -> int:
+    mR = [-1] * nR
+
+    def try_(u: int, seen: set[int]) -> bool:
+        for v in adj[u]:
+            if v not in seen:
+                seen.add(v)
+                if mR[v] < 0 or try_(mR[v], seen):
+                    mR[v] = u
+                    return True
+        return False
+
+    return sum(try_(u, set()) for u in range(len(adj)))
+
+
+def _hall_witness(adj: list[list[int]]) -> tuple[list[int], set[int]] | None:
+    import itertools as _it
+    n, best = len(adj), None
+    for r in range(1, n + 1):
+        for S in _it.combinations(range(n), r):
+            N = set().union(*(set(adj[i]) for i in S))
+            if len(N) < len(S) and (best is None or len(S) - len(N) > len(best[0]) - len(best[1])):
+                best = (list(S), N)
+    return best   # the set with the largest deficiency |S| - |N(S)|
+
+
+def _rand_bip(rng: random.Random, n: int) -> list[list[int]]:
+    return [sorted(rng.sample(range(n), rng.randint(1, 2))) for _ in range(n)]
+
+
+_WORK = "ABCDE"
+
+
+def _bip_tex(adj) -> str:
+    return "; ".join(f"{_WORK[i]}: " + ", ".join(str(j + 1) for j in a) for i, a in enumerate(adj))
+
+
+@quiz("matchings-flows")
+def matching_size(rng: random.Random) -> Question:
+    n = rng.randint(4, 5)
+    adj = _rand_bip(rng, n)
+    m = _max_matching(adj, n)
+    w = _hall_witness(adj)
+    if w:
+        d = len(w[0]) - len(w[1])
+        why = (f"Augmenting paths reach a matching of size ${m}$, and no more is possible: the ${len(w[0])}$ workers $\\{{{', '.join(_WORK[i] for i in w[0])}\\}}$ "
+               f"can only do the ${len(w[1])}$ jobs $\\{{{', '.join(str(j + 1) for j in sorted(w[1]))}\\}}$, so at least ${d}$ of them must go without, "
+               f"leaving at most ${n} - {d} = {n - d}$ (Hall's deficiency bound).")
+    else:
+        why = f"Every set of workers can do at least as many jobs as it has workers, so Hall's condition holds and all ${n}$ can be assigned."
+    return Question(
+        prompt=f"Workers and the jobs each can do: {_bip_tex(adj)}. Each worker takes at most one job and each job one worker. What is the largest number of workers that can be assigned?",
+        kind="number", answer=m, placeholder="a whole number",
+        solution=why,
+    )
+
+
+@quiz("matchings-flows")
+def hall_condition(rng: random.Random) -> Question:
+    n = 4
+    adj = _rand_bip(rng, n)
+    w = _hall_witness(adj)
+    ok = w is None
+    sol = ("Yes. No set of workers has fewer possible jobs than workers, so Hall's condition holds and a perfect matching exists." if ok else
+           f"No. The workers $\\{{{', '.join(_WORK[i] for i in w[0])}\\}}$ can only do $\\{{{', '.join(str(j + 1) for j in sorted(w[1]))}\\}}$: "
+           f"${len(w[0])}$ workers, ${len(w[1])}$ jobs, so Hall's condition fails.")
+    return Question(
+        prompt=f"Workers and the jobs each can do: {_bip_tex(adj)}. Can every worker be given a different job?",
+        kind="choice", answer=0 if ok else 1, choices=["Yes", "No"],
+        solution=sol,
+    )
+
+
+@quiz("matchings-flows")
+def augmenting_path(rng: random.Random) -> Question:
+    k = rng.randint(2, 7)
+    j = rng.randint(1, min(k, 4))
+    L = 2 * j + 1
+    ask_new = rng.random() < 0.5
+    if ask_new:
+        return Question(
+            prompt=f"A matching has ${k}$ edges, and you find an augmenting path with ${L}$ edges. How many edges does the matching have after flipping the path?",
+            kind="number", answer=k + 1, placeholder="a whole number",
+            solution=(f"An augmenting path alternates non-matching and matching edges and starts and ends with non-matching ones: ${j + 1}$ outside the matching and ${j}$ inside. "
+                      f"Flipping removes ${j}$ and adds ${j + 1}$, so the size goes from ${k}$ to ${k + 1}$."),
+        )
+    return Question(
+        prompt=f"An augmenting path for a matching $M$ has ${L}$ edges. How many of them are **not** in $M$?",
+        kind="number", answer=j + 1, placeholder="a whole number",
+        solution=f"It alternates, starting and ending outside $M$ (both ends are unmatched): ${j + 1}$ edges outside $M$ and ${j}$ in it.",
+    )
+
+
+@quiz("matchings-flows")
+def conservation(rng: random.Random) -> Question:
+    while True:
+        ins = [rng.randint(1, 8) for _ in range(rng.randint(2, 3))]
+        outs = [rng.randint(1, 6) for _ in range(rng.randint(1, 2))]
+        if sum(outs) < sum(ins):
+            break
+    x = sum(ins) - sum(outs)
+    return Question(
+        prompt=(f"Flows of ${', '.join(map(str, ins))}$ enter vertex $v$ (not $s$ or $t$). "
+                + (f"Flows of ${', '.join(map(str, outs))}$ leave it on two edges" if len(outs) > 1 else f"A flow of ${outs[0]}$ leaves it on one edge")
+                + ", and there is one more outgoing edge. What flow must that edge carry?"),
+        kind="number", answer=x, placeholder="a number",
+        solution=f"Conservation: in $=$ out, so ${' + '.join(map(str, ins))} = {' + '.join(map(str, outs))} + x$, giving $x = {x}$.",
     )

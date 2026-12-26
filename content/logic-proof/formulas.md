@@ -72,3 +72,14 @@
 | Weak induction | prove $P(1)$ and $P(k) \Rightarrow P(k + 1)$; then $\forall n\,P(n)$ |
 | Strong induction | prove $P(1)$ and $\big(P(1) \land \cdots \land P(k)\big) \Rightarrow P(k + 1)$ |
 | Classic results | $\sum_{i=1}^n i = \frac{n(n+1)}2$, $\;\sum_{i=0}^{n-1}2^i = 2^n - 1$, $\;2^n > n^2$ for $n \ge 5$ |
+
+## Structural induction & invariants
+
+[Lesson →](/logic-proof/structural-induction)
+
+| | |
+|---|---|
+| Structural induction | prove $P$ for each base element, and for each constructor assuming $P$ for its parts |
+| Full binary trees | $L = I + 1$; $n$ leaves $\Rightarrow 2n - 1$ nodes; height $h \Rightarrow \le 2^h$ leaves |
+| Loop invariant | initialisation, maintenance, and at exit invariant $\land$ $\lnot$condition $\Rightarrow$ result |
+| Termination | a variant: a natural number that strictly decreases each iteration |

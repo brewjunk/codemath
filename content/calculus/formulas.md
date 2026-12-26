@@ -22,6 +22,9 @@
 | Chain | $\frac{d}{dx}f(g(x)) = f'(g(x))\,g'(x)$ |
 | Standard | $(e^x)' = e^x,\; (\ln x)' = \frac1x,\; (\sin x)' = \cos x,\; (\cos x)' = -\sin x,\; (\tan x)' = \sec^2x$ |
 | Inverse trig | $(\arctan x)' = \frac1{1+x^2},\quad (\arcsin x)' = \frac1{\sqrt{1-x^2}}$ |
+| Implicit | differentiate both sides, $\frac{d}{dx}y^2 = 2y\,y'$, then solve for $y'$ |
+| Inverse function | $(f^{-1})'(x) = \dfrac{1}{f'(f^{-1}(x))}$, where $f'(f^{-1}(x)) \ne 0$ |
+| Other bases | $(a^x)' = a^x\ln a,\quad (\log_a x)' = \frac{1}{x\ln a}$ |
 
 ## Applications of derivatives
 
@@ -35,6 +38,7 @@
 | L'Hôpital | $\frac00$ or $\frac\infty\infty$: $\;\lim\frac fg = \lim\frac{f'}{g'}$ |
 | Newton's method | $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$ |
 | Linear approximation | $f(a+h) \approx f(a) + hf'(a)$ |
+| Mean value theorem | $f'(c) = \frac{f(b) - f(a)}{b - a}$ for some $c \in (a, b)$; so $\lvert f(x) - f(y)\rvert \le \max\lvert f'\rvert\,\lvert x - y\rvert$ |
 
 ## Integrals
 
@@ -88,6 +92,7 @@
 | Alternating | $b_n \downarrow 0 \Rightarrow \sum(-1)^nb_n$ converges |
 | Taylor | $\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$; equals $f(x)$ inside the radius of convergence for the standard functions |
 | Key series | $e^x = \sum\frac{x^n}{n!},\;\; \sin x = \sum\frac{(-1)^nx^{2n+1}}{(2n+1)!},\;\; \frac1{1-x} = \sum x^n\ (\lvert x\rvert<1)$ |
+| Taylor's theorem | $R_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x - a)^{n+1}$; $\lvert R_n\rvert \le \frac{M\lvert x - a\rvert^{n+1}}{(n+1)!}$ |
 
 ## First-order ODEs
 
@@ -112,16 +117,3 @@
 | Complex roots $\alpha\pm\beta i$ | $y = e^{\alpha t}(A\cos\beta t + B\sin\beta t)$ |
 | Non-homogeneous | $y = y_h + y_p$ (undetermined coefficients) |
 | Spring | $mx''+cx'+kx=0,\quad \omega_0 = \sqrt{k/m}$ |
-
-## Partial derivatives
-
-[Lesson →](/calculus/partial-derivatives)
-
-| | |
-|---|---|
-| Partial derivative | $f_x$: differentiate in $x$, holding $y$ constant |
-| Gradient | $\nabla f = (f_x, f_y)$, perpendicular to the level curves |
-| Directional derivative | $D_{\mathbf u}f = \nabla f\cdot\mathbf u$ |
-| Chain rule | $\frac{df}{dt} = f_x x'(t) + f_y y'(t)$ |
-| Second-derivative test | $D = f_{xx}f_{yy} - f_{xy}^2$: $D>0, f_{xx}>0$ min; $D>0, f_{xx}<0$ max; $D<0$ saddle |
-| Gradient descent | $\mathbf p \leftarrow \mathbf p - \eta\nabla f(\mathbf p)$ |

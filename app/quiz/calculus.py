@@ -839,3 +839,224 @@ def tail_from_a(rng: random.Random) -> Question:
         kind="number", answer=Fraction(1, a), placeholder="a fraction", accept=f"1/{a}",
         solution=f"$\\int_{{{a}}}^b x^{{-2}}\\,dx = \\Big[-\\tfrac1x\\Big]_{{{a}}}^b = \\tfrac{{1}}{{{a}}} - \\tfrac1b \\to \\tfrac{{1}}{{{a}}}$ as $b \\to \\infty$.",
     )
+
+
+# ---------------------------------------------------------------- Taylor's theorem
+
+import math  # noqa: E402
+
+
+@quiz("series")
+def lagrange_bound(rng: random.Random) -> Question:
+    fn = rng.choice(["sin", "cos"])
+    n = rng.choice([3, 4, 5, 6, 7])
+    x = rng.choice([0.5, 1, 0.2, 2])
+    b = abs(x) ** (n + 1) / math.factorial(n + 1)
+    m, e = f"{b:.4e}".split("e")
+    b_tex = f"{b:.4g}" if b >= 1e-3 else f"{m} \\times 10^{{{int(e)}}}"
+    fname = "\\sin" if fn == "sin" else "\\cos"
+    return Question(
+        prompt=(f"Using Taylor's theorem about $0$, what is the Lagrange bound on $\\lvert {fname} x - T_{{{n}}}(x)\\rvert$ at $x = {x:g}$? "
+                "(Every derivative of this function is bounded by $1$ in size.)"),
+        kind="number", answer=b, placeholder="3 s.f., e.g. 2.6e-3 or 0.0026",
+        solution=(f"$\\lvert R_{{{n}}}(x)\\rvert \\le \\dfrac{{M\\lvert x\\rvert^{{{n + 1}}}}}{{{n + 1}!}}$ with $M = 1$: "
+                  f"$\\dfrac{{{x:g}^{{{n + 1}}}}}{{{math.factorial(n + 1)}}} \\approx {b_tex}$."),
+    )
+
+
+@quiz("series")
+def terms_for_e(rng: random.Random) -> Question:
+    d = rng.choice([3, 4, 5, 6, 8, 10])
+    tol = 0.5 * 10 ** (-d)
+    n = 0
+    while 3 / math.factorial(n + 1) >= tol:
+        n += 1
+    f_lo = f"{math.factorial(n):,}".replace(",", "{,}")
+    f_hi = f"{math.factorial(n + 1):,}".replace(",", "{,}")
+    return Question(
+        prompt=(f"Using $e \\approx \\sum_{{k=0}}^{{n}} \\tfrac{{1}}{{k!}}$ and the remainder bound $\\dfrac{{3}}{{(n+1)!}}$ (since $e^\\xi < 3$ on $[0, 1]$), "
+                f"what is the smallest $n$ that guarantees an error below $5 \\times 10^{{{-d - 1}}}$ (so $e$ to ${d}$ decimal places)?"),
+        kind="number", answer=n, placeholder="a whole number",
+        solution=(f"Need $(n + 1)! > \\dfrac{{3}}{{5 \\times 10^{{{-d - 1}}}}} = 6 \\times 10^{{{d}}}$. "
+                  f"${n}! = {f_lo}$ is too small but ${n + 1}! = {f_hi}$ works, so $n = {n}$."),
+    )
+
+
+_AROUND = [   # (f tex, a, f(a), f'(a), f''(a) as Fractions, approximate-at x)
+    ("\\sqrt x", 4, Fraction(2), Fraction(1, 4), Fraction(-1, 32)),
+    ("\\sqrt x", 9, Fraction(3), Fraction(1, 6), Fraction(-1, 108)),
+    ("\\tfrac1x", 2, Fraction(1, 2), Fraction(-1, 4), Fraction(1, 4)),
+    ("\\ln x", 1, Fraction(0), Fraction(1), Fraction(-1)),
+    ("x^3", 2, Fraction(8), Fraction(12), Fraction(12)),
+    ("\\sqrt[3]{x}", 8, Fraction(2), Fraction(1, 12), Fraction(-1, 144)),
+]
+
+
+@quiz("series")
+def taylor_about_a(rng: random.Random) -> Question:
+    f, a, f0, f1, f2 = rng.choice(_AROUND)
+    hstep = rng.choice([Fraction(1, 10), Fraction(-1, 10), Fraction(1, 5), Fraction(1, 2)])
+    x = a + hstep
+    deg = rng.choice([1, 2])
+    val = f0 + f1 * hstep + (f2 / 2 * hstep ** 2 if deg == 2 else 0)
+    t2 = f" + \\frac{{f''(a)}}{{2}}(x - a)^2" if deg == 2 else ""
+    pieces = f"f({a}) = {_frac(f0)},\\ f'({a}) = {_frac(f1)}" + (f",\\ f''({a}) = {_frac(f2)}" if deg == 2 else "")
+    return Question(
+        prompt=f"Use the degree-${deg}$ Taylor polynomial of $f(x) = {f}$ about $a = {a}$ to estimate $f({float(x):g})$.",
+        kind="number", answer=val, placeholder="4 s.f. or a fraction",
+        solution=(f"${pieces}$. With $x - a = {_frac(hstep)}$: $T_{{{deg}}} = f(a) + f'(a)(x - a){t2} = {float(val):.6g}$."),
+    )
+
+
+# ---------------------------------------------------------------- implicit, inverse, a^x, linear approximation, MVT
+
+_IMPLICIT = [   # (curve TeX with {c}, dy/dx sympy, dy/dx TeX, how)
+    ("x^2 + y^2 = {c}", "-x/y", "-\\dfrac{x}{y}", "2x + 2y\\,y' = 0"),
+    ("xy = {c}", "-y/x", "-\\dfrac{y}{x}", "y + x\\,y' = 0"),
+    ("x^2 - y^2 = {c}", "x/y", "\\dfrac{x}{y}", "2x - 2y\\,y' = 0"),
+    ("y^2 = {c}x", "{c}/(2*y)", "\\dfrac{{c}}{2y}", "2y\\,y' = {c}"),
+    ("x^3 + y^3 = {c}", "-x^2/y^2", "-\\dfrac{x^2}{y^2}", "3x^2 + 3y^2\\,y' = 0"),
+]
+
+
+@quiz("derivatives")
+def implicit_derivative(rng: random.Random) -> Question:
+    c = rng.randint(2, 9)
+    curve, ans, atex, how = rng.choice(_IMPLICIT)
+    curve, ans, atex, how = (t.replace("{c}", str(c)) for t in (curve, ans, atex, how))
+    return Question(
+        prompt=f"Find $\\dfrac{{dy}}{{dx}}$ for the curve ${curve}$, in terms of $x$ and $y$.",
+        kind="expr", answer=ans, placeholder="e.g. -x/y",
+        solution=f"Differentiate both sides with respect to $x$, using the chain rule on $y$: ${how}$. Solve for $y'$: $\\dfrac{{dy}}{{dx}} = {atex}$.",
+    )
+
+
+@quiz("derivatives")
+def implicit_slope_at_point(rng: random.Random) -> Question:
+    pts = [(3, 4), (4, 3), (5, 12), (12, 5), (6, 8), (8, 6), (1, 2), (2, 1), (-3, 4), (3, -4)]
+    x0, y0 = rng.choice(pts)
+    r2 = x0 * x0 + y0 * y0
+    m = Fraction(-x0, y0)
+    return Question(
+        prompt=f"What is the slope of the tangent to the circle $x^2 + y^2 = {r2}$ at the point $({x0}, {y0})$?",
+        kind="number", answer=m, placeholder="a fraction",
+        solution=f"Implicitly, $2x + 2y\\,y' = 0$, so $y' = -\\dfrac{{x}}{{y}}$. At $({x0}, {y0})$ that's ${_frac(m)}$, perpendicular to the radius.",
+    )
+
+
+@quiz("derivatives")
+def exponential_base(rng: random.Random) -> Question:
+    a = rng.choice([2, 3, 5, 10])
+    k = rng.choice([1, 2, 3, -1])
+    which = rng.choice(["exp", "log"])
+    if which == "exp":
+        ftex = f"{a}^{{{'' if k == 1 else '-' if k == -1 else k}x}}"
+        coef = "" if k == 1 else "-" if k == -1 else f"{k}"
+        return Question(
+            prompt=f"Differentiate $f(x) = {ftex}$.",
+            kind="expr", answer=f"({k})*log({a})*{a}^({k}*x)", placeholder="e.g. ln(2)*2^x",
+            solution=(f"Write ${a}^{{{coef}x}} = e^{{{coef}x\\ln {a}}}$ and use the chain rule: "
+                      f"$f'(x) = {coef}\\ln {a}\\cdot {ftex}$. It is not ${coef}x\\cdot {a}^{{{coef}x - 1}}$: the power rule needs a constant power."),
+        )
+    return Question(
+        prompt=f"Differentiate $f(x) = \\log_{{{a}}} x$.",
+        kind="expr", answer=f"1/(x*log({a}))", placeholder="e.g. ln(2)*2^x",
+        solution=f"$\\log_{{{a}}} x = \\dfrac{{\\ln x}}{{\\ln {a}}}$, so $f'(x) = \\dfrac{{1}}{{x\\ln {a}}}$.",
+    )
+
+
+@quiz("derivatives")
+def inverse_derivative(rng: random.Random) -> Question:
+    p = rng.choice([1, 2, 3, 5])
+    x0 = rng.choice([0, 1, 2, -1])
+    q = rng.randint(-3, 3)
+    fx0 = x0 ** 3 + p * x0 + q
+    d = 3 * x0 * x0 + p
+    ftex = f"x^3 + {'' if p == 1 else p}x" + (f" + {q}" if q > 0 else f" - {-q}" if q < 0 else "")
+    return Question(
+        prompt=f"$f(x) = {ftex}$ is increasing, so it has an inverse $g$. What is $g'({fx0})$?",
+        kind="number", answer=Fraction(1, d), placeholder="a fraction",
+        solution=(f"$f({x0}) = {fx0}$, so $g({fx0}) = {x0}$. Then $g'({fx0}) = \\dfrac{{1}}{{f'({x0})}}$, and $f'(x) = 3x^2 + {p}$ gives "
+                  f"$f'({x0}) = {d}$. So $g'({fx0}) = {_frac(Fraction(1, d))}$."),
+    )
+
+
+@quiz("derivatives")
+def linear_approximation(rng: random.Random) -> Question:
+    kind = rng.choice(["sqrt", "cbrt", "recip"])
+    if kind == "sqrt":
+        a = rng.choice([4, 9, 16, 25, 36, 49, 64, 81, 100])
+        dx = rng.choice([1, -1, 2, -2]) * Fraction(1, 10) * rng.choice([1, 2, 5])
+        r = int(a ** 0.5)
+        val = r + dx / (2 * r)
+        return Question(
+            prompt=f"Use the linear approximation of $\\sqrt x$ at $a = {a}$ to estimate $\\sqrt{{{float(a + dx):g}}}$.",
+            kind="number", answer=val, placeholder="4 s.f. or better",
+            solution=(f"$f(a) = {r}$ and $f'(a) = \\dfrac{{1}}{{2\\sqrt{{{a}}}}} = {_frac(Fraction(1, 2 * r))}$. So "
+                      f"$\\sqrt{{{float(a + dx):g}}} \\approx {r} + {_frac(Fraction(1, 2 * r))}({float(dx):g}) = {float(val):.6g}$ (true value ${(a + float(dx)) ** 0.5:.6g}$)."),
+        )
+    if kind == "cbrt":
+        r = rng.choice([2, 3, 4, 5])
+        a = r ** 3
+        dx = rng.choice([1, -1, 2, -2])
+        val = r + Fraction(dx, 3 * r * r)
+        return Question(
+            prompt=f"Use the linear approximation of $\\sqrt[3]{{x}}$ at $a = {a}$ to estimate $\\sqrt[3]{{{a + dx}}}$.",
+            kind="number", answer=val, placeholder="4 s.f. or a fraction",
+            solution=(f"$f'(x) = \\tfrac13x^{{-2/3}}$, so $f'({a}) = \\dfrac{{1}}{{3 \\cdot {r * r}}} = {_frac(Fraction(1, 3 * r * r))}$. "
+                      f"So $\\sqrt[3]{{{a + dx}}} \\approx {r} + {_frac(Fraction(1, 3 * r * r))}({dx}) = {float(val):.6g}$ (true value ${(a + dx) ** (1 / 3):.6g}$)."),
+        )
+    a = rng.choice([2, 4, 5, 10])
+    dx = rng.choice([Fraction(1, 10), Fraction(-1, 10), Fraction(1, 5)])
+    val = Fraction(1, a) - dx / (a * a)
+    return Question(
+        prompt=f"Use the linear approximation of $\\tfrac1x$ at $a = {a}$ to estimate $\\dfrac{{1}}{{{float(a + dx):g}}}$.",
+        kind="number", answer=val, placeholder="4 s.f. or a fraction",
+        solution=(f"$f'(x) = -\\dfrac{{1}}{{x^2}}$, so $f'({a}) = {_frac(Fraction(-1, a * a))}$. "
+                  f"So $\\dfrac{{1}}{{{float(a + dx):g}}} \\approx {_frac(Fraction(1, a))} - {_frac(Fraction(1, a * a))}({float(dx):g}) = {float(val):.6g}$ (true value ${1 / (a + float(dx)):.6g}$)."),
+    )
+
+
+@quiz("applications-derivatives")
+def mvt_point(rng: random.Random) -> Question:
+    kind = rng.choice(["quad", "quad", "cube"])
+    if kind == "quad":
+        b = rng.randint(-4, 4)
+        p, q = sorted(rng.sample(range(-3, 6), 2))
+        c = Fraction(p + q, 2)
+        ftex = "x^2" + (f" + {b}x" if b > 0 else f" - {-b}x" if b < 0 else "")
+        slope = (q * q + b * q - p * p - b * p) // (q - p)
+        dq = f"{q} - ({p})" if p < 0 else f"{q} - {p}"
+        fc = "2c" + (f" + {b}" if b > 0 else f" - {-b}" if b < 0 else "")
+        return Question(
+            prompt=f"By the mean value theorem, $f(x) = {ftex}$ has a point $c$ in $({p}, {q})$ with $f'(c)$ equal to the slope of the secant. Find $c$.",
+            kind="number", answer=c, placeholder="a number",
+            solution=(f"Secant slope: $\\dfrac{{f({q}) - f({p})}}{{{dq}}} = {slope}$. Solve $f'(c) = {fc} = {slope}$: "
+                      f"$c = {_frac(c)}$, the midpoint (always true for a quadratic)."),
+        )
+    bb = rng.choice([3, 6, 9, 12])
+    c2 = Fraction(bb * bb, 3)
+    import math as _m
+    c = _m.sqrt(float(c2))
+    return Question(
+        prompt=f"Find the point $c$ in $(0, {bb})$ promised by the mean value theorem for $f(x) = x^3$ on $[0, {bb}]$.",
+        kind="number", answer=c, placeholder="3 s.f. or better",
+        solution=(f"Secant slope: $\\dfrac{{{bb}^3 - 0}}{{{bb}}} = {bb * bb}$. Solve $3c^2 = {bb * bb}$: $c^2 = {_frac(c2)}$, so "
+                  f"$c = \\dfrac{{{bb}}}{{\\sqrt3}} \\approx {c:.4f}$ (not the midpoint: $x^3$ bends unevenly)."),
+    )
+
+
+@quiz("applications-derivatives")
+def mvt_bound(rng: random.Random) -> Question:
+    M = rng.choice([2, 3, 5, Fraction(1, 2)])
+    d = rng.choice([Fraction(1, 10), Fraction(1, 4), 2, 3])
+    f0 = rng.randint(-5, 5)
+    a, b = 1, 1 + d
+    best = f0 + M * d
+    return Question(
+        prompt=(f"$f$ is differentiable with $\\lvert f'(x)\\rvert \\le {_frac(Fraction(M))}$ for all $x$, and $f({a}) = {f0}$. "
+                f"What is the largest value $f({float(b):g})$ could possibly have?"),
+        kind="number", answer=best, placeholder="a number",
+        solution=(f"By the MVT, $f({float(b):g}) - f({a}) = f'(c)\\,({float(d):g})$ for some $c$, and $\\lvert f'(c)\\rvert \\le {_frac(Fraction(M))}$. "
+                  f"So $f({float(b):g}) \\le {f0} + {_frac(Fraction(M))} \\cdot {float(d):g} = {float(best):g}$, achieved by a line of slope ${_frac(Fraction(M))}$."),
+    )

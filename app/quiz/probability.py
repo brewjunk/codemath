@@ -613,10 +613,11 @@ def coupon_collector(rng: random.Random) -> Question:
     m = rng.randint(2, 8)
     Hm = sum(F(1, i) for i in range(1, m + 1))
     ans = m * Hm
+    terms = " + ".join("1" if i == 1 else "\\tfrac1{%d}" % i for i in range(1, m + 1))
     return Question(
         prompt=f"Keys are hashed uniformly into ${m}$ buckets. What is the expected number of keys until every bucket has been hit? Give an exact fraction.",
         kind="number", answer=ans, placeholder="a fraction", accept=str(ans),
-        solution=(f"It's $mH_m = {m}\\left({' + '.join('1' if i == 1 else f'\\tfrac1{{{i}}}' for i in range(1, m + 1))}\\right) = {m}\\cdot{_ftex(Hm)} = {_ftex(ans)}$ "
+        solution=(f"It's $mH_m = {m}\\left({terms}\\right) = {m}\\cdot{_ftex(Hm)} = {_ftex(ans)}$ "
                   f"$\\approx {float(ans):.4g}$. Each new bucket is a geometric wait, and the waits add."),
     )
 
@@ -658,4 +659,125 @@ def empty_buckets(rng: random.Random) -> Question:
         kind="number", answer=ans, placeholder="a number",
         solution=(f"Each bucket misses every key with probability $(1 - \\frac{{1}}{{{m}}})^{{{n}}}$, so by linearity the expected count is "
                   f"${m}(1 - \\frac{{1}}{{{m}}})^{{{n}}} \\approx {ans:.4g}$. That's close to $m\\,e^{{-n/m}} = {m * math.exp(-n / m):.4g}$."),
+    )
+
+
+# ---------------------------------------------------------------- entropy & information
+
+_DYADIC = [(F(1, 2), F(1, 2)), (F(1, 2), F(1, 4), F(1, 4)), (F(1, 2), F(1, 4), F(1, 8), F(1, 8)), (F(1, 4),) * 4,
+           (F(1, 4), F(1, 4), F(1, 2)), (F(1, 8),) * 8, (F(1, 2), F(1, 8), F(1, 8), F(1, 8), F(1, 8)), (F(1, 4), F(1, 4), F(1, 4), F(1, 8), F(1, 8))]
+
+
+def _log2f(x: F) -> int:
+    """log2 of a power-of-two fraction."""
+    return x.numerator.bit_length() - 1 - (x.denominator.bit_length() - 1)
+
+
+@quiz("entropy")
+def entropy_dyadic(rng: random.Random) -> Question:
+    p = list(rng.choice(_DYADIC)); rng.shuffle(p)
+    Hv = sum(-x * _log2f(x) for x in p)
+    terms = " + ".join(f"{_ftex(x)}({-_log2f(x)})" for x in p)
+    return Question(
+        prompt=f"A random variable takes {len(p)} values with probabilities ${', '.join(_ftex(x) for x in p)}$. What is its entropy in bits?",
+        kind="number", answer=Hv, placeholder="bits",
+        solution=f"$H = -\\sum p\\log_2 p = \\sum p\\cdot(-\\log_2 p) = {terms} = {_ftex(Hv)}$ bits.",
+    )
+
+
+@quiz("entropy")
+def binary_entropy(rng: random.Random) -> Question:
+    p = rng.choice([0.1, 0.2, 0.25, 0.3, 0.4, 0.05, 0.75, 0.6])
+    Hv = -(p * math.log2(p) + (1 - p) * math.log2(1 - p))
+    return Question(
+        prompt=f"A biased coin lands heads with probability ${p:g}$. What is the entropy of one flip, in bits?",
+        kind="number", answer=Hv, placeholder="bits (3 s.f.)",
+        solution=(f"$H = -{p:g}\\log_2 {p:g} - {1 - p:g}\\log_2 {1 - p:g} \\approx {-p * math.log2(p):.4f} + {-(1 - p) * math.log2(1 - p):.4f} = {Hv:.4f}$ bits, "
+                  "below the fair coin's $1$ bit."),
+    )
+
+
+@quiz("entropy")
+def password_bits(rng: random.Random) -> Question:
+    alpha, name = rng.choice([(10, "digits"), (26, "lowercase letters"), (52, "upper- and lowercase letters"), (62, "letters and digits"), (2048, "words from a 2048-word list")])
+    k = rng.choice([4, 6, 8, 10, 12]) if alpha < 2048 else rng.choice([3, 4, 5, 6])
+    bits = k * math.log2(alpha)
+    return Question(
+        prompt=(f"A passphrase is ${k}$ words, each chosen uniformly at random from a list of 2048. How many bits of entropy does it have?" if alpha == 2048 else
+                f"A password is ${k}$ characters, each chosen uniformly at random from the {alpha} {name}. How many bits of entropy does it have?"),
+        kind="number", answer=bits, placeholder="bits (3 s.f.)",
+        solution=(f"There are ${alpha}^{{{k}}}$ equally likely passwords, so $H = \\log_2 {alpha}^{{{k}}} = {k}\\log_2 {alpha} \\approx {bits:.4g}$ bits. "
+                  "Each extra bit doubles the attacker's work."),
+    )
+
+
+@quiz("entropy")
+def kl_divergence(rng: random.Random) -> Question:
+    q1 = rng.choice([F(1, 4), F(3, 4), F(1, 8), F(7, 8), F(1, 3), F(2, 3)])
+    p = (F(1, 2), F(1, 2)); q = (q1, 1 - q1)
+    D = sum(float(pi) * math.log2(float(pi / qi)) for pi, qi in zip(p, q))
+    return Question(
+        prompt=f"The truth is a fair coin, $p = (\\tfrac12, \\tfrac12)$, but the model is $q = ({_ftex(q[0])}, {_ftex(q[1])})$. What is $D_{{\\mathrm{{KL}}}}(p\\,\\Vert\\,q)$ in bits?",
+        kind="number", answer=D, placeholder="bits (3 s.f.)",
+        solution=(f"$D = \\tfrac12\\log_2\\frac{{1/2}}{{{_ftex(q[0])}}} + \\tfrac12\\log_2\\frac{{1/2}}{{{_ftex(q[1])}}} "
+                  f"\\approx \\tfrac12({math.log2(0.5 / float(q[0])):.4f}) + \\tfrac12({math.log2(0.5 / float(q[1])):.4f}) = {D:.4f}$ bits."),
+    )
+
+
+@quiz("entropy")
+def cross_entropy_loss(rng: random.Random) -> Question:
+    qc = rng.choice([0.9, 0.8, 0.5, 0.25, 0.1, 0.6, 0.99, 0.05])
+    loss = -math.log(qc)
+    return Question(
+        prompt=(f"A classifier gives the correct class probability ${qc:g}$. With a one-hot label, what is the cross-entropy loss for this example, "
+                "in nats (natural log)?"),
+        kind="number", answer=loss, placeholder="nats (3 s.f.)",
+        solution=(f"With a one-hot $p$, $H(p, q) = -\\sum p\\ln q = -\\ln q(\\text{{correct}}) = -\\ln {qc:g} \\approx {loss:.4f}$. "
+                  "Confident right answers cost almost nothing; confident wrong ones cost a lot."),
+    )
+
+
+def _huffman_lengths(counts: list[int]) -> list[int]:
+    import heapq
+    heap = [(c, i, (i,)) for i, c in enumerate(counts)]
+    heapq.heapify(heap)
+    depth = [0] * len(counts)
+    k = len(counts)
+    while len(heap) > 1:
+        a, b = heapq.heappop(heap), heapq.heappop(heap)
+        for s in a[2] + b[2]:
+            depth[s] += 1
+        heapq.heappush(heap, (a[0] + b[0], k, a[2] + b[2])); k += 1
+    return depth
+
+
+@quiz("entropy")
+def huffman_average_length(rng: random.Random) -> Question:
+    n = rng.randint(4, 5)
+    counts = sorted([rng.randint(1, 9) for _ in range(n)], reverse=True)
+    letters = "ABCDE"[:n]
+    lens = _huffman_lengths(counts)
+    total = sum(counts)
+    L = F(sum(c * l for c, l in zip(counts, lens)), total)
+    return Question(
+        prompt=(f"A message has letter counts {', '.join(f'{a}: {c}' for a, c in zip(letters, counts))}. "
+                "What is the average length, in bits per letter, of a Huffman code for it?"),
+        kind="number", answer=L, placeholder="a fraction or decimal",
+        solution=(f"Repeatedly merge the two smallest counts. The resulting code lengths are {', '.join(f'{a}: {l}' for a, l in zip(letters, lens))}. "
+                  f"The total is ${' + '.join(f'{c}({l})' for c, l in zip(counts, lens))} = {sum(c * l for c, l in zip(counts, lens))}$ bits for ${total}$ letters, "
+                  f"so $L = {_ftex(L)} \\approx {float(L):.3f}$. (Ties can change individual codes, never this total.)"),
+    )
+
+
+@quiz("entropy")
+def kraft_check(rng: random.Random) -> Question:
+    sets = [([1, 2, 3, 3], True), ([1, 2, 2, 3], False), ([2, 2, 2, 2], True), ([1, 1, 2], False), ([2, 2, 3, 3, 3], True),
+            ([1, 3, 3, 3, 3], True), ([2, 2, 2, 3, 2], False), ([1, 2, 3, 4, 4], True), ([1, 2, 3, 3, 4], False)]
+    lens, ok = rng.choice(sets)
+    sm = sum(F(1, 2 ** l) for l in lens)
+    return Question(
+        prompt=f"Is there a binary prefix code with codeword lengths ${', '.join(map(str, lens))}$?",
+        kind="choice", answer=0 if ok else 1, choices=["Yes", "No"],
+        solution=(f"Kraft: such a code exists exactly when $\\sum 2^{{-\\ell_i}} \\le 1$. Here $\\sum = {' + '.join(f'2^{{-{l}}}' for l in lens)} = {_ftex(sm)}$, "
+                  f"which is {'at most' if ok else 'more than'} $1$, so {'yes' if ok else 'no'}."),
     )
