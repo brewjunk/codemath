@@ -227,7 +227,7 @@ def which_is_homomorphism(rng: random.Random) -> Question:
     return Question(
         prompt="Which of these maps is a homomorphism?",
         kind="choice", answer=order.index(0), choices=[choices[i] for i in order],
-        solution=f"{good} satisfies $\\varphi(ab) = \\varphi(a)\\varphi(b)$ with each side's own operation. The others: {why}.",
+        solution=f"{good} satisfies $\\psi(ab) = \\psi(a)\\psi(b)$ with each side's own operation. The others: {why}.",
     )
 
 
@@ -241,10 +241,10 @@ def kernel_of_multiply(rng: random.Random) -> Question:
     ans = n // g if ask_image else g
     ker_txt = ", ".join(map(str, ker))
     return Question(
-        prompt=f"$\\varphi: \\mathbb Z_{{{n}}} \\to \\mathbb Z_{{{n}}}$, $\\varphi(x) = {k}x \\bmod {n}$, is a homomorphism. How many elements are in its {'image' if ask_image else 'kernel'}?",
+        prompt=f"$\\psi: \\mathbb Z_{{{n}}} \\to \\mathbb Z_{{{n}}}$, $\\psi(x) = {k}x \\bmod {n}$, is a homomorphism. How many elements are in its {'image' if ask_image else 'kernel'}?",
         kind="number", answer=ans, placeholder="a whole number",
         solution=(f"The kernel is the $x$ with ${k}x \\equiv 0 \\pmod{{{n}}}$: $\\{{{ker_txt}\\}}$, the multiples of ${n}/\\gcd({k}, {n}) = {n // g}$. That's $\\gcd({k}, {n}) = {g}$ elements. "
-                  + (f"By the first isomorphism theorem, $\\lvert\\operatorname{{im}}\\varphi\\rvert = {n}/{g} = {n // g}$." if ask_image else "")),
+                  + (f"By the first isomorphism theorem, $\\lvert\\operatorname{{im}}\\psi\\rvert = {n}/{g} = {n // g}$." if ask_image else "")),
     )
 
 
@@ -263,7 +263,7 @@ def first_iso_count(rng: random.Random) -> Question:
     return Question(
         prompt=f"How many elements are in the kernel of {desc}?",
         kind="number", answer=ans, placeholder="a whole number",
-        solution=f"The map is onto, so $\\lvert\\operatorname{{im}}\\varphi\\rvert = {im}$. By the first isomorphism theorem, $\\lvert\\ker\\varphi\\rvert = \\lvert G\\rvert / \\lvert\\operatorname{{im}}\\varphi\\rvert = {G}/{im} = {ans}$.",
+        solution=f"The map is onto, so $\\lvert\\operatorname{{im}}\\psi\\rvert = {im}$. By the first isomorphism theorem, $\\lvert\\ker\\psi\\rvert = \\lvert G\\rvert / \\lvert\\operatorname{{im}}\\psi\\rvert = {G}/{im} = {ans}$.",
     )
 
 
@@ -276,10 +276,10 @@ def hom_from_generator(rng: random.Random) -> Question:
     x = rng.randint(2, n - 1)
     ans = c * x % m
     return Question(
-        prompt=f"$\\varphi: \\mathbb Z_{{{n}}} \\to \\mathbb Z_{{{m}}}$ is a homomorphism with $\\varphi(1) = {c}$. What is $\\varphi({x})$?",
+        prompt=f"$\\psi: \\mathbb Z_{{{n}}} \\to \\mathbb Z_{{{m}}}$ is a homomorphism with $\\psi(1) = {c}$. What is $\\psi({x})$?",
         kind="number", answer=ans, placeholder="a number",
-        solution=(f"$\\varphi({x}) = \\varphi(1 + \\cdots + 1) = {x}\\,\\varphi(1) = {x} \\cdot {c} = {c * x} \\equiv {ans} \\pmod{{{m}}}$. "
-                  f"(The choice $\\varphi(1) = {c}$ is allowed because ${n} \\cdot {c} \\equiv 0 \\pmod{{{m}}}$: ${n}$ copies of $1$ make $0$, so their images must too. "
+        solution=(f"$\\psi({x}) = \\psi(1 + \\cdots + 1) = {x}\\,\\psi(1) = {x} \\cdot {c} = {c * x} \\equiv {ans} \\pmod{{{m}}}$. "
+                  f"(The choice $\\psi(1) = {c}$ is allowed because ${n} \\cdot {c} \\equiv 0 \\pmod{{{m}}}$: ${n}$ copies of $1$ make $0$, so their images must too. "
                   f"There are $\\gcd({n}, {m}) = {g}$ such homomorphisms in all.)"),
     )
 
@@ -292,7 +292,7 @@ def hom_count(rng: random.Random) -> Question:
     return Question(
         prompt=f"How many homomorphisms are there from $\\mathbb Z_{{{n}}}$ to $\\mathbb Z_{{{m}}}$?",
         kind="number", answer=g, placeholder="a whole number",
-        solution=(f"A homomorphism is fixed by $c = \\varphi(1)$, and $c$ works exactly when ${n}c \\equiv 0 \\pmod{{{m}}}$. "
+        solution=(f"A homomorphism is fixed by $c = \\psi(1)$, and $c$ works exactly when ${n}c \\equiv 0 \\pmod{{{m}}}$. "
                   f"The solutions are $c \\in \\{{{', '.join(map(str, ok))}\\}}$: $\\gcd({n}, {m}) = {g}$ of them."
                   + (" Only the trivial map, since the orders are coprime." if g == 1 else "")),
     )

@@ -53,7 +53,7 @@ So $\lambda$ is the **shadow price** of the constraint: how much the best value 
 <div class="example" markdown="1">
 #### Maximum entropy
 
-1. Which distribution $p_1, \dots, p_n$ maximises the entropy $H = -\sum p_i\ln p_i$, subject to $\sum p_i = 1$?
+1. Which distribution $p_1, \dots, p_n$ maximises the entropy $H = -\sum p_i\ln p_i$ (here $H$ is entropy, not the Hessian), subject to $\sum p_i = 1$?
 2. $\frac{\partial H}{\partial p_i} = -\ln p_i - 1$, and the constraint's gradient is $(1, \dots, 1)$. So $-\ln p_i - 1 = \lambda$ for every $i$.
 3. The right side doesn't depend on $i$, so all the $p_i$ are equal: $p_i = 1/n$, the uniform distribution, with $H = \ln n$.
 4. Adding a constraint on the mean as well gives $p_i \propto e^{-\mu x_i}$: that's where the Boltzmann and softmax distributions come from.

@@ -28,7 +28,7 @@ CM.register("likelihood", root => {
   const again = h("button", { class: "btn small", type: "button", onclick: () => { S.seed++; regen(); } }, "↻ New data");
   const nvS = ui.slider({ label: "n", min: 2, max: 20, step: 1, value: S.nv, format: v => String(v), onInput: v => { S.nv = v; sync(); } });
   const llPanel = h("div", {}, ...ui.section("Model", mChips.el), ...ui.section("Data", nS.el, tS.el, again));
-  const bPanel = h("div", {}, ...ui.section("Simulate 4000 samples of size n from N(0, 1)", nvS.el, h("button", { class: "btn small", type: "button", onclick: () => { S.seed++; sync(); } }, "↻ Resample")));
+  const bPanel = h("div", {}, ...ui.section("Simulate 4000 samples of size n from 𝒩(0, 1)", nvS.el, h("button", { class: "btn small", type: "button", onclick: () => { S.seed++; sync(); } }, "↻ Resample")));
   const readout = h("div", { class: "viz-readout" });
   root.append(h("div", { class: "viz-grid" }, stageEl, h("div", { class: "viz-panel" }, ...ui.section("Mode", modes.el), llPanel, bPanel, readout)));
 

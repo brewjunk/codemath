@@ -26,7 +26,7 @@ CM.register("homom", root => {
   const reset = h("button", { class: "btn small", type: "button", onclick: () => { S.map = P().map.slice(); sync(); } }, "Reset the map");
   const formula = h("div", { style: "font-size:.95rem;overflow-x:auto" });
   const readout = h("div", { class: "viz-readout" });
-  root.append(h("div", { class: "viz-grid" }, stageEl, h("div", { class: "viz-panel" }, ...ui.section("Map φ", pC.el, h("p", { class: "k", style: "margin:.4rem 0;font-size:.85rem" }, "Click an element of G to change where φ sends it."), h("div", { style: "display:flex;gap:.4rem;flex-wrap:wrap" }, reset)), formula, readout)));
+  root.append(h("div", { class: "viz-grid" }, stageEl, h("div", { class: "viz-panel" }, ...ui.section("Map ψ", pC.el, h("p", { class: "k", style: "margin:.4rem 0;font-size:.85rem" }, "Click an element of G to change where ψ sends it."), h("div", { style: "display:flex;gap:.4rem;flex-wrap:wrap" }, reset)), formula, readout)));
 
   function analyse() {
     const { G, H } = P(), f = S.map, bad = [];
@@ -66,8 +66,8 @@ CM.register("homom", root => {
         ctx.fillStyle = bad ? C.red : head ? C.ink3 : C.ink; ctx.font = `${Math.min(14, cell * .48)}px ${C.serif}`; ctx.fillText(t, x + cell / 2, y + cell / 2 + 4.5);
       }
     };
-    table(ox1, "φ(a·b)", (a, b) => H.label(f[G.op(a, b)]));
-    table(ox2, "φ(a)·φ(b)", (a, b) => H.label(H.op(f[a], f[b])));
+    table(ox1, "ψ(a·b)", (a, b) => H.label(f[G.op(a, b)]));
+    table(ox2, "ψ(a)·ψ(b)", (a, b) => H.label(H.op(f[a], f[b])));
     ctx.textAlign = "left";
   }
   const st = stage(stageEl, draw);
@@ -79,16 +79,16 @@ CM.register("homom", root => {
   function sync() {
     const { G, H } = P(), A = analyse(), f = S.map, lab = i => G.label(i), set = (arr, g) => `{${arr.map(i => g.label(i)).join(", ")}}`;
     const same = f.every((v, i) => v === P().map[i]);
-    tex(formula, same ? `\\varphi: ${P().tex}` : `\\varphi: ${G.tex} \\to ${H.tex}\\ (\\text{edited})`);
+    tex(formula, same ? `\\psi: ${P().tex}` : `\\psi: ${G.tex} \\to ${H.tex}\\ (\\text{edited})`);
     if (A.bad.length) {
       const [a, b] = A.bad[0];
       readout.innerHTML = `<div><span class="k">homomorphism?</span> <b>no</b>: ${A.bad.length} of ${G.n * G.n} cells disagree</div>` +
-        `<div><span class="k">first failure</span> φ(${lab(a)}·${lab(b)}) = φ(${lab(G.op(a, b))}) = ${H.label(f[G.op(a, b)])}, but φ(${lab(a)})·φ(${lab(b)}) = ${H.label(f[a])}·${H.label(f[b])} = ${H.label(H.op(f[a], f[b]))}</div>` +
+        `<div><span class="k">first failure</span> ψ(${lab(a)}·${lab(b)}) = ψ(${lab(G.op(a, b))}) = ${H.label(f[G.op(a, b)])}, but ψ(${lab(a)})·ψ(${lab(b)}) = ${H.label(f[a])}·${H.label(f[b])} = ${H.label(H.op(f[a], f[b]))}</div>` +
         `<div class="k">${f[0] !== 0 ? "A homomorphism must send the identity to the identity, and this one doesn't." : "Click elements of G to re-aim the arrows and try to make both tables match."}</div>`;
     } else {
       readout.innerHTML = `<div><span class="k">homomorphism?</span> <b>yes</b>: the two tables agree everywhere</div>` +
         `<div><span class="k">kernel</span> ${set(A.ker, G)} (blue) · <span class="k">image</span> ${set(A.im, H)}</div>` +
-        `<div><span class="k">first isomorphism theorem</span> |G| / |ker φ| = ${G.n} / ${A.ker.length} = ${G.n / A.ker.length} = |im φ|</div>` +
+        `<div><span class="k">first isomorphism theorem</span> |G| / |ker ψ| = ${G.n} / ${A.ker.length} = ${G.n / A.ker.length} = |im ψ|</div>` +
         `<div class="k">${A.inj && A.surj ? "Bijective too: an isomorphism. G and H are the same group with renamed elements." : A.inj ? "Injective (the kernel is just the identity), but not onto." : A.surj ? "Onto, but not injective: everything in the kernel collapses to the identity." : "Neither injective nor onto."}</div>`;
     }
     st.redraw();

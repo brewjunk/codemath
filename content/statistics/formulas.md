@@ -60,5 +60,5 @@
 | Least-squares line | $b = S_{xy}/S_{xx},\ a = \bar y - b\bar x$ |
 | Fit | $R^2 = 1 - \text{SSE}/S_{yy}$; for a line $R^2 = r^2$ |
 | Normal equations | $X^{\mathsf T}X\boldsymbol\beta = X^{\mathsf T}\mathbf y$; ridge: $(X^{\mathsf T}X + \lambda I)\boldsymbol\beta = X^{\mathsf T}\mathbf y$ |
-| Logistic | $p = \sigma(w_0 + \mathbf w\cdot\mathbf x)$, $\sigma(z) = \frac{1}{1 + e^{-z}}$; log-odds linear |
+| Logistic | $p = \operatorname{sig}(w_0 + \mathbf w\cdot\mathbf x)$, $\operatorname{sig}(z) = \frac{1}{1 + e^{-z}}$; log-odds linear |
 | Cross-entropy gradient | $\nabla L = \frac1n\sum(p_i - y_i)\mathbf x_i$ |

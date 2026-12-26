@@ -69,7 +69,7 @@ CM.register("nulltest", root => {
       P.line(S.z, 0, S.z, 0.42, C.amber, 2.4);
       P.text(`z = ${S.z.toFixed(2)}`, S.z, 0.42, C.amber, { dy: -6, align: "center", font: `bold 14px ${C.serif}` });
       ctx.fillStyle = C.ink3; ctx.font = `italic 13px ${C.serif}`;
-      ctx.fillText("black: null distribution N(0, 1). Red: rejection region (area α). Amber: p-value.", 12, 20);
+      ctx.fillText("black: null distribution 𝒩(0, 1). Red: rejection region (area α). Amber: p-value.", 12, 20);
       if (S.alt) { ctx.fillStyle = C.blue; ctx.fillText("blue dashed: the statistic's distribution if the effect is δ. Blue shading: power.", 12, 38); }
     } else {
       const k = S.k, top = Math.max(18, chiCrit() * 1.5, S.x * 1.15), ymax = k <= 2 ? 0.55 : chiPdf(Math.max(k - 2, 0.01), k) * 1.4;

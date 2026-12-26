@@ -3,7 +3,7 @@ CM.register("backprop", root => {
   const { h, stage, colors, ui } = CM;
   const C = colors();
   const ACTS = [
-    { label: "sigmoid", f: z => 1 / (1 + Math.exp(-z)), d: (z, a) => a * (1 - a), tex: "σ'(z) = σ(z)(1 − σ(z))" },
+    { label: "sigmoid", f: z => 1 / (1 + Math.exp(-z)), d: (z, a) => a * (1 - a), tex: "sig′(z) = sig(z)(1 − sig(z))" },
     { label: "tanh", f: Math.tanh, d: (z, a) => 1 - a * a, tex: "tanh'(z) = 1 − tanh²(z)" },
     { label: "ReLU", f: z => Math.max(0, z), d: z => (z > 0 ? 1 : 0), tex: "ReLU'(z) = 1 if z > 0, else 0" },
   ];

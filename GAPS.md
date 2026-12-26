@@ -1269,7 +1269,7 @@ Added on 2026-12-26 from the Phase 6 re-audit. The gap-finder's report is `audit
 - Multivariable: Newton's quadratic convergence needs an invertible Hessian.
 - Quick check: reuse the existing generators where possible.
 
-**G78. Fix the remaining notation clashes (N37–N43 in MATH_AUDIT_2.md).**
+**G78. Fix the remaining notation clashes (N37–N43 in MATH_AUDIT_2.md).** *Done in Phase 6 (owner chose φ = totient, σ = standard deviation, 𝒩).*
 - Type: fix.
 - Changes:
   - totient against homomorphism $\varphi$;

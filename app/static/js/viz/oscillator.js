@@ -1,4 +1,4 @@
-/* Second-order ODEs: m x'' + c x' + k x = 0 as a damped spring. Roots of the characteristic equation decide the motion. */
+/* Second-order ODEs: m x'' + γ x' + k x = 0 as a damped spring. Roots of the characteristic equation decide the motion. */
 CM.register("oscillator", root => {
   const { h, stage, fmt, colors, tex, ui } = CM;
   const C = colors();
@@ -6,7 +6,7 @@ CM.register("oscillator", root => {
 
   const stageEl = h("div", { class: "viz-stage wide" });
   const mk = (label, key, min, max, step) => ui.slider({ label, min, max, step, value: S[key], onInput: v => { S[key] = v; S.t = 0; sync(); } });
-  const mS = mk("m", "m", 0.2, 3, 0.1), cS = mk("c", "c", 0, 6, 0.05), kS = mk("k", "k", 0.2, 10, 0.1), xS = mk("x_0", "x0", -1.5, 1.5, 0.1), vS = mk("v_0", "v0", -4, 4, 0.1);
+  const mS = mk("m", "m", 0.2, 3, 0.1), cS = mk("γ", "c", 0, 6, 0.05), kS = mk("k", "k", 0.2, 10, 0.1), xS = mk("x_0", "x0", -1.5, 1.5, 0.1), vS = mk("v_0", "v0", -4, 4, 0.1);
   const presets = ui.chips([{ label: "Under-damped" }, { label: "Critical" }, { label: "Over-damped" }, { label: "No damping" }], i => {
     S.m = 1; S.k = 4; S.c = [0.4, 4, 7, 0][i]; S.t = 0; [mS, cS, kS].forEach((s, j) => s.set([S.m, S.c, S.k][j])); sync();
   });
@@ -69,7 +69,7 @@ CM.register("oscillator", root => {
     const rootsTex = sol.kind === "under" || sol.kind === "none" ? `r = ${f(sol.r[0])} \\pm ${f(sol.r[1])}i` : sol.kind === "critical" ? `r = ${f(sol.r[0])} \\text{ (repeated)}` : `r_1 = ${f(sol.r[0])},\\; r_2 = ${f(sol.r[1])}`;
     const gen = sol.kind === "under" || sol.kind === "none" ? `x(t) = ${sol.kind === "none" ? "" : `e^{${f(sol.r[0])}t}`}\\big(A\\cos ${f(sol.r[1])}t \\\\ & \\qquad + B\\sin ${f(sol.r[1])}t\\big)` : sol.kind === "critical" ? `x(t) = (A + Bt)\\,e^{${f(sol.r[0])}t}` : `x(t) = Ae^{${f(sol.r[0])}t} \\\\ & \\qquad + Be^{${f(sol.r[1])}t}`;
     const co = v => (Math.abs(v - 1) < 1e-9 ? "" : f(v));
-    tex(formula, `\\begin{aligned} & ${co(m)}r^2 ${c ? `+ ${co(c)}r` : ""} + ${f(k)} = 0 \\\\ & \\Delta = c^2 - 4mk = ${f(disc)} \\\\ & ${rootsTex} \\\\ & ${gen} \\end{aligned}`, true);
+    tex(formula, `\\begin{aligned} & ${co(m)}r^2 ${c ? `+ ${co(c)}r` : ""} + ${f(k)} = 0 \\\\ & \\Delta = \\gamma^2 - 4mk = ${f(disc)} \\\\ & ${rootsTex} \\\\ & ${gen} \\end{aligned}`, true);
     const name = { under: "Under-damped (Δ < 0): complex roots, so it oscillates inside a decaying envelope.", critical: "Critically damped (Δ = 0): the fastest return to rest without overshooting.", over: "Over-damped (Δ > 0): two real negative roots, a slow creep back with no oscillation.", none: "Undamped (c = 0): pure imaginary roots, so it oscillates forever." }[sol.kind];
     readout.innerHTML = `<div>${name}</div>` + (sol.kind === "under" || sol.kind === "none" ? `<div class="k">ω = ${fmt(sol.r[1], 3)} rad/s, period ${fmt(2 * Math.PI / sol.r[1], 3)} s (natural ω₀ = √(k/m) = ${fmt(Math.sqrt(k / m), 3)})</div>` : "");
     st.redraw();

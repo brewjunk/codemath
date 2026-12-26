@@ -128,4 +128,4 @@ Grover's algorithm only halves symmetric strength, which leaves 128 bits or more
 | 3. GAPS Phase 2 (G19–G38) | done, approved (df677f9, 6181987) |
 | 4. GAPS Phase 3 (G39–G56) | done, approved (8d6350c) |
 | 5. GAPS Phase 4 (G57–G61) | done, approved (e9dd1a7); open points in TODO.md |
-| 6. Whole-site re-audit and new backlog | done, awaiting owner review (MATH_AUDIT_2.md; backlog G62–G78 in GAPS.md, Phases 7–9) |
+| 6. Whole-site re-audit and new backlog | done, approved; notation decided (MATH_AUDIT_2.md; backlog G62–G77 in GAPS.md, Phases 7–9) |

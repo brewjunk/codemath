@@ -95,7 +95,7 @@
 | Indicator trick | $E[\text{count}] = \sum P(\text{event}_i)$ |
 | Balls into bins | load factor $\alpha = n/m$; expected empty bins $m(1 - \frac1m)^n$ |
 | Expected collisions | $\binom n2\frac1m$ |
-| Birthday bound | $P(\text{no collision}) \approx e^{-n^2/2m}$; 50% at $n \approx 1.18\sqrt m$ |
+| Birthday bound | $k$ keys in $m$ buckets: $P(\text{no collision}) \approx e^{-k^2/2m}$; 50% at $k \approx 1.18\sqrt m$ |
 | Coupon collector | $E = mH_m \approx m\ln m$ |
 | Randomised quicksort | $P(i, j \text{ compared}) = \frac{2}{j - i + 1}$; $E \approx 2n\ln n$ |
 | Amplification | error $\delta$ per run $\Rightarrow \delta^t$ after $t$ independent runs (one-sided) |

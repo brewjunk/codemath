@@ -20,13 +20,13 @@
 
 | | |
 |---|---|
-| Homomorphism | $\varphi(ab) = \varphi(a)\varphi(b)$; then $\varphi(e) = e$ and $\varphi(a^{-1}) = \varphi(a)^{-1}$ |
-| Kernel, image | $\ker\varphi = \{a : \varphi(a) = e\}$, $\;\operatorname{im}\varphi = \{\varphi(a)\}$, both subgroups |
-| Injective | $\iff \ker\varphi = \{e\}$ |
+| Homomorphism | written $\psi$ here ($\varphi$ is Euler's totient): $\psi(ab) = \psi(a)\psi(b)$; then $\psi(e) = e$ and $\psi(a^{-1}) = \psi(a)^{-1}$ |
+| Kernel, image | $\ker\psi = \{a : \psi(a) = e\}$, $\;\operatorname{im}\psi = \{\psi(a)\}$, both subgroups |
+| Injective | $\iff \ker\psi = \{e\}$ |
 | Isomorphism | bijective homomorphism; preserves element orders and commutativity |
-| First isomorphism theorem | $G/\ker\varphi \cong \operatorname{im}\varphi$; $\;\lvert G\rvert = \lvert\ker\varphi\rvert\,\lvert\operatorname{im}\varphi\rvert$ |
+| First isomorphism theorem | $G/\ker\psi \cong \operatorname{im}\psi$; $\;\lvert G\rvert = \lvert\ker\psi\rvert\,\lvert\operatorname{im}\psi\rvert$ |
 | Examples | $\det$, $\;x \mapsto x \bmod n$, $\;x \mapsto e^x$ ($+ \to \times$), sign of a permutation |
-| $\mathbb Z_n \to \mathbb Z_m$ | fixed by $c = \varphi(1)$ with $nc \equiv 0 \pmod m$; $\gcd(n, m)$ of them |
+| $\mathbb Z_n \to \mathbb Z_m$ | fixed by $c = \psi(1)$ with $nc \equiv 0 \pmod m$; $\gcd(n, m)$ of them |
 
 ## Rings & finite fields
 

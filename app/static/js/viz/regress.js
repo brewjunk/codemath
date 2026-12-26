@@ -129,7 +129,7 @@ CM.register("regress", root => {
       readout.innerHTML = `<div><span class="k">steps</span> ${S.steps} · <span class="k">loss</span> ${fmt(loss(), 4)} (log 2 = 0.693 at w = 0)</div>` +
         `<div><span class="k">accuracy</span> ${(acc * 100).toFixed(0)}% of ${n}</div>` +
         `<div><span class="k">weights</span> w₀ ${fmt(S.w[0], 3)}, w₁ ${fmt(S.w[1], 3)}, w₂ ${fmt(S.w[2], 3)}</div>` +
-        `<div class="k">P(class 1) = σ(w₀ + w₁x₁ + w₂x₂), features scaled to [−1, 1]. Each step moves w against the gradient Σ(p − y)x / n.</div>`;
+        `<div class="k">P(class 1) = sig(w₀ + w₁x₁ + w₂x₂), features scaled to [−1, 1]. Each step moves w against the gradient Σ(p − y)x / n.</div>`;
     }
     st.redraw();
   }

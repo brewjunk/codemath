@@ -6,20 +6,18 @@ Items for the owner to review. Newest first.
 
 The whole-site audit is in MATH_AUDIT_2.md and all 54 findings are fixed.
 
-- [ ] **Approve or trim the new backlog** (GAPS.md, G62–G78, in Phases 7–9):
-  - Phase 7 is the essentials: stable matching, CNF/DNF, descriptive statistics, conditional expectation, tree traversals, and reading-order fixes.
-  - Phase 8 adds depth: QR and projections, norms, the t-test, overfitting, recurrences, PageRank.
-  - Phase 9 is optional.
-- [ ] **Decide the notation clashes** (MATH_AUDIT_2.md N37–N43):
-  - φ (totient or homomorphism);
-  - σ (standard deviation or sigmoid);
-  - H (entropy or Hessian);
-  - 𝒩 or N for the normal distribution;
-  - the others listed there.
-- [ ] **Spot-check the quiz tidy-up.** Every generated question now has "+ −3" rewritten as "− 3", and "1λ" or "1x" shortened to "λ" or "x" (`app/quiz/__init__.py`, `_tidy`).
-- [ ] **Two wording calls the verifiers flagged but you may want to phrase yourself:**
-  - Root-finding: the history of the Babylonian/Heron method.
-  - Limits CS note: sin x/x and `expm1`.
+- [x] Notation, decided by the owner:
+  - φ is Euler's totient only; a homomorphism is now ψ.
+  - σ is standard deviation only; the logistic function is now sig(z), and a general activation is g.
+  - The normal distribution is written 𝒩(μ, σ²) everywhere.
+- [x] The remaining clashes:
+  - damping is γ, so c is only the constant coefficient;
+  - the birthday bound uses k keys in m buckets on the sheet too;
+  - the Lagrange page says its H is entropy, not the Hessian;
+  - Hamming (7,4) and linear [n, k] codes keep their standard names.
+- [x] Backlog G62–G78 approved as listed (Phases 7–9). G78 is now done.
+- [x] Quiz tidy-up covered by `tests/test_quiz_tidy.py`.
+- [x] Kept the verifiers' wording for the Babylonian/Heron history and the sin x/x / `expm1` note.
 
 ## Phase 5 maths review (2026-12-26)
 

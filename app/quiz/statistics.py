@@ -405,9 +405,9 @@ def logistic_probability(rng: random.Random) -> Question:
     z = w0 + w1 * x
     p = 1 / (1 + math.exp(-float(z)))
     return Question(
-        prompt=f"A logistic model has $P(y = 1 \\mid x) = \\sigma({w0} + {_fs(F(w1))}x)$. What is the predicted probability at $x = {x}$?",
+        prompt=f"A logistic model has $P(y = 1 \\mid x) = \\operatorname{{sig}}({w0} + {_fs(F(w1))}x)$. What is the predicted probability at $x = {x}$?",
         kind="number", answer=p, placeholder="3 s.f., e.g. 0.731",
-        solution=(f"$z = {w0} + {_fs(F(w1))} \\cdot {x} = {_fs(F(z))}$, so $p = \\sigma(z) = \\dfrac{{1}}{{1 + e^{{-z}}}} {_APPROX} {p:.4f}$. "
+        solution=(f"$z = {w0} + {_fs(F(w1))} \\cdot {x} = {_fs(F(z))}$, so $p = \\operatorname{{sig}}(z) = \\dfrac{{1}}{{1 + e^{{-z}}}} {_APPROX} {p:.4f}$. "
                   + (f"{'Above' if p > 0.5 else 'Below'} $\\tfrac12$, so the model predicts class ${1 if p > 0.5 else 0}$." if z != 0 else "Exactly $\\tfrac12$: the point is on the decision boundary.")),
     )
 
@@ -418,7 +418,7 @@ def logistic_boundary(rng: random.Random) -> Question:
     w1 = rng.choice([F(1, 2), 1, 2, F(3, 2), 3])
     xb = F(-w0) / F(w1)
     return Question(
-        prompt=f"At what value of $x$ does the logistic model $P(y = 1) = \\sigma({w0} + {_fs(F(w1))}x)$ switch its prediction from class $0$ to class $1$?",
+        prompt=f"At what value of $x$ does the logistic model $P(y = 1) = \\operatorname{{sig}}({w0} + {_fs(F(w1))}x)$ switch its prediction from class $0$ to class $1$?",
         kind="number", answer=xb, placeholder="a number",
         solution=f"The boundary is where $p = \\tfrac12$, i.e. where $z = 0$: ${w0} + {_fs(F(w1))}x = 0$, so $x = {_fs(xb)}$.",
     )

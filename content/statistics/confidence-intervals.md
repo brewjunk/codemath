@@ -15,7 +15,7 @@ $$\text{estimate} \;\pm\; (\text{critical value}) \times (\text{standard error})
 
 ## The mean, with $\sigma$ known
 
-If $X_1, \dots, X_n$ are Normal (or $n$ is large enough for the central limit theorem), then $\bar X \sim N(\mu, \sigma^2/n)$, so
+If $X_1, \dots, X_n$ are Normal (or $n$ is large enough for the central limit theorem), then $\bar X \sim \mathcal N(\mu, \sigma^2/n)$, so
 
 $$P\left(-z^* \le \frac{\bar X - \mu}{\sigma/\sqrt n} \le z^*\right) = 1 - \alpha.$$
 

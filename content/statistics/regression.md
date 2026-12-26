@@ -44,9 +44,9 @@ The same answer comes from setting the [gradient](/multivariable/matrix-calculus
 
 ## Classification: logistic regression
 
-To predict a yes/no label $y \in \{0, 1\}$, a line is the wrong shape: its predictions run past $0$ and $1$. Instead, model the **probability** with the **sigmoid** $\sigma(z) = \dfrac{1}{1 + e^{-z}}$, which squashes any number into $(0, 1)$:
+To predict a yes/no label $y \in \{0, 1\}$, a line is the wrong shape: its predictions run past $0$ and $1$. Instead, model the **probability** with the **sigmoid** $\operatorname{sig}(z) = \dfrac{1}{1 + e^{-z}}$, which squashes any number into $(0, 1)$:
 
-$$P(y = 1 \mid \mathbf x) = \sigma(w_0 + w_1x_1 + \dots + w_dx_d).$$
+$$P(y = 1 \mid \mathbf x) = \operatorname{sig}(w_0 + w_1x_1 + \dots + w_dx_d).$$
 
 Equivalently, the **log-odds** $\ln\dfrac{p}{1 - p}$ is linear in $\mathbf x$. The **decision boundary** $p = \tfrac12$ is where $w_0 + \mathbf w \cdot \mathbf x = 0$: a straight line (or plane). Logistic regression is a linear classifier.
 
@@ -59,8 +59,8 @@ There's no closed form, but $L$ is [convex](/multivariable/taylor-convexity), so
 <div class="example" markdown="1">
 #### Using a fitted model
 
-1. A spam filter has $P(\text{spam}) = \sigma(-3 + 0.8x)$, where $x$ is the number of suspicious words.
-2. For $x = 5$: $z = -3 + 4 = 1$, so $p = \sigma(1) = \dfrac{1}{1 + e^{-1}} \approx 0.731$. Classify as spam.
+1. A spam filter has $P(\text{spam}) = \operatorname{sig}(-3 + 0.8x)$, where $x$ is the number of suspicious words.
+2. For $x = 5$: $z = -3 + 4 = 1$, so $p = \operatorname{sig}(1) = \dfrac{1}{1 + e^{-1}} \approx 0.731$. Classify as spam.
 3. The boundary is $-3 + 0.8x = 0$, at $x = 3.75$. Each extra word adds $0.8$ to the log-odds, so it multiplies the odds by $e^{0.8} \approx 2.23$.
 </div>
 

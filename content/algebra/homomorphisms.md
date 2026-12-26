@@ -7,16 +7,16 @@ quiz: true
 
 ## Maps that respect the operation
 
-A **homomorphism** from a [group](/algebra/groups) $G$ to a group $H$ is a function $\varphi: G \to H$ with
+A **homomorphism** from a [group](/algebra/groups) $G$ to a group $H$ is a function $\psi: G \to H$ with
 
-$$\varphi(ab) = \varphi(a)\,\varphi(b) \qquad \text{for all } a, b \in G.$$
+$$\psi(ab) = \psi(a)\,\psi(b) \qquad \text{for all } a, b \in G.$$
 
 On the left, the product is taken in $G$; on the right, in $H$. Combining then mapping gives the same answer as mapping then combining. In the interactive the two tables are exactly these two sides, and any cell where they disagree turns red.
 
 The rule has two quick consequences:
 
-- **The identity goes to the identity.** $\varphi(e) = \varphi(ee) = \varphi(e)\varphi(e)$; multiply both sides by $\varphi(e)^{-1}$ to get $\varphi(e) = e_H$.
-- **Inverses go to inverses.** $\varphi(a)\varphi(a^{-1}) = \varphi(aa^{-1}) = \varphi(e) = e_H$, so $\varphi(a^{-1}) = \varphi(a)^{-1}$.
+- **The identity goes to the identity.** $\psi(e) = \psi(ee) = \psi(e)\psi(e)$; multiply both sides by $\psi(e)^{-1}$ to get $\psi(e) = e_H$.
+- **Inverses go to inverses.** $\psi(a)\psi(a^{-1}) = \psi(aa^{-1}) = \psi(e) = e_H$, so $\psi(a^{-1}) = \psi(a)^{-1}$.
 
 Examples, with the operations written out:
 
@@ -36,11 +36,11 @@ Note that $e^x$ turns addition into multiplication, and its inverse $\ln$ turns 
 
 The **kernel** is everything that lands on the identity, and the **image** is everything that gets hit:
 
-$$\ker\varphi = \{a \in G : \varphi(a) = e_H\}, \qquad \operatorname{im}\varphi = \{\varphi(a) : a \in G\}.$$
+$$\ker\psi = \{a \in G : \psi(a) = e_H\}, \qquad \operatorname{im}\psi = \{\psi(a) : a \in G\}.$$
 
 Both are subgroups (of $G$ and $H$ respectively). The kernel measures how much information the map throws away:
 
-**$\varphi$ is injective exactly when $\ker\varphi = \{e\}$.** If $\varphi(a) = \varphi(b)$, then $\varphi(ab^{-1}) = \varphi(a)\varphi(b)^{-1} = e_H$, so $ab^{-1}$ is in the kernel. With a trivial kernel that forces $a = b$. Conversely, if $\varphi$ is injective, only $e$ can map to $\varphi(e) = e_H$, so the kernel is $\{e\}$.
+**$\psi$ is injective exactly when $\ker\psi = \{e\}$.** If $\psi(a) = \psi(b)$, then $\psi(ab^{-1}) = \psi(a)\psi(b)^{-1} = e_H$, so $ab^{-1}$ is in the kernel. With a trivial kernel that forces $a = b$. Conversely, if $\psi$ is injective, only $e$ can map to $\psi(e) = e_H$, so the kernel is $\{e\}$.
 
 ## Isomorphism
 
@@ -49,7 +49,7 @@ An **isomorphism** is a bijective homomorphism. If one exists, $G \cong H$: the 
 <div class="example" markdown="1">
 #### $\mathbb Z_4 \cong \mathbb Z_5^*$, but $\mathbb Z_4 \not\cong V_4$
 
-1. $\varphi(x) = 2^x \bmod 5$ sends $0, 1, 2, 3$ to $1, 2, 4, 3$. It is a bijection onto $\mathbb Z_5^* = \{1, 2, 3, 4\}$.
+1. $\psi(x) = 2^x \bmod 5$ sends $0, 1, 2, 3$ to $1, 2, 4, 3$. It is a bijection onto $\mathbb Z_5^* = \{1, 2, 3, 4\}$.
 2. It's a homomorphism, because $2^{a + b} = 2^a\cdot 2^b$ and $2^4 \equiv 1 \pmod 5$ (so working mod $4$ in the exponent is fine). So $\mathbb Z_4 \cong \mathbb Z_5^*$. Choose *2ˣ mod 5* in the interactive.
 3. In $\mathbb Z_4$ the element $1$ has order $4$. In the Klein group $V_4$ every element squares to $e$, so no element has order $4$.
 4. An isomorphism preserves orders, so no bijection $\mathbb Z_4 \to V_4$ can be a homomorphism. Try re-aiming the arrows of *ℤ₄ → V₄*: as long as the four arrows hit four different elements, some cells always stay red.
@@ -57,9 +57,9 @@ An **isomorphism** is a bijective homomorphism. If one exists, $G \cong H$: the 
 
 ## The first isomorphism theorem
 
-A homomorphism identifies elements of $G$ that differ by something in the kernel. In fact $\varphi(a) = \varphi(b)$ exactly when $a$ and $b$ lie in the same coset of $\ker\varphi$. So the cosets of the kernel correspond one-to-one with the elements of the image:
+A homomorphism identifies elements of $G$ that differ by something in the kernel. In fact $\psi(a) = \psi(b)$ exactly when $a$ and $b$ lie in the same coset of $\ker\psi$. So the cosets of the kernel correspond one-to-one with the elements of the image:
 
-$$G/\ker\varphi \;\cong\; \operatorname{im}\varphi, \qquad\text{so for finite } G,\quad \lvert G\rvert = \lvert\ker\varphi\rvert\cdot\lvert\operatorname{im}\varphi\rvert.$$
+$$G/\ker\psi \;\cong\; \operatorname{im}\psi, \qquad\text{so for finite } G,\quad \lvert G\rvert = \lvert\ker\psi\rvert\cdot\lvert\operatorname{im}\psi\rvert.$$
 
 (For finite groups, the counting version is [Lagrange's theorem](/algebra/groups) applied to the kernel.)
 
@@ -69,7 +69,7 @@ $$G/\ker\varphi \;\cong\; \operatorname{im}\varphi, \qquad\text{so for finite } 
 1. It is a homomorphism $\mathbb Z_6 \to \mathbb Z_3$, because $3$ divides $6$: reducing mod $6$ then mod $3$ is the same as reducing mod $3$.
 2. The kernel is $\{0, 3\}$, the elements that are multiples of $3$.
 3. The cosets of the kernel are $\{0, 3\}$, $\{1, 4\}$ and $\{2, 5\}$. They map to $0$, $1$ and $2$.
-4. $\lvert\mathbb Z_6\rvert / \lvert\ker\varphi\rvert = 6/2 = 3 = \lvert\mathbb Z_3\rvert$, so the map is onto.
+4. $\lvert\mathbb Z_6\rvert / \lvert\ker\psi\rvert = 6/2 = 3 = \lvert\mathbb Z_3\rvert$, so the map is onto.
 </div>
 
 !!! idea "Key idea"

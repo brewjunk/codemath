@@ -11,7 +11,7 @@ A **linear second-order ODE with constant coefficients** has the form
 
 $$a\,y'' + b\,y' + c\,y = g(t).$$
 
-It is **homogeneous** if $g = 0$. The classic example is a mass on a spring: $m\,x'' + c\,x' + k\,x = 0$, where $m$ is the mass, $c$ the damping (friction) and $k$ the spring stiffness. Newton's second law, $F = ma$, says the acceleration $x''$ is driven by the spring force $-kx$ and the friction $-cx'$. (Matching it to the general form, $a = m$, $b = c$ and the general form's $c$ is $k$, so the discriminant below is $c^2 - 4mk$.)
+It is **homogeneous** if $g = 0$. The classic example is a mass on a spring: $m\,x'' + \gamma\,x' + k\,x = 0$, where $m$ is the mass, $\gamma$ the damping (friction) and $k$ the spring stiffness. Newton's second law, $F = ma$, says the acceleration $x''$ is driven by the spring force $-kx$ and the friction $-cx'$. (Matching it to the general form, $a = m$, $b = c$ and the general form's $c$ is $k$, so the discriminant below is $c^2 - 4mk$.)
 
 ## The characteristic equation
 

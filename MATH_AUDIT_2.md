@@ -70,13 +70,13 @@ A zero term in a worked sum, such as $9 + 25 + 4 + 0$, is deliberate and was lef
 | N34 | First-order ODE: $P, Q, t$ on the sheet; $p, q, x$ in the lesson | fixed: $p, q, x$ |
 | N35 | $\kappa(A)$ pointed to Matrix algebra, which doesn't define it | fixed: points to SVD & PCA, as $\sigma_1/\sigma_n$ |
 | N36 | Rational-root letters ($p/q$ clashing with $p(x)$); $r, \theta$ against $R, \phi$ for general roots | fixed |
-| N37 | $\varphi$ is both Euler's totient and a homomorphism (both on the Algebra sheet) | open, G78 |
-| N38 | $\sigma$ is both a standard deviation and the sigmoid (Statistics) | open, G78 |
-| N39 | $H$ is both entropy (Lagrange) and the Hessian, on neighbouring pages | open, G78 |
-| N40 | $c$ is both damping and the constant term in second-order ODEs | open, G78 |
-| N41 | $\mathcal N(\mu, \sigma^2)$ in Probability and $N(\mu, \sigma^2)$ in Statistics | open, G78 |
-| N42 | Birthday problem: $k$ keys in the lesson, $n$ on the sheet | open, G78 |
-| N43 | Codes: $(7,4)$ mixed with $[n, k]$; $\mathbb F_2$ against $\mathbb Z_2$/GF(2); $\mathbb Z_n^\times$ in one visualiser | open, G78 |
+| N37 | $\varphi$ is both Euler's totient and a homomorphism (both on the Algebra sheet) | fixed: homomorphisms are now $\psi$; $\varphi$ is only the totient |
+| N38 | $\sigma$ is both a standard deviation and the sigmoid (Statistics) | fixed: the logistic function is $\operatorname{sig}$, an activation is $g$ |
+| N39 | $H$ is both entropy (Lagrange) and the Hessian, on neighbouring pages | fixed: the Lagrange page says its $H$ is entropy |
+| N40 | $c$ is both damping and the constant term in second-order ODEs | fixed: damping is $\gamma$ |
+| N41 | $\mathcal N(\mu, \sigma^2)$ in Probability and $N(\mu, \sigma^2)$ in Statistics | fixed: $\mathcal N$ everywhere |
+| N42 | Birthday problem: $k$ keys in the lesson, $n$ on the sheet | fixed: $k$ keys everywhere |
+| N43 | Codes: $(7,4)$ mixed with $[n, k]$; $\mathbb F_2$ against $\mathbb Z_2$/GF(2); $\mathbb Z_n^\times$ in one visualiser | kept: Hamming(7,4) and $[n, k]$ are both standard names; $\mathbb Z_n^*$ is used |
 | N44 | Machine epsilon is $2^{-52}$ here and $2^{-53}$ in Higham/LAPACK | accepted: the site's convention is stated, with $u = \varepsilon/2$ |
 
 ## Teaching gaps

@@ -58,11 +58,11 @@ The **Hessian** collects the second partials: $H_{ij} = \frac{\partial^2 f}{\par
 
 ## Backpropagation
 
-A neural network is a long composition: $\mathbf z = W_1\mathbf x + \mathbf b_1$, then $\mathbf h = \sigma(\mathbf z)$, then $\hat y = \mathbf v^{\mathsf T}\mathbf h + b_2$, then $L = \tfrac12(\hat y - y)^2$. Training needs $\partial L / \partial(\text{every weight})$. **Backpropagation** is the chain rule evaluated from the loss backwards, storing each intermediate gradient so that it's computed once:
+A neural network is a long composition: $\mathbf z = W_1\mathbf x + \mathbf b_1$, then $\mathbf h = g(\mathbf z)$ for an activation function $g$ (such as the sigmoid or ReLU), then $\hat y = \mathbf v^{\mathsf T}\mathbf h + b_2$, then $L = \tfrac12(\hat y - y)^2$. Training needs $\partial L / \partial(\text{every weight})$. **Backpropagation** is the chain rule evaluated from the loss backwards, storing each intermediate gradient so that it's computed once:
 
-$$\frac{\partial L}{\partial \hat y} = \hat y - y, \quad \frac{\partial L}{\partial \mathbf v} = \frac{\partial L}{\partial \hat y}\mathbf h, \quad \frac{\partial L}{\partial \mathbf h} = \frac{\partial L}{\partial \hat y}\mathbf v, \quad \frac{\partial L}{\partial \mathbf z} = \frac{\partial L}{\partial \mathbf h} \odot \sigma'(\mathbf z), \quad \frac{\partial L}{\partial W_1} = \frac{\partial L}{\partial \mathbf z}\,\mathbf x^{\mathsf T}.$$
+$$\frac{\partial L}{\partial \hat y} = \hat y - y, \quad \frac{\partial L}{\partial \mathbf v} = \frac{\partial L}{\partial \hat y}\mathbf h, \quad \frac{\partial L}{\partial \mathbf h} = \frac{\partial L}{\partial \hat y}\mathbf v, \quad \frac{\partial L}{\partial \mathbf z} = \frac{\partial L}{\partial \mathbf h} \odot g'(\mathbf z), \quad \frac{\partial L}{\partial W_1} = \frac{\partial L}{\partial \mathbf z}\,\mathbf x^{\mathsf T}.$$
 
-Here $\odot$ multiplies entry by entry, because $\sigma$ acts on each entry separately: its Jacobian is diagonal. Step through these in the interactive, and compare backprop's $\partial L/\partial w_{11}$ with a finite-difference estimate.
+Here $\odot$ multiplies entry by entry, because $g$ acts on each entry separately: its Jacobian is diagonal. Step through these in the interactive, and compare backprop's $\partial L/\partial w_{11}$ with a finite-difference estimate.
 
 <div class="example" markdown="1">
 #### Backprop by hand

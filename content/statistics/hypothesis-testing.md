@@ -20,7 +20,7 @@ It's proof by contradiction, softened by probability: if $H_0$ were true, data l
 
 For a mean with known $\sigma$ (or a large sample), under $H_0: \mu = \mu_0$,
 
-$$z = \frac{\bar x - \mu_0}{\sigma/\sqrt n} \sim N(0, 1).$$
+$$z = \frac{\bar x - \mu_0}{\sigma/\sqrt n} \sim \mathcal N(0, 1).$$
 
 A **two-sided** test ($H_1: \mu \ne \mu_0$) counts both tails: $p = 2\,(1 - \Phi(|z|))$. A **one-sided** test ($H_1: \mu > \mu_0$) counts one: $p = 1 - \Phi(z)$. Drag the statistic in the interactive and watch the amber p-value area change.
 
