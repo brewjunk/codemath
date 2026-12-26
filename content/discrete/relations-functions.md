@@ -7,7 +7,7 @@ quiz: true
 
 ## Relations
 
-A **relation** $R$ on a set $A$ is any set of ordered pairs from $A \times A$. Write $a \mathrel R b$ when $(a, b) \in R$. Examples are "$\le$", "divides", "is congruent mod 2" and "is friends with".
+A **relation** $R$ on a set $A$ is any set of ordered pairs from $A \times A$. Write $a \mathrel R b$ when $(a, b) \in R$. Examples are "$\le$", "divides", "is congruent mod 2" and "is friends with". More generally, a relation **from $A$ to $B$** is any subset of $A \times B$.
 
 There are three equivalent ways to show one:
 

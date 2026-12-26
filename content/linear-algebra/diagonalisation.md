@@ -14,7 +14,7 @@ $$A = PDP^{-1}.$$
 **In words:** change to the eigenbasis ($P^{-1}$), where $A$ just scales each axis ($D$), then change back ($P$). In the eigenbasis, a complicated matrix becomes a list of numbers.
 
 !!! idea "Key idea"
-    Powers become easy: $A^k = PD^kP^{-1}$, and $D^k$ just raises each diagonal entry to the $k$-th power. For large $k$, the eigenvalue of **largest absolute value** dominates, so $A^k\mathbf v$ swings round to line up with its eigenvector (provided $\mathbf v$ has some component along it).
+    Powers become easy: $A^k = PD^kP^{-1}$, and $D^k$ just raises each diagonal entry to the $k$-th power. For large $k$, if one eigenvalue is **strictly largest in absolute value**, it dominates, so $A^k\mathbf v$ swings round to line up with its eigenvector (provided $\mathbf v$ has some component along it). With a tie, such as eigenvalues $1$ and $-1$, it can oscillate for ever.
 
 Switch the interactive to *Matrix powers* and step. For almost any starting $\mathbf v$, $A^k\mathbf v$ aligns with the green eigenvector for $\lambda_1$.
 

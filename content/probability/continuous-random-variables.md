@@ -41,7 +41,7 @@ $$E[X] = \int_{-\infty}^{\infty} x f(x)\,dx, \qquad \operatorname{Var}(X) = E[X^
 |---|---|---|---|---|
 | Uniform$(a, b)$ | $\frac{1}{b - a}$ on $[a, b]$ | $\frac{a + b}{2}$ | $\frac{(b - a)^2}{12}$ | "no idea where in the interval" |
 | Exponential$(\lambda)$ | $\lambda e^{-\lambda x}$, $x \ge 0$ | $\frac1\lambda$ | $\frac{1}{\lambda^2}$ | waiting time for a rate-$\lambda$ event |
-| Normal $\mathcal N(\mu, \sigma^2)$ | $\frac{1}{\sigma\sqrt{2\pi}}e^{-(x - \mu)^2/2\sigma^2}$ | $\mu$ | $\sigma^2$ | sums of many small effects |
+| Normal $\mathcal N(\mu, \sigma^2)$ | $\frac{1}{\sigma\sqrt{2\pi}}e^{-(x - \mu)^2/(2\sigma^2)}$ | $\mu$ | $\sigma^2$ | sums of many small effects |
 
 The exponential CDF has a closed form, $F(x) = 1 - e^{-\lambda x}$, so $P(X > t) = e^{-\lambda t}$. It's the continuous cousin of the geometric distribution, and it's **memoryless**:
 
@@ -58,7 +58,7 @@ $$P(X > s + t \mid X > s) = \frac{e^{-\lambda(s + t)}}{e^{-\lambda s}} = e^{-\la
 
 ## Normal tables
 
-The normal CDF has no formula, so it's tabulated for the standard normal $Z \sim \mathcal N(0, 1)$ as $\Phi(z) = P(Z \le z)$. To use the table, standardise with $z = \frac{x - \mu}{\sigma}$. Symmetry gives the negative values: $\Phi(-z) = 1 - \Phi(z)$.
+The normal CDF has no closed form in elementary functions, so it's tabulated for the standard normal $Z \sim \mathcal N(0, 1)$ as $\Phi(z) = P(Z \le z)$. To use the table, standardise with $z = \frac{x - \mu}{\sigma}$. Symmetry gives the negative values: $\Phi(-z) = 1 - \Phi(z)$.
 
 | $z$ | $0.5$ | $1$ | $1.5$ | $1.645$ | $1.96$ | $2$ | $2.5$ | $3$ |
 |---|---|---|---|---|---|---|---|---|

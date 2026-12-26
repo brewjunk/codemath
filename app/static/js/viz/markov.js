@@ -104,14 +104,14 @@ CM.register("markov", root => {
       const x = dist(S.n), pi = stationary();
       tex(formula, `\\begin{aligned} T &= \\begin{pmatrix}${ch.P.map(r => r.map(f).join(" & ")).join("\\\\")}\\end{pmatrix} \\\\ \\pi T &= \\pi \\\\ \\pi &\\approx (${pi.map(v => fmt(v, 2)).join(",\\ ")}) \\end{aligned}`, true);
       const gap = Math.max(...x.map((v, i) => Math.abs(v - pi[i])));
-      readout.innerHTML = `<div><span class="k">x${sub(S.n)} = x₀Pⁿ</span> (${x.map(v => fmt(v, 3)).join(", ")})</div>` +
+      readout.innerHTML = `<div><span class="k">x${sub(S.n)} = x₀Tⁿ</span> (${x.map(v => fmt(v, 3)).join(", ")})</div>` +
         `<div><span class="k">distance to steady state</span> ${gap.toExponential(2)}</div>` +
         `<div class="k">Green marks: the stationary distribution π, the left eigenvector for λ = 1. Every start converges to it.</div>`;
     } else {
       const [[l1, e1], [l2, e2]] = eig2(S.A), n1 = Math.hypot(...e1), n2 = Math.hypot(...e2);
       tex(formula, `\\begin{aligned} A &= \\begin{pmatrix}${S.A.map(r => r.map(f).join(" & ")).join("\\\\")}\\end{pmatrix} = PDP^{-1} \\\\ D &= \\begin{pmatrix}${f(l1)} & 0\\\\ 0 & ${f(l2)}\\end{pmatrix},\\; P = \\begin{pmatrix}${f(e1[0] / n1)} & ${f(e2[0] / n2)}\\\\ ${f(e1[1] / n1)} & ${f(e2[1] / n2)}\\end{pmatrix} \\\\ A^k &= PD^kP^{-1},\\quad D^k = \\text{diag}(${f(l1)}^k, ${f(l2)}^k) \\end{aligned}`, true);
       readout.innerHTML = `<div><span class="k">k</span> ${S.k}  <span class="k">λ₁ᵏ</span> ${fmt(l1 ** S.k, 4)}  <span class="k">λ₂ᵏ</span> ${fmt(l2 ** S.k, 4)}</div>` +
-        `<div class="k">Write v = c₁e₁ + c₂e₂. Then Aᵏv = c₁λ₁ᵏe₁ + c₂λ₂ᵏe₂, and the λ₁ term dominates. That's the idea behind power iteration and PageRank.</div>` +
+        `<div class="k">Write v = c₁e₁ + c₂e₂. Then Aᵏv = c₁λ₁ᵏe₁ + c₂λ₂ᵏe₂, and the λ₁ term dominates (when |λ₁| is strictly the largest). That's the idea behind power iteration and PageRank.</div>` +
         (Math.abs(l1 - 1) < 1e-9 ? `<div style="color:var(--v-green)">λ₁ = 1: Aᵏv converges to a fixed vector on the green line (a steady state).</div>` : l1 < 1 ? `<div class="k">All |λ| < 1, so Aᵏv → 0.</div>` : "");
     }
     st.redraw();

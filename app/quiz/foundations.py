@@ -20,12 +20,14 @@ def composition(rng: random.Random) -> Question:
     fg = a * g + b
     f_tex = f"{a}x" + (f" {_signed(b)}" if b else "")
     g_tex = "x^2" + (f" {_signed(c)}" if c else "")
+    csig = f" {_signed(c)}" if c else ""
+    bsig = f" {_signed(b)}" if b else ""
+    gp = f"({g})" if g < 0 else str(g)
     return Question(
         prompt=f"Let $f(x) = {f_tex}$ and $g(x) = {g_tex}$. Find $(f\\circ g)({n})$.",
         kind="number", answer=fg, placeholder="value",
-        solution=(f"Work inside out: $g({n}) = ({n})^2 {_signed(c)} = {g}$, then "
-                  f"$f({g}) = {a}\\cdot {g} {_signed(b)} = {fg}$." if c else
-                  f"Work inside out: $g({n}) = ({n})^2 = {g}$, then $f({g}) = {a}\\cdot{g} {_signed(b)} = {fg}$."),
+        solution=(f"Work inside out: $g({n}) = ({n})^2{csig} = {g}$, then "
+                  f"$f({g}) = {a}\\cdot {gp}{bsig} = {fg}$."),
     )
 
 
@@ -325,7 +327,7 @@ def geometric_sum(rng: random.Random) -> Question:
 
 @quiz("sequences-sums")
 def sigma_eval(rng: random.Random) -> Question:
-    p, q = rng.randint(1, 5), rng.randint(-6, 6)
+    p, q = rng.randint(1, 5), rng.choice([q for q in range(-6, 7) if q])
     n = rng.randint(5, 20)
     s = p * n * (n + 1) // 2 + q * n
     return Question(

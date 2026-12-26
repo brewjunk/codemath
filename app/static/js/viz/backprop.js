@@ -113,7 +113,7 @@ CM.register("backprop", root => {
     readout.innerHTML = `<div><span class="k">loss</span> ${g.L.toFixed(6)}</div>` +
       `<div><span class="k">∂L/∂w₁₁</span> backprop ${g.dW1[0][0].toFixed(6)} · finite difference ${num.toFixed(6)}</div>` +
       `<div><span class="k">activation</span> ${A.tex}</div>` +
-      `<div class="k">Backprop is the chain rule applied right to left, reusing each ∂L/∂node once: one backward pass costs about as much as one forward pass.</div>`;
+      `<div class="k">Backprop is the chain rule applied right to left, reusing each ∂L/∂node once: one backward pass costs only a small constant multiple of one forward pass.</div>`;
     st.redraw();
   }
   sync();

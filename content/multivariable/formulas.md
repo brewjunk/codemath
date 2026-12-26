@@ -44,7 +44,7 @@
 | Condition | at an optimum of $f$ on $g = c$: $\nabla f = \lambda\nabla g$ and $g = c$ |
 | Lagrangian | $\mathcal L = f - \lambda(g - c)$; set every partial derivative to $0$ |
 | Shadow price | $\lambda = \dfrac{d f^*}{dc}$: how the best value changes as the constraint loosens |
-| Quadratic form on the unit circle | for symmetric $A$: max and min of $\mathbf x^{\mathsf T}A\mathbf x$ with $\lVert\mathbf x\rVert = 1$ are $\lambda_{\max}, \lambda_{\min}$ |
+| Quadratic form on the unit sphere | for symmetric $A$: max and min of $\mathbf x^{\mathsf T}A\mathbf x$ with $\lVert\mathbf x\rVert = 1$ are $\lambda_{\max}, \lambda_{\min}$ |
 
 ## Multiple integrals
 

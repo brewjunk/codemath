@@ -196,7 +196,7 @@ CM.register("matrix", (root, opts = {}) => {
     if (updateInputs) cells.forEach((c, k) => { if (document.activeElement !== c) c.value = fmt(m[k], 2).replace("−", "-"); });
     const av = apply(m, S.v), e = eigen(m);
     const eigTxt = e.complex
-      ? `<span class="k">λ</span> ${fmt(e.re)} ± ${fmt(e.im)}i <span class="k">(no real eigenvectors: a rotation)</span>`
+      ? `<span class="k">λ</span> ${fmt(e.re)} ± ${fmt(e.im)}i <span class="k">(no real eigenvectors: every direction gets turned)</span>`
       : `<span class="k">λ</span> ${[...new Set(e.vals.map(v => fmt(v)))].join(", ")}`;
     readout.innerHTML =
       `<div><span class="k">det A</span> = ${fmt(det)}${det === 0 || Math.abs(det) < 1e-9 ? ' <span class="k">(collapses!)</span>' : det < 0 ? ' <span class="k">(flips)</span>' : ""}</div>` +

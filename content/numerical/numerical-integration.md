@@ -61,7 +61,7 @@ This is $(b - a)$ times the sample mean of $f(U)$, so it is **unbiased**. By the
 
 $$\mathrm{SE} = (b - a)\,\frac{\sigma}{\sqrt n}, \qquad \sigma^2 = \operatorname{Var} f(U).$$
 
-That's only $O(n^{-1/2})$: to get one more correct digit you need **100 times** as many samples. In one dimension it's hopeless against Simpson. But the rate **doesn't depend on the dimension**. A grid rule in $d$ dimensions needs $n^d$ points, while Monte Carlo still needs only $n$ for the same standard error. Against the trapezoid rule Monte Carlo wins above about $4$ dimensions (around $8$ against Simpson), which is why it rules in physics, finance and graphics.
+That's only $O(n^{-1/2})$: to get one more correct digit you need **100 times** as many samples. In one dimension it's hopeless against Simpson. But the rate **doesn't depend on the dimension**. A grid with $n$ points per axis in $d$ dimensions uses $N = n^d$ points, and its error is $O(N^{-2/d})$ for the trapezoid rule ($O(N^{-4/d})$ for Simpson). Monte Carlo's error with $N$ samples is $O(N^{-1/2})$ in any dimension. Against the trapezoid rule Monte Carlo wins above about $4$ dimensions (around $8$ against Simpson), which is why it rules in physics, finance and graphics.
 
 <div class="example" markdown="1">
 #### How many samples?

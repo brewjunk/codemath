@@ -114,4 +114,4 @@ Some integrals have **no elementary antiderivative** at all: $\int e^{-x^2}dx$ (
     Partial fractions need the degree of the numerator to be **less than** the degree of the denominator. If it isn't, do polynomial long division first.
 
 !!! cs "Why CS cares"
-    Computer algebra systems such as SymPy and Mathematica decide integrability with the Risch algorithm, a systematic version of these pattern-matching techniques. Partial fractions also appear in solving recurrences with generating functions, which is how you derive closed forms like Binet's formula for Fibonacci numbers.
+    Computer algebra systems such as SymPy and Mathematica combine these pattern-matching techniques with partial implementations of the Risch algorithm, a procedure that decides whether an elementary antiderivative exists. Partial fractions also appear in solving recurrences with generating functions, which is how you derive closed forms like Binet's formula for Fibonacci numbers.

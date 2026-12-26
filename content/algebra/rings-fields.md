@@ -11,7 +11,7 @@ A **ring** $(R, +, \times)$ has two operations:
 
 - $(R, +)$ is an abelian group, with identity $0$;
 - $\times$ is associative and has an identity $1$ (on this site, rings always have a $1$);
-- multiplication **distributes** over addition: $a(b + c) = ab + ac$.
+- multiplication **distributes** over addition on both sides: $a(b + c) = ab + ac$ and $(a + b)c = ac + bc$.
 
 Examples: $\mathbb Z$; $\mathbb Z_n$; polynomials $\mathbb R[x]$; $n\times n$ matrices, which form a non-commutative ring. A ring needn't have multiplicative inverses.
 
@@ -22,7 +22,7 @@ Examples: $\mathbb Z$; $\mathbb Z_n$; polynomials $\mathbb R[x]$; $n\times n$ ma
 A **field** is a commutative ring with $1 \ne 0$ in which every **nonzero** element has a multiplicative inverse. You can add, subtract, multiply and divide (except by zero). Examples: $\mathbb Q$, $\mathbb R$ and $\mathbb C$, but not $\mathbb Z$.
 
 !!! idea "Key idea"
-    $\mathbb Z_n$ is a field **if and only if $n$ is prime.** If $n = ab$ is composite, then $a$ and $b$ are zero divisors. If $p$ is prime, Bézout gives every $a \not\equiv 0$ an inverse, since $\gcd(a, p) = 1$. Slide $n$ in the interactive and watch the red zero divisors appear and disappear.
+    $\mathbb Z_n$ is a field **if and only if $n$ is prime.** If $n = ab$ with $1 < a, b < n$, then $a$ and $b$ are zero divisors. If $p$ is prime, Bézout gives every $a \not\equiv 0$ an inverse, since $\gcd(a, p) = 1$. Slide $n$ in the interactive and watch the red zero divisors appear and disappear.
 
 ## Polynomials over a field
 

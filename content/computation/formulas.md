@@ -22,7 +22,7 @@
 | Kleene's theorem | regular $\iff$ some DFA $\iff$ some NFA $\iff$ some regex |
 | Thompson NFA | $O(\lvert R\rvert)$ states; matching in $O(\lvert R\rvert \cdot \lvert w\rvert)$ time |
 | Pumping lemma | $L$ regular $\Rightarrow \exists p$: every $s \in L$, $\lvert s\rvert \ge p$, splits as $xyz$ with $\lvert xy\rvert \le p$, $\lvert y\rvert \ge 1$, $xy^iz \in L$ for all $i \ge 0$ |
-| Not regular | $a^nb^n$, $ww$, $a^{n^2}$, balanced brackets |
+| Not regular | $a^nb^n$, $ww$ ($w \in \{a, b\}^*$), $a^{n^2}$, balanced brackets |
 
 ## Context-free grammars
 
@@ -34,7 +34,7 @@
 | Ambiguous | some string has two or more parse trees (leftmost derivations) |
 | Precedence grammar | $E \to E + T \mid T$, $\;T \to T * F \mid F$, $\;F \to (E) \mid a$ |
 | Trees for $a + \dots + a$ ($k$ terms) | Catalan $C_{k-1} = \frac1k\binom{2k-2}{k-1}$ |
-| Chomsky normal form | $A \to BC$ or $A \to a$; a string of length $n$ takes $2n - 1$ steps |
+| Chomsky normal form | $A \to BC$ or $A \to a$; a string of length $n \ge 1$ takes $2n - 1$ steps |
 | CYK parsing | $O(n^3)$ for any CFG |
 | Closure | union, concatenation, star; **not** intersection or complement |
 

@@ -84,4 +84,4 @@ The starred example $x^2\,(\ast)$ fails condition 3: the limit is $1$ but $f(1) 
     "Plug in and get $\tfrac00$" does **not** mean the limit doesn't exist. It means you need algebra (factor, rationalise, or use a standard limit) before you can tell.
 
 !!! cs "Why CS cares"
-    Big-O notation is a statement about limits: $f(n) = O(g(n))$ says $f(n)/g(n)$ stays bounded as $n \to \infty$. Floating-point code meets limits whenever it evaluates $\tfrac{\sin x}{x}$ or $\tfrac{e^x-1}{x}$ near $0$. Libraries provide `sinc` and `expm1` precisely because naive evaluation loses all precision there.
+    Big-O notation is about limiting behaviour: $f(n) = O(g(n))$ says $f(n)/g(n)$ stays bounded as $n \to \infty$. Floating-point code meets limits whenever it evaluates $\tfrac{\sin x}{x}$ or $\tfrac{e^x-1}{x}$ near $0$. At $x = 0$ both are $\tfrac00$, so code must special-case that point. Near $0$, computing $e^x - 1$ directly also cancels away nearly all its digits, which is why libraries provide `expm1`.

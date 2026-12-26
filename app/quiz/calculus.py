@@ -133,8 +133,8 @@ def limit_by_factoring(rng: random.Random) -> Question:
 def limit_at_infinity(rng: random.Random) -> Question:
     p, s = _nz(rng, -6, 6), rng.randint(1, 7)
     q, r, t = rng.randint(-9, 9), rng.randint(-9, 9), _nz(rng, -9, 9)
-    num = f"{p}x^2 {_signed(q)}x {_signed(r)}"
-    den = f"{s}x^2 {_signed(t)}"
+    num = _terms((p, "x^2"), (q, "x"), (r, ""))
+    den = _terms((s, "x^2"), (t, ""))
     ans = Fraction(p, s)
     return Question(
         prompt=f"Evaluate $\\displaystyle\\lim_{{x\\to\\infty}} \\frac{{{num}}}{{{den}}}$.",
@@ -310,10 +310,11 @@ def exponential_ivp(rng: random.Random) -> Question:
     y0 = _nz(rng, -5, 6)
     ky = "y" if k == 1 else "-y" if k == -1 else f"{k}y"
     kx = "x" if k == 1 else "-x" if k == -1 else f"{k}x"
+    kdx = "dx" if k == 1 else "-dx" if k == -1 else f"{k}\\,dx"
     return Question(
         prompt=f"Solve $y' = {ky}$ with $y(0) = {y0}$. Give $y$ as a function of $x$.",
         kind="expr", answer=f"{y0}*exp({k}*x)", placeholder="e.g. 3e^(2x)",
-        solution=(f"Separate: $\\frac{{dy}}{{y}} = {k}\\,dx$, so $\\ln|y| = {kx} + c$ and $y = Ce^{{{kx}}}$. "
+        solution=(f"Separate: $\\frac{{dy}}{{y}} = {kdx}$, so $\\ln|y| = {kx} + c$ and $y = Ce^{{{kx}}}$. "
                   f"The initial condition gives $C = y(0) = {y0}$:\n\n$$y = {y0}e^{{{kx}}}.$$"),
     )
 
@@ -554,6 +555,8 @@ def ode2_classify(rng: random.Random) -> Question:
 def ode2_ivp(rng: random.Random) -> Question:
     r1, r2 = rng.sample([-3, -2, -1, 1, 2, 3], 2)
     A, B = rng.randint(-3, 3), rng.randint(-3, 3)
+    while A == 0 and B == 0:   # avoid the trivial problem y = 0
+        A, B = rng.randint(-3, 3), rng.randint(-3, 3)
     y0, v0 = A + B, A * r1 + B * r2
     b, c = -(r1 + r2), r1 * r2
     return Question(
@@ -702,12 +705,13 @@ def continuity_k(rng: random.Random) -> Question:
     m, c = _nz(rng, -3, 3), rng.randint(-4, 4)
     # f(x) = kx + c for x < a, and m x^2 for x >= a; continuous iff k a + c = m a^2
     k = Fraction(m * a * a - c, a)
+    csig = f" {_signed(c)}" if c else ""
     return Question(
-        prompt=(f"For which $k$ is $f(x) = \\begin{{cases}} kx {_signed(c)} & x < {a} \\\\ {_term(m, 2, True)} & x \\ge {a} \\end{{cases}}$ "
+        prompt=(f"For which $k$ is $f(x) = \\begin{{cases}} kx{csig} & x < {a} \\\\ {_term(m, 2, True)} & x \\ge {a} \\end{{cases}}$ "
                 "continuous everywhere?"),
         kind="number", answer=k, placeholder="k",
         solution=(f"Each piece is continuous, so only $x = {a}$ matters. We need the left limit to equal $f({a})$: "
-                  f"$k({a}) {_signed(c)} = {m}\\cdot({a})^2 = {m * a * a}$. So $k = \\frac{{{m * a * a} {_signed(-c)}}}{{{a}}} = {_frac(k)}$."),
+                  f"$k({a}){csig} = {m}\\cdot({a})^2 = {m * a * a}$. So $k = \\frac{{{m * a * a} {_signed(-c)}}}{{{a}}} = {_frac(k)}$."),
     )
 
 
@@ -754,10 +758,11 @@ def linear_steady_state(rng: random.Random) -> Question:
     a, b = rng.randint(1, 6), _nz(rng, -12, 12)
     y0 = rng.randint(-5, 5)
     ss = Fraction(b, a)
+    bco = "" if b == 1 else "-" if b == -1 else str(b)
     return Question(
         prompt=f"Solve $y' + {a if a > 1 else ''}y = {b}$ with $y(0) = {y0}$. What value does $y(t)$ approach as $t \\to \\infty$?",
         kind="number", answer=ss, placeholder="limit",
-        solution=(f"Integrating factor $e^{{{a}t}}$: $(e^{{{a}t}}y)' = {b}e^{{{a}t}}$, so $y = {_frac(ss)} + Ce^{{-{a}t}}$ with "
+        solution=(f"Integrating factor $e^{{{a}t}}$: $(e^{{{a}t}}y)' = {bco}e^{{{a}t}}$, so $y = {_frac(ss)} + Ce^{{-{a}t}}$ with "
                   f"$C = {y0} - {_frac(ss)} = {_frac(y0 - ss)}$. The exponential term decays, so $y \\to {_frac(ss)}$: the steady state, where $y' = 0$."),
     )
 

@@ -51,7 +51,7 @@ Both mark a **spanning tree** (the amber edges). Run each on *Tree* and *Peterse
 An **Euler path** uses every *edge* exactly once. An **Euler circuit** does so and ends where it started. Euler settled the problem in 1736, starting with the bridges of Königsberg:
 
 !!! idea "Key idea"
-    A connected graph has an **Euler circuit** iff every vertex has even degree, and an **Euler path** iff exactly **0 or 2** vertices have odd degree. A path must start and end at those two odd vertices: every time you pass *through* a vertex you use two of its edges.
+    A connected graph (isolated vertices aside) has an **Euler circuit** iff every vertex has even degree, and an **Euler path** iff exactly **0 or 2** vertices have odd degree. A path must start and end at those two odd vertices: every time you pass *through* a vertex you use two of its edges.
 
 The *House* preset has exactly two odd vertices, so you can draw it without lifting your pen. Choose *Euler* to watch the trail.
 

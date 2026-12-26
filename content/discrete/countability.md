@@ -18,7 +18,7 @@ A set is **countable** if it is finite or has a bijection with $\mathbb N$. In o
 
 - $\mathbb Z$: list it as $0, 1, -1, 2, -2, 3, \dots$
 - $\mathbb N\times\mathbb N$: walk the anti-diagonals. Switch the interactive to *Enumerate ℕ × ℕ* to watch it. The explicit formula is **Cantor's pairing function** $\langle i, j\rangle = \frac{(i + j)(i + j + 1)}{2} + j$.
-- $\mathbb Q$: the same zig-zag through the fractions $p/q$, skipping repeats like $\frac24$ (see *Enumerate ℚ⁺*). So there are no more fractions than whole numbers, even though fractions are dense.
+- $\mathbb Q$: the same zig-zag lists the positive fractions $q_1, q_2, \dots$, skipping repeats like $\frac24$ (see *Enumerate ℚ⁺*). Then $0, q_1, -q_1, q_2, -q_2, \dots$ lists all of $\mathbb Q$. So there are no more fractions than whole numbers, even though fractions are dense.
 - All finite strings over a finite alphabet: list them by length, then alphabetically. So there are only countably many programs, proofs and Python files.
 
 !!! idea "Key idea"

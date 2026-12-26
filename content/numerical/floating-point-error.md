@@ -19,7 +19,7 @@ For a **normal** number, $1 \le e \le 2046$, and the value is
 
 $$(-1)^s \times (1.f)_2 \times 2^{\,e - 1023}.$$
 
-The leading $1$ isn't stored (it's the "hidden bit"), so the significand really has $53$ bits. The exponent field $e = 0$ is used for $\pm 0$ and **subnormals** ($0.f \times 2^{-1022}$, which fill the gap near zero), and $e = 2047$ for $\pm\infty$ and NaN. Doubles range from about $2.2 \times 10^{-308}$ to $1.8 \times 10^{308}$, with $15$ to $17$ significant decimal digits.
+The leading $1$ isn't stored (it's the "hidden bit"), so the significand really has $53$ bits. The exponent field $e = 0$ is used for $\pm 0$ and **subnormals** ($0.f \times 2^{-1022}$, which fill the gap near zero), and $e = 2047$ for $\pm\infty$ and NaN. Normal doubles range from about $2.2 \times 10^{-308}$ to $1.8 \times 10^{308}$ (subnormals reach down to about $4.9 \times 10^{-324}$), with $15$ to $17$ significant decimal digits.
 
 <div class="example" markdown="1">
 #### Encoding $-6.25$
@@ -37,9 +37,11 @@ $$\varepsilon = 2^{-52} \approx 2.22 \times 10^{-16}.$$
 
 Rounding to nearest gives the fundamental model: every basic operation $\circ \in \{+, -, \times, \div, \sqrt{\ }\}$ is computed **exactly and then rounded**:
 
-$$\operatorname{fl}(x \circ y) = (x \circ y)(1 + \delta), \qquad |\delta| \le u = \tfrac{\varepsilon}{2} = 2^{-53}.$$
+$$\operatorname{fl}(x \circ y) = (x \circ y)(1 + \delta), \qquad |\delta| \le u = \tfrac{\varepsilon}{2} = 2^{-53},$$
 
-So every operation has a tiny **relative** error. Absolute spacing grows with magnitude: the gap between neighbouring doubles near $x$ is about $\varepsilon|x|$. Above $2^{53}$ the gap is $2$, so $2^{53} + 1$ can't be stored: it rounds back to $2^{53}$.
+provided the result neither overflows nor lands in the subnormal range.
+
+So every operation has a tiny **relative** error. Absolute spacing grows with magnitude: the gap between neighbouring doubles near $x$ is about $\varepsilon|x|$. Between $2^{53}$ and $2^{54}$ the gap is $2$, so $2^{53} + 1$ can't be stored: it rounds back to $2^{53}$.
 
 !!! warning "Common trap"
     $0.1 + 0.2 \ne 0.3$ in floating point. The stored $0.1$ is really $0.1000000000000000055\ldots$, and the sum rounds to $0.30000000000000004$. Never test floats with `==`. Compare with a tolerance, such as $|a - b| \le 10^{-9}\max(|a|, |b|)$, or use integers (count cents, not dollars) or decimal or rational types when exactness matters.
@@ -71,7 +73,7 @@ These are two separate questions.
 
 $$\kappa(x) = \left|\frac{x\,f'(x)}{f(x)}\right|,$$
 
-the factor by which relative input error is amplified. For $\sqrt{x}$, $\kappa = \tfrac12$: well conditioned. For $x - 1$ near $x = 1$, $\kappa = |x/(x-1)|$ is huge: ill conditioned. That's cancellation again. For linear systems, $\kappa(A) = \|A\|\|A^{-1}\|$ plays the same role (see Matrix algebra).
+the factor by which relative input error is amplified. For $\sqrt{x}$, $\kappa = \tfrac12$: well conditioned. For $x - 1$ near $x = 1$, $\kappa = |x/(x-1)|$ is huge: ill conditioned. That's cancellation again. For linear systems, $\kappa(A) = \|A\|\|A^{-1}\|$ plays the same role. In the usual 2-norm it is $\sigma_1/\sigma_n$, the ratio of the largest and smallest singular values (see [SVD & PCA](/linear-algebra/svd-pca)).
 
 - **Stability** is a property of the *algorithm*: does it add no more error than the problem's conditioning forces? The textbook quadratic formula is unstable for the small root; the rewritten one is stable.
 

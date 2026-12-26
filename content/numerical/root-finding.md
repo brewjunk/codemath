@@ -52,7 +52,7 @@ This follows from Taylor's theorem: the tangent's error is the quadratic term.
 <div class="example" markdown="1">
 #### $\sqrt2$ by Newton
 
-1. $f(x) = x^2 - 2$ and $f'(x) = 2x$, so $x_{n+1} = x_n - \frac{x_n^2 - 2}{2x_n} = \frac12\left(x_n + \frac{2}{x_n}\right)$. This is the Babylonian method, around 4000 years old.
+1. $f(x) = x^2 - 2$ and $f'(x) = 2x$, so $x_{n+1} = x_n - \frac{x_n^2 - 2}{2x_n} = \frac12\left(x_n + \frac{2}{x_n}\right)$. This is often called the Babylonian (or Heron's) method: Babylonian tablets from about 1800 BC give $\sqrt2$ this accurately, and Heron described the iteration in the 1st century AD.
 2. Start from $x_0 = 2$: $x_1 = 1.5$, $x_2 = 1.41\underline{6}67$, $x_3 = 1.41421\underline{5}69$, $x_4 = 1.41421356237\underline{4}69$.
 3. The correct digits go $1, 3, 6, 12$: they double each step. One more step reaches full double precision.
 </div>

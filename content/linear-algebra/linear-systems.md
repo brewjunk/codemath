@@ -13,7 +13,7 @@ A **linear system** is a set of linear equations that must all hold at once. Wit
 - **be parallel**: no solution (the system is *inconsistent*);
 - **be the same line**: infinitely many solutions.
 
-Try all three in *Two lines* mode. The same three outcomes hold for any number of equations and unknowns. A linear system never has exactly two solutions.
+Try all three in *Two lines* mode. The same three outcomes hold for any number of equations and unknowns. Over the real numbers, a linear system never has exactly two solutions.
 
 ## Matrix form
 

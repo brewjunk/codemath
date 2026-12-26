@@ -50,7 +50,7 @@ A rotation turns *every* vector, so no real vector stays on its line. Its charac
 
 ## Why they matter: powers
 
-If $\mathbf v$ is an eigenvector, applying $A$ repeatedly is easy: $A^k\mathbf v = \lambda^k\mathbf v$. Write any vector as a combination of eigenvectors, and repeated application is dominated by the **largest** $|\lambda|$. That's the long-run behaviour.
+If $\mathbf v$ is an eigenvector, applying $A$ repeatedly is easy: $A^k\mathbf v = \lambda^k\mathbf v$. Write any vector as a combination of eigenvectors, and repeated application is dominated by the eigenvalue with the **largest** $|\lambda|$, provided only one eigenvalue has that size. That's the long-run behaviour.
 
 <div class="example" markdown="1">
 #### Long-run behaviour

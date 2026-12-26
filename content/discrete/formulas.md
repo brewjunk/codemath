@@ -46,7 +46,7 @@
 | Permutations | $P(n, k) = \frac{n!}{(n-k)!}$ (order matters) |
 | Combinations | $\binom nk = \frac{n!}{k!(n-k)!}$ (order doesn't matter) |
 | Multiset permutations | $\frac{n!}{n_1!\,n_2!\cdots n_k!}$ |
-| Stars and bars | choose $k$ from $n$ types with repetition: $\binom{n+k-1}{k}$ |
+| Stars and bars | share $n$ identical items among $k$ bins: $\binom{n+k-1}{k-1}$ (the same as choosing $n$ from $k$ types with repetition) |
 | Pascal | $\binom nk = \binom{n-1}{k-1} + \binom{n-1}{k}$ |
 | Binomial theorem | $(x+y)^n = \sum_k\binom nk x^ky^{n-k}$ |
 | Pigeonhole | $n$ items in $m$ boxes: some box has $\ge\lceil n/m\rceil$ |
@@ -110,7 +110,7 @@
 |---|---|
 | Handshake lemma | $\sum_v \deg v = 2E$ (so the number of odd-degree vertices is even) |
 | Trees | connected and acyclic; $E = V - 1$ |
-| Euler circuit | connected and every degree even; an Euler path that is not a circuit iff exactly 2 odd vertices |
+| Euler circuit | connected (ignoring isolated vertices) and every degree even; an Euler path that is not a circuit iff exactly 2 odd vertices |
 | Bipartite | 2-colourable $\iff$ no odd cycle |
 | $K_n$ | $\binom n2$ edges |
 | BFS / DFS | $O(V + E)$; BFS finds fewest-edge paths |
@@ -161,7 +161,7 @@
 | | |
 |---|---|
 | Euler's formula | $V - E + F = 2$ (connected plane graph) |
-| Edge bounds | planar $\Rightarrow E \le 3V - 6$; planar and triangle-free $\Rightarrow E \le 2V - 4$ |
+| Edge bounds | simple planar with $V \ge 3$ $\Rightarrow E \le 3V - 6$; if also triangle-free, $E \le 2V - 4$ |
 | Kuratowski | planar $\iff$ no subdivision of $K_5$ or $K_{3,3}$ |
 | Four colour theorem | planar $\Rightarrow \chi \le 4$ |
 | Dirac | $n \ge 3$ and $\deg v \ge n/2$ for all $v$ $\Rightarrow$ Hamiltonian |

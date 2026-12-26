@@ -57,7 +57,7 @@ Tracking sets of states *is* a DFA, whose states are sets of NFA states. That pr
 
 $$\text{NFAs and DFAs recognise exactly the same languages.}$$
 
-To build the DFA, start from $\{q_0\}$. For each set $T$ and symbol $a$, the next set is every state reachable from some state of $T$ on $a$. A set is accepting if it contains an accepting NFA state. Only the reachable sets matter. The interactive builds the table: "contains `11`" needs $4$ DFA states.
+To build the DFA, start from $\{q_0\}$. For each set $T$ and symbol $a$, the next set is every state reachable from some state of $T$ on $a$. A set is accepting if it contains an accepting NFA state. Only the reachable sets matter. The interactive builds the table: for "contains `11`" the construction reaches $4$ sets (two of them behave identically, so the smallest DFA has $3$ states).
 
 The price is size. An NFA with $n$ states can need up to $2^n$ DFA states, and sometimes it really does. For "the third symbol from the end is `1`" the NFA has $4$ states, while every DFA needs $2^3 = 8$, because it has to remember the last three symbols. Try that preset.
 

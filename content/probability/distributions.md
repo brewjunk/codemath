@@ -53,7 +53,7 @@ A continuous random variable has a **density** $f(x)$, with $P(a \le X \le b) = 
 
 The **normal** distribution $\mathcal N(\mu, \sigma^2)$ has density
 
-$$f(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}.$$
+$$f(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}.$$
 
 Standardise with $Z = \frac{X - \mu}{\sigma} \sim \mathcal N(0, 1)$, then use the **68–95–99.7 rule**: about 68%, 95% and 99.7% of the mass lies within $1\sigma$, $2\sigma$ and $3\sigma$ of the mean.
 

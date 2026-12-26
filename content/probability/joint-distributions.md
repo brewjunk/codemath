@@ -33,7 +33,7 @@ The **correlation** rescales it to lie between $-1$ and $1$, without units:
 
 $$\rho = \frac{\operatorname{Cov}(X, Y)}{\sigma_X\,\sigma_Y}, \qquad -1 \le \rho \le 1.$$
 
-$\rho = \pm1$ exactly when $Y = aX + b$ with $a \ne 0$ (with probability 1) is a straight-line function of $X$.
+$\rho$ is defined when both variances are positive, and $\rho = \pm1$ exactly when, with probability 1, $Y = aX + b$ for some $a \ne 0$; the sign of $\rho$ is the sign of $a$.
 
 !!! idea "Key idea"
     Covariance is what the variance of a sum was missing:

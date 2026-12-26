@@ -49,7 +49,7 @@ A vertical line has the equation $x = k$.
 
 $$m_1 = m_2 \quad\text{(parallel)}, \qquad m_1 m_2 = -1 \;\iff\; m_2 = -\frac1{m_1} \quad\text{(perpendicular)}.$$
 
-The perpendicular rule applies when neither line is vertical. For example, the line perpendicular to $y = 2x + 5$ has gradient $-\frac12$. Turn on **Perpendicular** in the interactive to see the right angle.
+The perpendicular rule applies when neither line is vertical (so neither is horizontal either: a horizontal line, $m = 0$, is perpendicular to a vertical one, which has no gradient). For example, the line perpendicular to $y = 2x + 5$ has gradient $-\frac12$. Turn on **Perpendicular** in the interactive to see the right angle.
 
 ## Distance and midpoint
 

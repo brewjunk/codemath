@@ -72,4 +72,4 @@ Valid argument forms let you derive new statements:
     Two fallacies: **affirming the consequent** (from $p \to q$ and $q$, concluding $p$) and **denying the antecedent** (from $p \to q$ and $\lnot p$, concluding $\lnot q$). "If it rains the grass is wet; the grass is wet; so it rained" is invalid, because a sprinkler would do it.
 
 !!! cs "Why CS cares"
-    Database queries are predicate logic: SQL's `WHERE`, `EXISTS` and `NOT EXISTS` are quantifiers over rows. Formal specifications and verification (Hoare logic, loop invariants, TLA+), type systems, Prolog and Datalog are all built on it. Big-O itself is a quantified statement: $\exists c\,\exists n_0\,\forall n \ge n_0\; f(n) \le c\,g(n)$.
+    Database queries are predicate logic: SQL's `WHERE`, `EXISTS` and `NOT EXISTS` are quantifiers over rows. Formal specifications and verification (Hoare logic, loop invariants, TLA+), type systems, Prolog and Datalog are all built on it. Big-O itself is a quantified statement: $\exists c > 0\;\exists n_0\;\forall n \ge n_0\; f(n) \le c\,g(n)$.

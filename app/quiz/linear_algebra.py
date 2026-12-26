@@ -321,8 +321,8 @@ def eigenvalues_2x2(rng: random.Random) -> Question:
         prompt=f"Find the eigenvalues of $A = {_mat(a, b, c, d)}$. Give them smallest first, as $(\\lambda_1, \\lambda_2)$.",
         kind="vector", answer=(l1, l2), placeholder="(λ₁, λ₂)",
         solution=(f"Solve $\\det(A - \\lambda I) = 0$: $({a} - \\lambda)({d} - \\lambda) - ({b})({c}) = "
-                  f"\\lambda^2 - {tr}\\lambda + {det} = 0$. "
-                  f"This factors as $(\\lambda - {l1})(\\lambda - {l2})$, so $\\lambda = {l1}, {l2}$. "
+                  f"{_charpoly(tr, det)} = 0$. "
+                  f"This factors as ${_lamfac(l1)}{_lamfac(l2)}$, so $\\lambda = {l1}, {l2}$. "
                   f"Check: they sum to the trace ${tr}$ and multiply to the determinant ${det}$.").replace("- -", "+ ").replace("+ -", "- "),
     )
 
@@ -858,6 +858,11 @@ def _lin2(p: int, q: int) -> str:
         mag = "" if abs(c) == 1 else str(abs(c))
         return (("-" if c < 0 else "") if first else (" - " if c < 0 else " + ")) + mag + v
     return t(p, "X", True) + t(q, "Y", False)
+
+
+def _lamfac(l: int) -> str:
+    """The factor (lambda - l), tidied."""
+    return "\\lambda" if l == 0 else (f"(\\lambda - {l})" if l > 0 else f"(\\lambda + {-l})")
 
 
 def _charpoly(tr: int, det: int) -> str:

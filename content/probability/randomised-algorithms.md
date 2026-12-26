@@ -74,4 +74,4 @@ A Monte Carlo algorithm with one-sided error probability $\delta$ can be **ampli
     "Expected $O(1)$" isn't "always $O(1)$". The average chain length is $\alpha$, but the *longest* chain is around $\frac{\ln n}{\ln\ln n}$, and an adversary who knows your hash function can put every key in one bucket. That's why languages randomise their hash seeds.
 
 !!! cs "Why CS cares"
-    This page is the toolkit for analysing hash tables, Bloom filters, load balancers (the "power of two choices" cuts the maximum load to $\ln\ln n$), consistent hashing, randomised quicksort and quickselect, skip lists and treaps, sampling and sketching algorithms (Count-Min, HyperLogLog), and the birthday attacks that set cryptographic key sizes.
+    This page is the toolkit for analysing hash tables, Bloom filters, load balancers (the "power of two choices" cuts the maximum load to about $\log_2\ln n$, which is $\Theta(\log\log n)$), consistent hashing, randomised quicksort and quickselect, skip lists and treaps, sampling and sketching algorithms (Count-Min, HyperLogLog), and the birthday attacks that set cryptographic key sizes.

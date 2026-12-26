@@ -30,7 +30,7 @@ $$\int_a^b (f + g) = \int_a^b f + \int_a^b g, \qquad \int_a^b cf = c\int_a^b f, 
 
 Limits of sums are painful to compute directly. The Fundamental Theorem links integrals to derivatives and turns the calculation into algebra.
 
-**Part 1.** Define the *area function* $A(x) = \int_a^x f(t)\,dt$. Then
+**Part 1.** If $f$ is continuous on $[a, b]$, define the *area function* $A(x) = \int_a^x f(t)\,dt$. Then
 
 $$A'(x) = f(x).$$
 
@@ -44,7 +44,7 @@ Toggle the amber area function in the interactive. Where $f$ is positive, $A$ ri
 3. Check with Part 2: $G(x) = \sin(x^2) - \sin 0 = \sin(x^2)$, whose derivative is $2x\cos(x^2)$. ✓
 </div>
 
-**Part 2.** If $F$ is any antiderivative of $f$ (so $F' = f$), then
+**Part 2.** If $f$ is continuous on $[a, b]$ and $F$ is any antiderivative of $f$ (so $F' = f$), then
 
 $$\int_a^b f(x)\,dx = F(b) - F(a) = \Big[F(x)\Big]_a^b.$$
 

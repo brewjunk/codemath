@@ -63,7 +63,7 @@ The proof partitions $G$ into **cosets** $gH = \{gh : h \in H\}$. Each coset has
 
 1. A group of prime order $p$ has no subgroups except $\{e\}$ and itself, so it's cyclic and every non-identity element generates it.
 2. In $(\mathbb Z_{12}, +)$, the order of $a$ is $12/\gcd(a, 12)$. For example, $8$ has order $3$: $8, 16 \equiv 4, 12 \equiv 0$.
-3. **Fermat's little theorem falls out:** $\mathbb Z_p^*$ has order $p - 1$, so $a^{p-1} = 1$ for every $a$.
+3. **Fermat's little theorem falls out:** $\mathbb Z_p^*$ has order $p - 1$, so $a^{p-1} \equiv 1 \pmod p$ for every $a$ with $p \nmid a$.
 4. **Euler's theorem**, the one behind RSA: $\mathbb Z_n^*$ has order $\varphi(n)$, so $a^{\varphi(n)} \equiv 1 \pmod n$.
 </div>
 

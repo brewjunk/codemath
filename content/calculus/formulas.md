@@ -47,8 +47,8 @@
 | | |
 |---|---|
 | Riemann sum | $\int_a^b f\,dx = \lim_{n\to\infty}\sum_{i=1}^n f(x_i^*)\,\Delta x$ |
-| FTC part 1 | $\frac{d}{dx}\int_a^x f(t)\,dt = f(x)$ |
-| FTC part 2 | $\int_a^b f(x)\,dx = F(b) - F(a)$ where $F' = f$ |
+| FTC part 1 | $\frac{d}{dx}\int_a^x f(t)\,dt = f(x)$ ($f$ continuous) |
+| FTC part 2 | $\int_a^b f(x)\,dx = F(b) - F(a)$ where $F' = f$ ($f$ continuous on $[a, b]$) |
 | Power | $\int x^n dx = \frac{x^{n+1}}{n+1} + C\;\;(n \ne -1),\quad \int\frac1x dx = \ln\lvert x\rvert + C$ |
 | Standard | $\int e^x = e^x,\;\; \int\sin x = -\cos x,\;\; \int\cos x = \sin x,\;\; \int\frac{dx}{1+x^2} = \arctan x$ |
 
@@ -75,7 +75,7 @@
 | Unbounded at $a$ | $\int_a^b f = \lim_{t\to a^+}\int_t^b f$ |
 | $p$-integral at $\infty$ | $\int_1^\infty x^{-p}\,dx = \frac{1}{p-1}$ if $p > 1$; diverges if $p \le 1$ |
 | $p$-integral at $0$ | $\int_0^1 x^{-p}\,dx = \frac{1}{1-p}$ if $p < 1$; diverges if $p \ge 1$ |
-| Exponential tail | $\int_a^\infty e^{-cx}\,dx = \frac{e^{-ca}}{c}$ |
+| Exponential tail | $\int_a^\infty e^{-cx}\,dx = \frac{e^{-ca}}{c}$ for $c > 0$ |
 | Comparison | $0 \le f \le g$: $\int g$ converges $\Rightarrow \int f$ converges |
 | Gaussian | $\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt\pi$ |
 
@@ -128,8 +128,8 @@
 | | |
 |---|---|
 | Separable | $\frac{dy}{dx} = g(x)h(y) \Rightarrow \int\frac{dy}{h(y)} = \int g(x)\,dx$ |
-| Linear | $y' + P(x)y = Q(x)$: multiply by $\mu = e^{\int P\,dx}$, then $(\mu y)' = \mu Q$ |
-| Exponential growth | $y' = ky \Rightarrow y = y_0e^{kt}$ |
+| Linear | $y' + p(x)y = q(x)$: multiply by $\mu = e^{\int p\,dx}$, then $(\mu y)' = \mu q$ |
+| Exponential growth | $y' = ky,\ y(0) = y_0 \Rightarrow y = y_0e^{kx}$ |
 | Euler's method | $y_{n+1} = y_n + h\,f(x_n, y_n)$ |
 
 ## Second-order ODEs

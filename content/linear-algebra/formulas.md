@@ -42,7 +42,7 @@
 | | |
 |---|---|
 | Elementary row ops | swap rows, scale a row by $k \ne 0$, add a multiple of one row to another |
-| Solutions | none (a row $0 = c \ne 0$), one (a pivot in every column), or infinitely many (consistent, with a free variable) |
+| Solutions | none (a row $0 = c \ne 0$), one (consistent, with a pivot in every column of $A$), or infinitely many (consistent, with a free variable) |
 | Cramer's rule | $x_i = \det A_i / \det A$, where $A_i$ has column $i$ replaced by $\mathbf b$ |
 | LU factorisation | $A = LU$: $L$ lower triangular with the elimination multipliers $\ell_{ij}$, $U$ the echelon form |
 | Solving with LU | $L\mathbf y = \mathbf b$ (forward), then $U\mathbf x = \mathbf y$ (back); about $\tfrac23n^3$ flops to factor, $2n^2$ per solve |

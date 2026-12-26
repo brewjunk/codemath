@@ -74,7 +74,7 @@ Here $\odot$ multiplies entry by entry, because $\sigma$ acts on each entry sepa
 </div>
 
 !!! idea "Key idea"
-    Reverse mode (backprop) gets the gradient of **one** output with respect to **all** $n$ inputs in about the cost of one forward pass. Forward mode would need $n$ passes. That asymmetry, one loss and millions of weights, is why deep learning is computationally possible at all.
+    Reverse mode (backprop) gets the gradient of **one** output with respect to **all** $n$ inputs in a small constant multiple (typically 2–5×) of the cost of one forward pass. Forward mode would need $n$ passes. That asymmetry, one loss and millions of weights, is why deep learning is computationally possible at all.
 
 !!! warning "Common trap"
     Shapes and layouts. Some books write the derivative of a scalar with respect to a column vector as a row vector ("numerator layout"), and others as a column ("denominator layout"). Pick one and check every product's dimensions. Also, $\nabla(\mathbf x^{\mathsf T}A\mathbf x)$ is $2A\mathbf x$ **only** when $A$ is symmetric.

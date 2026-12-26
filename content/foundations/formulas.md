@@ -22,7 +22,7 @@
 | Quadratic formula | $x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ |
 | Discriminant | $\Delta = b^2 - 4ac$: $>0$ two, $=0$ one, $<0$ none real |
 | Vieta (quadratic) | $r_1 + r_2 = -\tfrac ba,\quad r_1r_2 = \tfrac ca$ |
-| Rational roots | $\tfrac pq$ in lowest terms, with $p \mid a_0$ and $q \mid a_n$ |
+| Rational roots | $\tfrac rs$ in lowest terms, with $r \mid a_0$ and $s \mid a_n$ (integer coefficients) |
 | Horner | $p(x) = (\cdots(a_nx + a_{n-1})x + \cdots)x + a_0$ |
 
 ## Sequences & sums
@@ -57,7 +57,7 @@
 |---|---|
 | Definition | $\log_b y = x \iff b^x = y$ |
 | Exponent laws | $b^xb^y = b^{x+y},\;\; (b^x)^y = b^{xy},\;\; b^{-x} = 1/b^x$ |
-| Log laws | $\log(xy) = \log x + \log y,\;\; \log(x/y) = \log x - \log y,\;\; \log x^n = n\log x$ |
+| Log laws | $\log(xy) = \log x + \log y,\;\; \log(x/y) = \log x - \log y,\;\; \log x^n = n\log x$ (for $x, y > 0$) |
 | Change of base | $\log_b x = \dfrac{\ln x}{\ln b}$ |
 | $e$ | $e = \lim_{n\to\infty}(1 + 1/n)^n \approx 2.71828$ |
 

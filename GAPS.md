@@ -1074,3 +1074,209 @@ Quick-check types: number, choice, expr, vector. "Deps" lists G items or existin
 - Visualiser: a point traced along a curve with a time slider and its velocity vector.
 - Quick check: number.
 - Deps: G12, `calculus/integrals`.
+
+---
+
+## Phase 6 re-audit backlog (G62–G78)
+
+Added on 2026-12-26 from the Phase 6 re-audit. The gap-finder's report is `audit/phase6-gaps.md`, and the math-verifier teaching gaps are listed in `audit/phase6-batch-*.md` and MATH_AUDIT_2.md. G1–G61 are all built. These items favour depth and clarity over breadth: one new topic, and the rest are extensions and fixes to existing pages.
+
+### Phase 7: fixes and essential gaps
+
+**G62. Extend Matchings & flows: stable matching.**
+- Type: extend topic.
+- Location: `discrete/matchings-flows`.
+- Why: the summary in sections.yaml promises "stable marriage", but the page doesn't have it.
+- Scope:
+  - preference lists and blocking pairs;
+  - Gale–Shapley, and why it stops within $n^2$ proposals;
+  - the proposing side gets its best stable partner.
+- Visualiser: step through the proposals on a 4×4 instance, with blocking pairs in red.
+- Quick check: choice (final partner), number (proposals).
+
+**G63. Extend Propositional logic: normal forms.**
+- Type: extend topic.
+- Location: `logic-proof/propositional-logic`.
+- Why: Complexity uses "3-CNF" and "clauses" without defining them.
+- Scope:
+  - literals and clauses;
+  - DNF from the true rows and CNF from the false rows;
+  - rewriting with De Morgan and distributivity;
+  - one resolution step.
+- Visualiser: click truth-table rows to build the DNF terms or CNF clauses live.
+- Quick check: choice, expr.
+
+**G64. New topic: Descriptive statistics.**
+- Type: new topic.
+- Location: `statistics/descriptive-statistics`, first in Statistics; needs `random-variables`.
+- Scope:
+  - mean against median, and robustness;
+  - quantiles and percentiles (p95 latency), IQR, box plot;
+  - histograms and bin width;
+  - sample standard deviation, as a preview of Estimation.
+- Visualiser: a draggable dot plot with a live box plot and histogram, and a bin-width slider. An outlier moves the mean but not the median.
+- Quick check: number (median, IQR).
+
+**G65. Extend Joint distributions: conditional expectation.**
+- Type: extend topic.
+- Location: `probability/joint-distributions`.
+- Scope:
+  - $E[Y \mid X = x]$ from a table;
+  - the law of total expectation;
+  - first-step analysis, e.g. expected flips until HH.
+  - Also fix while here: define $\sigma_X$ before using it.
+- Visualiser: a joint table with each row's conditional mean, and their weighted average tracking $E[Y]$.
+- Quick check: number.
+
+**G66. Extend Graph theory: rooted trees and traversals.**
+- Type: extend topic.
+- Location: `discrete/graph-theory`.
+- Scope:
+  - root, depth, height, binary trees;
+  - pre-, in- and post-order traversal, and expression trees with prefix and postfix notation;
+  - a proof that a tree has $n - 1$ edges, by leaf removal.
+- Visualiser: a traversal animator.
+- Quick check: choice (visit order), number.
+
+**G67. Fix the reading order and prerequisites.**
+- Type: fix.
+- Changes:
+  - add an $O/\Theta$ row to Notation, with a link to Asymptotics, because Stages 1–2 use Big-O;
+  - gloss $i$ in Polynomials;
+  - put Linear systems before Determinants;
+  - remove the eigenvalue forward references from Change of basis (or gloss them);
+  - gloss independence in Random variables;
+  - gloss the gradient in Regression;
+  - add the missing `needs`: complexity → propositional-logic and graph-theory; error-correcting-codes → span-independence and modular-arithmetic; multiple-integrals → determinants and joint-distributions; numerical-integration → limit-theorems; root-finding → series;
+  - point Taylor & convexity's Newton link at Applications of derivatives;
+  - turn the plain-text cross-references (Numerical integration ×2, Applications of derivatives, Improper integrals, Confidence intervals) into links.
+- Visualiser: none.
+
+### Phase 8: recommended depth
+
+**G68. Extend Orthogonality: complements, projection matrix, QR.**
+- Location: `linear-algebra/orthogonality`.
+- Scope:
+  - the row space is the orthogonal complement of the null space;
+  - $P = A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$, with $P^2 = P = P^{\mathsf T}$;
+  - normalise Gram–Schmidt to get $QR$.
+- Visualiser: a 2-D subspace and its complement, with $\mathbf b$ split into its two parts.
+- Quick check: vector.
+
+**G69. Extend Vectors: inner products and norms.**
+- Location: `linear-algebra/vectors`.
+- Scope:
+  - Cauchy–Schwarz and the triangle inequality, both on the sheet but never taught;
+  - the $\ell_1$, $\ell_2$ and $\ell_\infty$ norms and their unit balls;
+  - the link to $\lvert\rho\rvert \le 1$.
+- Visualiser: overlaid unit balls with a draggable vector.
+- Quick check: number.
+
+**G70. Extend Hypothesis testing: the t-test.**
+- Location: `statistics/hypothesis-testing`.
+- Scope:
+  - the one-sample $t$ statistic and its degrees of freedom;
+  - a note on the paired case;
+  - duality with the $t$ interval;
+  - a numerical power example (the page has none).
+- Visualiser: the $t$ density against the normal, with a df slider.
+- Quick check: number, choice.
+
+**G71. Extend Regression: overfitting and validation.**
+- Location: `statistics/regression`.
+- Scope:
+  - train against test error as model complexity grows;
+  - $k$-fold cross-validation;
+  - MAP with a Gaussian prior is ridge regression.
+- Visualiser: a polynomial-degree slider with train and test error curves.
+- Quick check: choice, number.
+
+**G72. Extend Recurrences: inhomogeneous recurrences and substitution.**
+- Location: `discrete/recurrences`.
+- Scope:
+  - particular solutions, e.g. Towers of Hanoi, $a_n = 2a_{n-1} + 1$;
+  - guess and prove by induction, e.g. $T(n) \le cn\log n$.
+- Visualiser: the guessed closed form overlaid on the existing plot.
+- Quick check: expr.
+
+**G73. Extend Diagonalisation: PageRank.**
+- Location: `linear-algebra/diagonalisation`.
+- Scope:
+  - the damping factor and the Google matrix;
+  - power iteration;
+  - why the second eigenvalue sets the speed.
+- Visualiser: a 4-page link graph with an iterate button.
+- Quick check: vector.
+
+### Phase 9: small and optional
+
+**G74. Extend First-order ODEs: systems.**
+- Location: `calculus/differential-equations`.
+- Scope:
+  - $\mathbf x' = A\mathbf x$, e.g. predator–prey;
+  - a second-order equation rewritten as a system;
+  - vector Euler steps;
+  - also derive the logistic solution, which the page never derives.
+- Visualiser: a phase-plane trail.
+- Quick check: vector.
+
+**G75. Extend Counting: double counting and derangements.**
+- Location: `discrete/counting`.
+- Scope: combinatorial proof, derangements, and $!n \approx n!/e$.
+- Visualiser: a hat-check shuffler.
+- Quick check: number.
+
+**G76. Extend Relations & functions: more on functions.**
+- Location: `discrete/relations-functions`.
+- Scope: composition, inverse functions, images and preimages, indicator functions.
+- Visualiser: arrow diagrams with the preimage highlighted.
+- Quick check: choice, vector.
+
+**G77. Fix: teach what only the sheets and quizzes have.**
+- Type: fix.
+- Calculus:
+  - the squeeze theorem, with the $\sin x/x$ proof, and $(1 + \frac1n)^n \to e$ in Limits;
+  - $(\tan x)' = \sec^2 x$ in Derivatives;
+  - the general-$a$ case of $\int\frac{dx}{a^2 + x^2}$;
+  - define the radius of convergence earlier, and give a root-test example in Series.
+- Number theory:
+  - $\tau(n) = \prod(e_i + 1)$ in Divisibility & GCD; it is already quizzed;
+  - $ax \equiv b$ solvable iff $\gcd(a, n) \mid b$, with an example such as $6x \equiv 4 \pmod{10}$;
+  - why $\pm1$ are the only square roots of $1$ mod $p$;
+  - an RSA signature example.
+- Algebra: define quotient groups and normal subgroups in Homomorphisms.
+- Computation: the formal NFA tuple and $2^Q$ in Finite automata.
+- Statistics: the $(n - 1)$ derivation in Estimation.
+- Probability:
+  - $H(X,Y)$, $H(Y \mid X)$ and $I(X;Y)$ with a 2×2 example in Entropy;
+  - the one-line derivation of Bayes' theorem.
+- Discrete:
+  - $\prec$ and subdivision defined where they are first used;
+  - an Ore's-theorem application;
+  - a worked L'Hôpital limit in Asymptotics.
+- Linear algebra:
+  - name the minor and cofactor in Determinants;
+  - define algebraic and geometric multiplicity;
+  - a warning that leading minors don't settle semidefiniteness;
+  - build $U$ in the SVD example;
+  - a numeric check of $P^{-1}AP$ in Change of basis.
+- Foundations and complex numbers:
+  - define a primitive root of unity;
+  - the general transformation rule in Functions;
+  - a synthetic-division table;
+  - formula-sheet sections for the 6 Foundations lessons that have none;
+  - say where Quine–McCluskey comes from in Boolean algebra.
+- Multivariable: Newton's quadratic convergence needs an invertible Hessian.
+- Quick check: reuse the existing generators where possible.
+
+**G78. Fix the remaining notation clashes (N37–N43 in MATH_AUDIT_2.md).**
+- Type: fix.
+- Changes:
+  - totient against homomorphism $\varphi$;
+  - standard deviation against sigmoid $\sigma$;
+  - entropy against Hessian $H$;
+  - damping $c$;
+  - $\mathcal N$ against $N$;
+  - birthday-problem letters;
+  - code notation and $\mathbb Z_n^\times$.
+- Each needs a deliberate choice, then a site-wide rename.

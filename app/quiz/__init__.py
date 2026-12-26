@@ -8,6 +8,7 @@ question from the seed the client sends back.
 from __future__ import annotations
 
 import random
+import re
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -37,9 +38,28 @@ def quiz(topic: str):
     return deco
 
 
+# Value-preserving clean-ups of generated text: "a + -3" -> "a - 3", "a - -3" -> "a + 3", "2\\cdot-1" -> "2\\cdot(-1)".
+_TIDY = [
+    (re.compile(r"(?<=\s)\+ -(?=[\d\\(a-zA-Z])"), "- "),
+    (re.compile(r"(?<=\s)- -(?=[\d\\(a-zA-Z])"), "+ "),
+    (re.compile(r"\\(cdot|times) ?-(\d+(?:\.\d+)?)"), r"\\\1 (-\2)"),
+    (re.compile(r"e\^\{1x"), "e^{x"),
+    (re.compile(r"(?<=[\s(\[=$-])1(?=\\lambda|I\b|a_\{|x\b|e\^)"), ""),   # unit coefficients: "+ 1\lambda" -> "+ \lambda"
+]
+
+
+def _tidy(text: str) -> str:
+    for pat, rep in _TIDY:
+        text = pat.sub(rep, text)
+    return text
+
+
 def generate(topic: str, index: int, seed: int) -> Question:
     gens = REGISTRY[topic]
-    return gens[index](random.Random(f"{topic}:{index}:{seed}"))
+    q = gens[index](random.Random(f"{topic}:{index}:{seed}"))
+    q.prompt, q.solution = _tidy(q.prompt), _tidy(q.solution)
+    q.choices = [_tidy(c) for c in q.choices]
+    return q
 
 
 def count(topic: str) -> int:

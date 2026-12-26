@@ -41,7 +41,7 @@ The letter under $\Sigma$ is a loop variable. It doesn't exist outside the sum, 
 | $\lceil x\rceil$ | "ceiling of $x$": the smallest integer $\ge x$ | `math.ceil(x)` |
 | $\lvert x\rvert$ | absolute value: the distance from $0$ | `abs(x)` |
 | $a \bmod n$ | the remainder when $a$ is divided by $n$ | `a % n` |
-| $a \mid b$ | "$a$ divides $b$": $b = ak$ for some integer $k$ | `b % a == 0` |
+| $a \mid b$ | "$a$ divides $b$": $b = ak$ for some integer $k$ | `b % a == 0` (for $a \ne 0$) |
 | $a \equiv b \pmod n$ | "$a$ is congruent to $b$ mod $n$": the same remainder | `a % n == b % n` |
 
 Floors of negatives catch people out: $\lfloor -2.5\rfloor = -3$, because $-3$ is the largest integer below $-2.5$. Python's `//` is floor division, so `-5 // 2 == -3`. Note that $a \mid b$ is a *statement*, true or false, while $a/b$ is a *number*.
@@ -63,7 +63,7 @@ Floors of negatives catch people out: $\lfloor -2.5\rfloor = -3$, because $-3$ i
 | Symbol | Read as | Code |
 |---|---|---|
 | $\lnot p,\ p \land q,\ p \lor q$ | not, and, or | `not p`, `p and q`, `p or q` |
-| $p \Rightarrow q$ | "if $p$ then $q$", "$p$ implies $q$" | `(not p) or q` |
+| $p \Rightarrow q$ | "if $p$ then $q$", "$p$ implies $q$" (also written $p \to q$) | `(not p) or q` |
 | $p \iff q$ | "$p$ if and only if $q$" | `p == q` |
 | $\forall x \in A,\ P(x)$ | "for all $x$ in $A$, $P(x)$" | `all(P(x) for x in A)` |
 | $\exists x \in A,\ P(x)$ | "there exists $x$ in $A$ with $P(x)$" | `any(P(x) for x in A)` |

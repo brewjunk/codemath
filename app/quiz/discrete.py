@@ -449,11 +449,21 @@ def characteristic_roots(rng: random.Random) -> Question:
     a0, a1 = A + B, A * r1 + B * r2
     n = rng.randint(3, 5)
     ans = A * r1 ** n + B * r2 ** n
+    def _two(u, v):   # c1*u + c2*v, with 0 and 1 coefficients tidied
+        out = ""
+        for k, sym in ((c1, u), (c2, v)):
+            if k == 0:
+                continue
+            mag = "" if abs(k) == 1 and sym else str(abs(k))
+            out += (("-" if k < 0 else "") if not out else (" - " if k < 0 else " + ")) + mag + sym
+        return out or "0"
+    rhs_a = _two("a_{n-1}", "a_{n-2}")
+    rhs_r = _two("r", "")
     return Question(
-        prompt=(f"$a_n = {c1}a_{{n-1}} {'+' if c2 >= 0 else '-'} {abs(c2)}a_{{n-2}}$ with $a_0 = {a0}$, $a_1 = {a1}$. "
+        prompt=(f"$a_n = {rhs_a}$ with $a_0 = {a0}$, $a_1 = {a1}$. "
                 f"Find $a_{{{n}}}$ (using the closed form or by iterating)."),
         kind="number", answer=ans, placeholder=f"a_{n}",
-        solution=(f"The characteristic equation $r^2 = {c1}r {'+' if c2 >= 0 else '-'} {abs(c2)}$ has roots $r = {r1}, {r2}$. "
+        solution=(f"The characteristic equation $r^2 = {rhs_r}$ has roots $r = {r1}, {r2}$. "
                   f"So $a_n = A({r1})^n + B({r2})^n$, and the initial values give $A = {A}$, $B = {B}$. "
                   f"Then $a_{{{n}}} = {ans}$."),
     )
@@ -802,10 +812,10 @@ def sorting_lower_bound(rng: random.Random) -> Question:
     lb = math.ceil(math.log2(math.factorial(n)))
     fact = f"{math.factorial(n):,}".replace(",", "{,}")
     return Question(
-        prompt=f"What is the smallest number of comparisons that any comparison sort must make, in the worst case, to sort ${n}$ distinct items? (Use the decision-tree bound.)",
+        prompt=f"What lower bound does the decision-tree argument give for the worst-case number of comparisons any comparison sort needs to sort ${n}$ distinct items?",
         kind="number", answer=lb, placeholder="a whole number",
         solution=(f"There are ${n}! = {fact}$ orders, so the decision tree needs at least that many leaves, and height "
-                  f"$h \\ge \\log_2 {n}! \\approx {math.log2(math.factorial(n)):.3f}$. Since $h$ is a whole number, $h \\ge {lb}$."),
+                  f"$h \\ge \\log_2 {n}! \\approx {math.log2(math.factorial(n)):.3f}$. Since $h$ is a whole number, $h \\ge {lb}$. (This is a lower bound: for some $n$, such as $12$, the true optimum is higher.)"),
     )
 
 

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Division algorithm | $a = qb + r$, $\;0 \le r < b$ (for $b > 0$) |
-| Euclid | $\gcd(a, b) = \gcd(b, a \bmod b)$, $\;\gcd(a, 0) = a$ |
+| Euclid | $\gcd(a, b) = \gcd(b, a \bmod b)$, $\;\gcd(a, 0) = \lvert a\rvert$ |
 | Bézout | $\gcd(a, b) = ax + by$ for some integers $x, y$ (extended Euclid) |
 | LCM | $\operatorname{lcm}(a, b) = \frac{ab}{\gcd(a, b)}$ |
 | Number of divisors | $n = \prod p_i^{e_i} \Rightarrow \tau(n) = \prod (e_i + 1)$ |
@@ -42,7 +42,7 @@
 | Trial division | test divisors up to $\sqrt n$ |
 | Prime number theorem | $\pi(n) \sim n/\ln n$ |
 | Fermat test | $a^{n-1} \not\equiv 1 \pmod n \Rightarrow n$ composite |
-| Miller–Rabin | $n - 1 = 2^sd$; prime $\Rightarrow a^d \equiv 1$ or $a^{2^rd} \equiv -1$ for some $r < s$ |
+| Miller–Rabin | $n - 1 = 2^sd$; $n$ an odd prime, $1 \le a \le n - 1$ $\Rightarrow a^d \equiv 1$ or $a^{2^rd} \equiv -1$ for some $r < s$ |
 | Error | $\le 4^{-k}$ after $k$ random rounds |
 
 ## Classical ciphers
@@ -88,4 +88,4 @@
 | Linear $[n, k]$ code | encode $\mathbf c = \mathbf dG$; codewords satisfy $H\mathbf c^{\mathsf T} = \mathbf 0$ |
 | Syndrome | $\mathbf s = H\mathbf r^{\mathsf T} = H\mathbf e^{\mathsf T}$; one error in position $i$ gives column $i$ of $H$ |
 | Linear $d_{\min}$ | smallest weight of a nonzero codeword |
-| Hamming family | $[2^r - 1,\ 2^r - 1 - r]$, $d_{\min} = 3$ |
+| Hamming family | $[2^r - 1,\ 2^r - 1 - r]$, $d_{\min} = 3$ ($r \ge 2$) |

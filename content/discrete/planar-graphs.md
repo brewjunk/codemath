@@ -20,7 +20,7 @@ where $F$ counts the regions (**faces**), including the unbounded outer face.
 **Proof sketch.** Start with a spanning tree: it has $E = V - 1$ and $F = 1$, so $V - E + F = 2$. Each extra edge closes a cycle and splits one face into two, so $E$ and $F$ both go up by 1 and the total doesn't change. $\blacksquare$
 
 !!! idea "Key idea"
-    Every face of a simple graph (with $V \ge 3$) is bounded by at least 3 edges, and each edge borders at most 2 faces. So $3F \le 2E$, and combining that with Euler's formula gives
+    In a simple plane graph with at least 3 edges, walking round any face's boundary takes at least 3 edge-steps, and the boundary walks add up to $2E$ (each edge is walked once from each side). So $3F \le 2E$, and combining that with Euler's formula gives
     $$E \le 3V - 6.$$
     If there are no triangles (for example, in a bipartite graph), faces need at least 4 edges, so $E \le 2V - 4$.
 
@@ -41,7 +41,7 @@ where $F$ counts the regions (**faces**), including the unbounded outer face.
 | | Euler circuit | Hamilton cycle |
 |---|---|---|
 | Visits every… | **edge** exactly once | **vertex** exactly once |
-| Exists iff | connected, and every degree is even | no simple test known |
+| Exists iff | connected (ignoring isolated vertices), and every degree is even | no simple test known |
 | Complexity | linear time (Hierholzer's algorithm) | **NP-complete** (no fast algorithm known; see [P, NP & NP-completeness](/computation/complexity)) |
 
 Switch to *Hamilton cycle* mode and try to find one by clicking vertices. The cube has one; the Petersen graph has none, however you try.
@@ -51,7 +51,7 @@ Switch to *Hamilton cycle* mode and try to find one by clicking vertices. The cu
 
 1. **Dirac:** if $n \ge 3$ and every vertex has degree $\ge n/2$, there is a Hamilton cycle.
 2. **Ore:** it's enough that $\deg u + \deg v \ge n$ for every non-adjacent pair $u, v$.
-3. So $K_n$ always has one, but these conditions aren't necessary: a plain cycle $C_n$ has degree 2 and is itself Hamiltonian.
+3. So $K_n$ always has one, but these conditions aren't necessary: a plain cycle $C_n$ with $n \ge 5$ has every degree $2 < n/2$, yet is itself Hamiltonian.
 </div>
 
 !!! warning "Common trap"

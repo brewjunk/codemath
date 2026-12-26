@@ -50,7 +50,7 @@ where the **modulus** $|z| = \sqrt{a^2 + b^2}$ is the distance from $0$.
 
 To divide, multiply the top and bottom by the conjugate of the bottom. That makes the denominator real:
 
-$$\frac{z}{w} = \frac{z\,\bar w}{|w|^2}.$$
+$$\frac{z}{w} = \frac{z\,\bar w}{|w|^2} \qquad (w \ne 0).$$
 
 <div class="example" markdown="1">
 #### A quotient

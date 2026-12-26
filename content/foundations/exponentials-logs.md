@@ -31,7 +31,7 @@ The logarithm's domain is $x > 0$: you can't raise a positive base to any power 
 
 !!! idea "Key idea"
     Logarithms turn multiplication into addition:
-    $$\log_b(xy) = \log_b x + \log_b y, \qquad \log_b\frac{x}{y} = \log_b x - \log_b y, \qquad \log_b(x^n) = n\log_b x.$$
+    $$\log_b(xy) = \log_b x + \log_b y, \qquad \log_b\frac{x}{y} = \log_b x - \log_b y, \qquad \log_b(x^n) = n\log_b x \qquad (x, y > 0).$$
     These are just the exponent laws read backwards.
 
 **Change of base** lets you compute any logarithm with $\ln$ (base $e$) or $\log_{10}$:
@@ -79,4 +79,4 @@ The natural logarithm is $\ln x = \log_e x$. Toggle **Compare with eˣ** and set
     $\log(x + y)$ is **not** $\log x + \log y$. The product rule is $\log(xy) = \log x + \log y$. There is no simple rule for the log of a sum.
 
 !!! cs "Why CS cares"
-    $\log_2 n$ is everywhere in algorithm analysis: binary search takes $\log_2 n$ steps, a balanced tree has height $\log_2 n$, and $n$ distinct values need $\lceil\log_2 n\rceil$ bits. Exponential running time, like $2^n$ for brute-force subset search, is why some problems are infeasible. Information theory measures information content in bits as $-\log_2 p$.
+    $\log_2 n$ is everywhere in algorithm analysis: binary search takes about $\log_2 n$ steps, a balanced tree has height about $\log_2 n$, and $n$ distinct values need $\lceil\log_2 n\rceil$ bits. Exponential running time, like $2^n$ for brute-force subset search, is why some problems are infeasible. Information theory measures information content in bits as $-\log_2 p$.

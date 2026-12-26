@@ -39,7 +39,7 @@ These two families are the benchmarks that everything else gets compared with:
 | $\int_0^1 \dfrac{dx}{x^p}$ | $p < 1$ | $\dfrac{1}{1 - p}$ |
 | $\int_0^\infty e^{-ax}\,dx$ | $a > 0$ | $\dfrac1a$ |
 
-At $p = 1$ both of the first two diverge, logarithmically. An exponential always beats any power, so $\int_0^\infty x^n e^{-x}\,dx$ converges for every $n \ge 0$, and in fact equals $n!$.
+At $p = 1$ both of the first two diverge, logarithmically. An exponential always beats any power, so $\int_0^\infty x^n e^{-x}\,dx$ converges for every $n > -1$. For whole numbers $n$ it equals $n!$ (in general it's $\Gamma(n + 1)$).
 
 <div class="example" markdown="1">
 #### An unbounded integrand: $\int_0^1 \frac{1}{\sqrt x}\,dx$

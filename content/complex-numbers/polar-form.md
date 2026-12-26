@@ -17,7 +17,7 @@ Then $a = r\cos\theta$ and $b = r\sin\theta$, so
 
 $$z = r(\cos\theta + i\sin\theta).$$
 
-The **principal argument** $\operatorname{Arg} z$ is the angle chosen in $(-\pi, \pi]$. You can add any multiple of $2\pi$ and still describe the same point.
+The **principal argument** $\operatorname{Arg} z$ is the angle chosen in $(-\pi, \pi]$ (for $z \ne 0$; $0$ has no argument). You can add any multiple of $2\pi$ and still describe the same point.
 
 !!! warning "Common trap"
     $\theta = \arctan(b/a)$ only works in quadrants I and IV. For $z = -1 + i$, $\arctan(-1) = -\frac{\pi}{4}$ is wrong: the point is in quadrant II, so $\theta = \frac{3\pi}{4}$. Always sketch the point. In code, use `atan2(b, a)`, which handles quadrants for you.
@@ -49,7 +49,7 @@ $$r_1e^{i\theta_1}\cdot r_2e^{i\theta_2} = r_1r_2\,e^{i(\theta_1 + \theta_2)}.$$
 
 Apply the rule repeatedly:
 
-$$\big(re^{i\theta}\big)^n = r^ne^{in\theta}, \quad\text{i.e.}\quad (\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta.$$
+$$\big(re^{i\theta}\big)^n = r^ne^{in\theta}, \quad\text{i.e.}\quad (\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta \qquad (n \text{ an integer}).$$
 
 Drag $z$ in the interactive and raise $n$. The powers $z, z^2, z^3, \dots$ step round by $\theta$ each time. They **spiral outward** if $|z| > 1$, **inward** if $|z| < 1$, and stay on the unit circle if $|z| = 1$.
 

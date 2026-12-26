@@ -2,6 +2,25 @@
 
 Items for the owner to review. Newest first.
 
+## Phase 6 re-audit review (2026-12-26)
+
+The whole-site audit is in MATH_AUDIT_2.md and all 54 findings are fixed.
+
+- [ ] **Approve or trim the new backlog** (GAPS.md, G62–G78, in Phases 7–9):
+  - Phase 7 is the essentials: stable matching, CNF/DNF, descriptive statistics, conditional expectation, tree traversals, and reading-order fixes.
+  - Phase 8 adds depth: QR and projections, norms, the t-test, overfitting, recurrences, PageRank.
+  - Phase 9 is optional.
+- [ ] **Decide the notation clashes** (MATH_AUDIT_2.md N37–N43):
+  - φ (totient or homomorphism);
+  - σ (standard deviation or sigmoid);
+  - H (entropy or Hessian);
+  - 𝒩 or N for the normal distribution;
+  - the others listed there.
+- [ ] **Spot-check the quiz tidy-up.** Every generated question now has "+ −3" rewritten as "− 3", and "1λ" or "1x" shortened to "λ" or "x" (`app/quiz/__init__.py`, `_tidy`).
+- [ ] **Two wording calls the verifiers flagged but you may want to phrase yourself:**
+  - Root-finding: the history of the Babylonian/Heron method.
+  - Limits CS note: sin x/x and `expm1`.
+
 ## Phase 5 maths review (2026-12-26)
 
 The math-verifier checked the Phase 5 pages and found one real error and some small points. All of them are fixed; these are the ones worth a second look.

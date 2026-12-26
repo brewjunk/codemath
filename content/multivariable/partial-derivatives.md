@@ -52,7 +52,7 @@ The **directional derivative** in the direction of a unit vector $\mathbf u$ is 
 
 ## Critical points
 
-At a local max or min, $\nabla f = \mathbf 0$. To classify a critical point, use the **second-derivative test** with
+At an interior local max or min of a differentiable $f$, $\nabla f = \mathbf 0$. To classify a critical point, use the **second-derivative test** with
 
 $$D = f_{xx}f_{yy} - f_{xy}^2.$$
 

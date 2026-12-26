@@ -199,7 +199,7 @@ def variance(rng: random.Random) -> Question:
 @quiz("random-variables")
 def linear_transform(rng: random.Random) -> Question:
     m, v = rng.randint(-4, 8), rng.randint(1, 9)
-    a, b = rng.choice([-3, -2, 2, 3, 4, 5]), rng.randint(-10, 10)
+    a, b = rng.choice([-3, -2, 2, 3, 4, 5]), rng.choice([b for b in range(-10, 11) if b])
     ask = rng.choice(["mean", "var"])
     ans = a * m + b if ask == "mean" else a * a * v
     sym = "E" if ask == "mean" else "\\operatorname{Var}"
@@ -560,13 +560,15 @@ def variance_of_mean(rng: random.Random) -> Question:
 @quiz("limit-theorems")
 def chebyshev_sample_size(rng: random.Random) -> Question:
     eps, delta = rng.choice([F(1, 10), F(1, 20), F(1, 5)]), rng.choice([F(1, 10), F(1, 20), F(1, 4)])
-    n = F(1, 4) / (eps * eps * delta)
+    raw = F(1, 4) / (eps * eps * delta)
+    n = math.ceil(raw)
+    tail = "." if raw == n else f", so round up to $n = {n}$."
     return Question(
         prompt=(f"You flip a coin with unknown bias $p$, $n$ times. Using Chebyshev and $p(1 - p) \\le \\frac14$, how large must $n$ be to guarantee "
                 f"$P(|\\bar X_n - p| \\ge {float(eps):g}) \\le {float(delta):g}$?"),
         kind="number", answer=n, placeholder="a whole number",
         solution=(f"Chebyshev gives $P(|\\bar X_n - p| \\ge \\varepsilon) \\le \\frac{{p(1-p)}}{{n\\varepsilon^2}} \\le \\frac{{1}}{{4n\\varepsilon^2}}$. "
-                  f"Set $\\frac{{1}}{{4n({float(eps):g})^2}} \\le {float(delta):g}$: $n \\ge \\frac{{1}}{{4\\times{float(eps * eps):g}\\times{float(delta):g}}} = {n}$."),
+                  f"Set $\\frac{{1}}{{4n({float(eps):g})^2}} \\le {float(delta):g}$: $n \\ge \\frac{{1}}{{4\\times{float(eps * eps):g}\\times{float(delta):g}}} = {float(raw):g}$" + tail),
     )
 
 

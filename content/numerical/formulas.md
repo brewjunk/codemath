@@ -6,7 +6,7 @@
 |---|---|
 | Double | $(-1)^s \times (1.f)_2 \times 2^{e - 1023}$; 1 + 11 + 52 bits |
 | Machine epsilon | $\varepsilon = 2^{-52} \approx 2.22 \times 10^{-16}$; unit roundoff $u = \varepsilon/2$ |
-| Rounding model | $\operatorname{fl}(x \circ y) = (x \circ y)(1 + \delta)$, $\lvert\delta\rvert \le u$ |
+| Rounding model | $\operatorname{fl}(x \circ y) = (x \circ y)(1 + \delta)$, $\lvert\delta\rvert \le u$ (no overflow or subnormal result) |
 | Exact integers | up to $2^{53}$ (double), $2^{24}$ (single) |
 | Errors | absolute $\lvert\hat x - x\rvert$; relative $\lvert\hat x - x\rvert / \lvert x\rvert$ |
 | Condition number | $\kappa(x) = \left\lvert\frac{x f'(x)}{f(x)}\right\rvert$; expect to lose $\log_{10}\kappa$ digits |

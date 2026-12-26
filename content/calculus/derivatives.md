@@ -124,7 +124,7 @@ Pick $|x|$ in the interactive and put the point near $0$. Secants from the right
 
 ## Reading the graph of $f'$
 
-Toggle **Graph of f′(x)** (the dashed amber curve). Where $f$ rises, $f'$ is positive; where $f$ falls, $f'$ is negative; and at peaks and valleys of $f$, $f'$ crosses zero. This is the basis of optimisation: to find a maximum or minimum, solve $f'(x) = 0$.
+Toggle **Graph of f′(x)** (the dashed amber curve). Where $f$ rises, $f'$ is positive; where $f$ falls, $f'$ is negative; and at peaks and valleys of $f$, $f'$ crosses zero. This is the basis of optimisation: to find an interior maximum or minimum of a differentiable $f$, solve $f'(x) = 0$ (and also check the endpoints and any points where $f'$ doesn't exist).
 
 !!! cs "Why CS cares"
     Training a neural network is gradient descent: repeatedly step *against* the derivative to reduce a loss function. Backpropagation is the chain rule applied systematically. Numerical code also often uses the difference quotient with a small $h$ (finite differences), and choosing $h$ trades truncation error against floating-point round-off.

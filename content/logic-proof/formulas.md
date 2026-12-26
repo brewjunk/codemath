@@ -70,8 +70,8 @@
 
 | | |
 |---|---|
-| Weak induction | prove $P(1)$ and $P(k) \Rightarrow P(k + 1)$; then $\forall n\,P(n)$ |
-| Strong induction | prove $P(1)$ and $\big(P(1) \land \cdots \land P(k)\big) \Rightarrow P(k + 1)$ |
+| Weak induction | prove $P(1)$, and $P(k) \Rightarrow P(k + 1)$ for all $k \ge 1$; then $P(n)$ for all $n \ge 1$ |
+| Strong induction | prove $P(1)$ and $\big(P(1) \land \cdots \land P(k)\big) \Rightarrow P(k + 1)$ for all $k \ge 1$ |
 | Classic results | $\sum_{i=1}^n i = \frac{n(n+1)}2$, $\;\sum_{i=0}^{n-1}2^i = 2^n - 1$, $\;2^n > n^2$ for $n \ge 5$ |
 
 ## Structural induction & invariants

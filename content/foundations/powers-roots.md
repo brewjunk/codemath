@@ -48,7 +48,7 @@ Take the root first to keep the numbers small: $8^{2/3} = (\sqrt[3]8)^2 = 2^2 = 
 
 ## Surds
 
-A **surd** is a root that isn't a whole number, such as $\sqrt2$ or $\sqrt{12}$. Surds follow two rules, valid for $a, b \ge 0$:
+A **surd** is a root that is irrational (it can't be written as a fraction), such as $\sqrt2$ or $\sqrt{12}$. $\sqrt9 = 3$ and $\sqrt{\tfrac14} = \tfrac12$ are not surds. Surds follow two rules, valid for $a, b \ge 0$:
 
 $$\sqrt{ab} = \sqrt a\,\sqrt b, \qquad \sqrt{\frac ab} = \frac{\sqrt a}{\sqrt b}\ (b > 0).$$
 
