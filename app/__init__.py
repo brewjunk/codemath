@@ -12,6 +12,7 @@ from flask import Flask, abort, jsonify, redirect, render_template, request
 from . import auth, quiz
 from .content import Library, render_markdown
 
+VERSION = "1.1"  # shown in the footer: raise it with each release
 STATIC = Path(__file__).parent / "static"
 
 
@@ -51,13 +52,11 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     @app.context_processor
     def inject():
-        topics = [t for s in library.sections for t in s.topics]
         return {
             "sections": library.sections,
             "stages": library.stages,
             "today": date.today().strftime("%A, %B %-d, %Y" if os.name != "nt" else "%A, %B %#d, %Y"),
-            "ready_count": sum(t.ready for t in topics),
-            "topic_count": len(topics),
+            "version": VERSION,
         }
 
     @app.before_request

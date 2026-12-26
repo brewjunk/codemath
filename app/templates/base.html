@@ -21,7 +21,6 @@
     <div class="wrap">
       <div class="masthead-meta">
         <span data-today>{{ today }}</span>
-        <span class="masthead-tagline">Interactive mathematics for computer science</span>
         <div class="masthead-end">
           <div class="account" data-account{% if current_user %} data-user="{{ current_user }}"{% endif %}>
             {%- if current_user %}
@@ -83,11 +82,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-row">
-        <span>CodeMath: drag it, break it, understand it.</span>
-        <span>Press <kbd>/</kbd> to search · <kbd>←</kbd> <kbd>→</kbd> to move between topics</span>
-      </div>
-      <p class="site-version">{{ ready_count }} of {{ topic_count }} topics published · <button type="button" class="linkish" data-reset-progress>Reset progress</button></p>
+      <p class="site-version">V{{ version }}</p>
     </div>
   </footer>
 

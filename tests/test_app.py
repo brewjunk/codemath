@@ -153,3 +153,11 @@ def test_neighbours_survive_concurrent_reload(library):
     fresh = library.topic("linear-algebra", "matrix-transformations")
     assert stale is not fresh
     assert [t.slug for t in library.neighbours(stale)] == [t.slug for t in library.neighbours(fresh)]
+
+
+def test_home_header_and_footer(client):
+    from app import VERSION
+    html = client.get("/").get_data(as_text=True)
+    assert f'<p class="site-version">V{VERSION}</p>' in html
+    assert html.count("data-reset-progress") == 1   # moved here from the footer
+    assert "See the maths move" not in html and "Interactive mathematics for" not in html

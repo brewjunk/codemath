@@ -4,8 +4,7 @@
 {% block main %}
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Maths for computer science</p>
-    <h1>See the maths move.</h1>
+    <h1>Maths for computer science</h1>
     <p class="lede">From school maths to the mathematics of a computer science degree, in four stages. Every topic starts
       with something you can drag, tweak and break, then a short explanation, worked examples and quick checks.</p>
     <div class="hero-actions">
@@ -20,7 +19,8 @@
   {{ home_path() }}
   <p class="path-key"><span class="pt-dot"></span> not started <span class="pt-dot part"></span> in progress
     <span class="pt-dot full"></span> done <span class="muted">· a topic is done when you've answered each quick check correctly once.
-    Progress stays in this browser.</span></p>
+    Progress stays in this browser.</span>
+    <button type="button" class="linkish" data-reset-progress>Reset progress</button></p>
 </section>
 
 {% for st in stages %}

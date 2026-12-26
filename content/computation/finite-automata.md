@@ -37,11 +37,27 @@ Type a string in the interactive and press **Step**: the amber state is where th
 !!! idea "Key idea"
     A DFA's states are its **only** memory. Designing one means asking: what is the least I need to remember about the input so far to decide the answer? For divisibility by 3 that's the remainder; for "ends in 01" it's the last two symbols.
 
+## Build your own
+
+Choose **✎ Build your own** in the interactive to draw a machine, or **✎ Edit a copy** to start from one of the examples.
+
+1. **+ State** adds a state. The **Arrow** tool joins two states, using the symbol you pick. **Accepting** and **Start** mark states.
+2. The **transition table** underneath shows the same machine as $\delta$. You can type into it, rename states and change the alphabet.
+3. Type strings to test, one per line. You'll also see the shortest strings the machine accepts, which is a quick way to spot a mistake.
+
+It tells you whether what you drew is a DFA or an NFA, and why. Your machine is saved in this browser.
+
+Try to build a DFA over $\{0, 1\}$ for each of these:
+
+- strings with an **even number of `1`s** ($2$ states);
+- strings with **no two `1`s in a row** ($3$ states, one of them a dead state);
+- strings that **start and end with the same symbol** ($5$ states).
+
 ## Nondeterministic finite automata
 
 An **NFA** relaxes the rules: from a state, a symbol may lead to **several** next states, or to **none**. (Many definitions also allow $\varepsilon$-moves, which change state without reading anything.) An NFA accepts $w$ if **some** sequence of choices ends in an accepting state.
 
-Two ways to picture it: the machine magically *guesses* the right choice; or it runs **all choices in parallel** and tracks the **set** of states it could be in. The second picture is the one that works in practice. Choose an NFA preset in the interactive and watch the set of current states.
+Two ways to picture it: the machine magically *guesses* the right choice; or it runs **all choices in parallel** and tracks the **set** of states it could be in. The second picture is the one that works in practice. Choose an NFA example in the interactive and watch the set of current states. To try $\varepsilon$-moves, build your own and give an arrow the symbol $\varepsilon$.
 
 <div class="example" markdown="1">
 #### An NFA for "contains `11`"

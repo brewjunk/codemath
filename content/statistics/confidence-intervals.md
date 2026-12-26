@@ -19,7 +19,7 @@ If $X_1, \dots, X_n$ are Normal (or $n$ is large enough for the central limit th
 
 $$P\left(-z^* \le \frac{\bar X - \mu}{\sigma/\sqrt n} \le z^*\right) = 1 - \alpha.$$
 
-Rearranging the inequality to isolate $\mu$ gives the **$z$-interval**:
+In the interactive this is the shaded middle of the bell curve: $95\%$ of sample means land within $1.96$ standard errors of $\mu$, and $2.5\%$ land in each tail. Rearranging the inequality to isolate $\mu$ gives the **$z$-interval**:
 
 $$\bar x \pm z^*\,\frac{\sigma}{\sqrt n}.$$
 
@@ -38,7 +38,7 @@ $$\bar x \pm z^*\,\frac{\sigma}{\sqrt n}.$$
 ## What "95% confident" means
 
 !!! idea "Key idea"
-    The $95\%$ describes the **method**, not one interval. If you repeated the whole experiment many times, about $95\%$ of the intervals you built would contain the true $\mu$. Press **100 new samples** in the interactive: roughly $5$ intervals in every $100$ miss, and they're shown in red.
+    The $95\%$ describes the **method**, not one interval. If you repeated the whole experiment many times, about $95\%$ of the intervals you built would contain the true $\mu$. Press **Take 100 samples** in the interactive: each dot is one sample. Roughly $5$ in every $100$ land in the red tails, and those are the ones whose intervals miss $\mu$. Drag the amber sample across the edge of the blue zone to see its interval lose $\mu$.
 
 $\mu$ is a fixed number, not a random one, so a particular interval such as $[230.2, 249.8]$ either contains it or doesn't. "There's a $95\%$ probability that $\mu$ is in $[230.2, 249.8]$" is the classic misreading. (That statement needs a prior on $\mu$: see Bayesian inference.)
 
@@ -48,7 +48,7 @@ Usually $\sigma$ is unknown, so you plug in the sample standard deviation $s$. T
 
 $$\bar x \pm t^*_{n-1}\,\frac{s}{\sqrt n}.$$
 
-$t^*$ is larger than $z^*$ for small samples: for $95\%$, it's $2.776$ with $4$ df, $2.262$ with $9$, $2.045$ with $29$, and it tends to $1.960$ as $n \to \infty$. Switch the interactive to **z, using s (wrong)** with $n = 5$ to see coverage fall well below the promised level.
+$t^*$ is larger than $z^*$ for small samples: for $95\%$, it's $2.776$ with $4$ df, $2.262$ with $9$, $2.045$ with $29$, and it tends to $1.960$ as $n \to \infty$. Switch the interactive to **z, using s (wrong)** with $n = 5$: cutting the $t$ curve at $\pm 1.96$ leaves only about $88\%$ in the middle, well below the promised level.
 
 <div class="example" markdown="1">
 #### A t-interval
