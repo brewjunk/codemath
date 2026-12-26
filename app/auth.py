@@ -5,6 +5,7 @@ See accounts.py for the cryptography and DECISIONS.md (10-20) for the reasoning.
 from __future__ import annotations
 
 import os
+from ipaddress import IPv6Address, ip_address, ip_network
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -16,6 +17,14 @@ from .accounts import SESSION_DAYS, Accounts, AuthError, clean_progress, load_pe
 bp = Blueprint("auth", __name__)
 MAX_BODY = 64 * 1024
 
+# Cloudflare's addresses, from https://www.cloudflare.com/ips/ (checked 2026-12-26). If a new range is missing here,
+# visitors who come through it share one rate limit; nothing becomes less safe.
+CLOUDFLARE = [ip_network(n) for n in """
+173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20
+188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22
+2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+""".split()]
+
 
 def store() -> Accounts:
     return current_app.extensions["accounts"]
@@ -26,9 +35,27 @@ def cookie_name() -> str:
     return "__Host-cm_session" if current_app.config["COOKIE_SECURE"] else "cm_session"
 
 
+def _address(text: str | None):
+    try:
+        ip = ip_address((text or "").strip())
+    except ValueError:
+        return None
+    return getattr(ip, "ipv4_mapped", None) or ip   # ::ffff:1.2.3.4 is 1.2.3.4
+
+
 def client_ip() -> str:
-    header = current_app.config.get("TRUSTED_IP_HEADER")  # e.g. CF-Connecting-IP, only when the origin is reachable via Cloudflare alone
-    return (request.headers.get(header) if header else None) or request.remote_addr or ""
+    """The visitor's address, as the key for the per-IP rate limits.
+
+    The header (CF-Connecting-IP) counts only on a connection from Cloudflare: anyone else can write what they like in it.
+    An IPv6 visitor is keyed by their /64 network, because one connection usually has all 2^64 addresses in it.
+    """
+    peer = _address(request.remote_addr)
+    if peer is None:
+        return request.remote_addr or ""
+    header = current_app.config.get("TRUSTED_IP_HEADER")
+    if header and any(peer in network for network in CLOUDFLARE):
+        peer = _address(request.headers.get(header)) or peer
+    return str(ip_network((int(peer), 64), strict=False)) if isinstance(peer, IPv6Address) else str(peer)
 
 
 def current_user() -> tuple[int, str] | None:

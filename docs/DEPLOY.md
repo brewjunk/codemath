@@ -30,7 +30,7 @@ browser ──TLS 1.3, X25519MLKEM768 (post-quantum hybrid)──▶ Cloudflare 
 
 5. **Restart the app.** Then visit `/`, and check that **Join the class** works.
 
-**About `CODEMATH_IP_HEADER`.** Anyone who reaches the host directly, bypassing Cloudflare, can fake this header. The only gain is getting around the per-IP limits. The lockout of 5 wrong PINs per account still applies, because it doesn't depend on IP addresses.
+**About `CODEMATH_IP_HEADER`.** Anyone who reaches the host directly, bypassing Cloudflare, can fake this header. The app therefore uses it only when the connection comes from one of [Cloudflare's addresses](https://www.cloudflare.com/ips/), listed as `CLOUDFLARE` in `app/auth.py`. Any other connection is limited by its own address. Check that list against Cloudflare's now and then: visitors through a missing range would share one limit.
 
 ## 2. Cloudflare (post-quantum TLS)
 
@@ -42,6 +42,9 @@ browser ──TLS 1.3, X25519MLKEM768 (post-quantum hybrid)──▶ Cloudflare 
    - SSL/TLS → Overview → **Full (strict)**. The host already has a valid certificate.
    - Edge Certificates → **Always Use HTTPS** on, and **Minimum TLS version 1.2**.
 4. **Leave caching at its defaults.** Do not add a "Cache Everything" rule. Signed-in pages send `Cache-Control: private, no-store`, and the API sends `no-store`.
+
+5. **Close the direct route to the host.** Its address was public before the move, and the domain's mail record can still reveal it, so assume people know it. Someone who connects straight to it skips Cloudflare's TLS and protections. Ask the host whether Apache can accept only Cloudflare's addresses for this site, or require Cloudflare's client certificate (Authenticated Origin Pulls).
+   To check, connect to the host's own address: `curl -I --resolve codemath.vicioustech.com:443:<host IP> https://codemath.vicioustech.com/`. A refusal (403 or a TLS error) means the route is closed; `200` means it's open.
 
 **Checking post-quantum key exchange.** Cloudflare offers the hybrid X25519MLKEM768 key exchange by default, and current Chrome, Edge and Firefox use it. To confirm it:
 - **Chrome:** open DevTools → **Privacy and security** (or **Security**). The connection should list **X25519MLKEM768**.
