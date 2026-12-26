@@ -1,4 +1,4 @@
-"""Answer-checker tolerance (MATH_AUDIT C-W5 and its follow-ups)."""
+"""Answer-checker tolerance."""
 import pytest
 
 from app.quiz.answers import check_answer

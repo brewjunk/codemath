@@ -1,6 +1,6 @@
 """Join the class / Return to class: routes, session cookie, progress sync and admin commands.
 
-See accounts.py for the cryptography and DECISIONS.md (10-20) for the reasoning.
+See accounts.py for the cryptography.
 """
 from __future__ import annotations
 

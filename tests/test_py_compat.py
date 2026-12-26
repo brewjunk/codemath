@@ -1,4 +1,4 @@
-"""The host may run Python 3.10 or 3.11 (docs/DEPLOY.md). Before 3.12 an f-string's {...} part may not contain a
+"""The app supports Python 3.10 and later. Before 3.12 an f-string's {...} part may not contain a
 backslash or reuse the f-string's own quote character, so a module with one fails to import there. Python 3.12+
 accepts both silently, so check the token stream."""
 import io

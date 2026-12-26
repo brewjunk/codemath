@@ -1,4 +1,4 @@
-"""Account store: PIN hashing, lockout, sessions and progress merging (DECISIONS.md 13-18)."""
+"""Account store: PIN hashing, lockout, sessions and progress merging."""
 import secrets
 import sqlite3
 import time

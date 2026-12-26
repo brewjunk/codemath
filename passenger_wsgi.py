@@ -1,4 +1,4 @@
-"""Entry point for Phusion Passenger (the slowbrew host). See docs/DEPLOY.md."""
+"""Entry point for Phusion Passenger. See docs/DEPLOY.md."""
 import os
 import sys
 

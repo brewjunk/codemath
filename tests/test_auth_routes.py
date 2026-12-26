@@ -1,4 +1,4 @@
-"""Join / Return / Logout / sync over HTTP (DECISIONS.md 16-19)."""
+"""Join / Return / Logout / sync over HTTP."""
 import pytest
 
 from app import create_app

@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 instance/
+# private working notes and local tool settings
+private/
+.claude/
+CLAUDE-SECURITY-*/
